@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>SMART LIFE 360 — Your Life, Better Planned</title>
+<style>
+:root{
+  --bg:#f4f7fb;
+  --panel:#ffffff;
+  --ink:#172033;
+  --muted:#647187;
+  --line:#e3e9f2;
+  --nav:#101827;
+  --blue:#3b6ef5;
+  --blue-soft:#eef3ff;
+  --teal:#0f9d82;
+  --teal-soft:#e8f8f4;
+  --amber:#d98a1c;
+  --danger:#c94a38;
+  --shadow:0 10px 30px rgba(23,32,51,.07);
+  --shadow-hover:0 16px 36px rgba(23,32,51,.12);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;transition:all .18s ease}
+.app{min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:255px;
+  background:var(--nav);color:#fff;padding:26px 18px;
+  display:flex;flex-direction:column;z-index:10;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 28px}
+.brandmark{
+  width:40px;height:40px;border-radius:13px;
+  background:linear-gradient(135deg,#4d82ff,#18b99c);
+  display:grid;place-items:center;font-size:20px;font-weight:800;
+  box-shadow:0 6px 16px rgba(24,185,156,.28);
+}
+.brand strong{font-size:16px;letter-spacing:.5px}
+.brand small{display:block;color:#9eabc0;font-size:11px}
+.navlabel{color:#7f8ba1;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 12px 10px}
+.nav{display:grid;gap:6px}
+.nav button{
+  border:0;background:transparent;color:#b7c1d1;text-align:left;
+  padding:12px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;font-weight:600;
+}
+.nav button:hover{background:#1d283c;color:#fff}
+.nav button.active{background:linear-gradient(90deg,#263754,#1f2d46);color:#fff;box-shadow:inset 3px 0 0 #4d82ff}
+.nav .ico{width:22px;text-align:center;font-size:17px}
+.sidebottom{margin-top:auto;padding:15px 11px;color:#8491a7;font-size:12px;border-top:1px solid #263146}
+
+/* Main Area */
+.main{margin-left:255px;padding:30px clamp(18px,4vw,52px) 64px;max-width:1560px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:12px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
+.topbar h1{margin:4px 0 0;font-size:26px;letter-spacing:-.6px}
+.avatar{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blue-soft);color:var(--blue);font-weight:800;border:1px solid #d5e2ff;flex-shrink:0;
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(120deg,#14243e,#1f456e 56%,#16827b);
+  border-radius:22px;padding:32px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);
+}
+.hero:after{content:"✦";position:absolute;right:6%;top:-45px;font-size:220px;color:#ffffff0f;pointer-events:none}
+.hero h2{font-size:clamp(24px,3vw,34px);line-height:1.18;margin:8px 0 10px;max-width:580px}
+.hero p{color:#d5e1ef;max-width:580px;margin:0 0 22px}
+.hero .tag{color:#9ef5df;font-size:11px;font-weight:800;letter-spacing:1.4px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn-hero{background:#fff;color:#173052;border:0;border-radius:11px;padding:11px 18px;font-weight:700}
+.btn-hero:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn-hero-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:11px;padding:11px 16px;font-weight:600}
+.btn-hero-ghost:hover{background:rgba(255,255,255,.22)}
+
+/* Buttons */
+.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.primary:hover{background:#2d5fe6;transform:translateY(-1px)}
+.secondary{background:var(--blue-soft);color:var(--blue);border:1px solid #d4e1ff;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px}
+.secondary:hover{background:#dfe9ff}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+
+/* Stats & Cards */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 28px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.stat{padding:16px}
+.stat .sicon{font-size:20px}
+.stat label{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.stat strong{font-size:19px}
+
+.section{display:none;animation:fadeIn .22s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:24px 0 16px;gap:10px}
+.sectionhead h2{margin:0;font-size:22px}
+.sectionhead p{margin:4px 0 0;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{padding:22px}
+.card h3{margin:0 0 6px;font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+
+/* Interactive Feature Cards */
+.feature{
+  padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff;
+  box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:8px;
+}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:#c8d8ff}
+.feature .bigico{
+  width:44px;height:44px;border-radius:12px;background:var(--blue-soft);
+  display:grid;place-items:center;font-size:22px;
+}
+.feature h3{margin:4px 0 0;font-size:17px}
+.feature p{margin:0;color:var(--muted);font-size:13px}
+.feature .cta{margin-top:auto;padding-top:6px;color:var(--blue);font-weight:700;font-size:13px}
+
+/* Forms */
+.field{display:grid;gap:6px;margin:13px 0}
+.field label{font-size:12px;font-weight:700;color:#425066}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid #d7e0ec;border-radius:10px;padding:11px 12px;
+  background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,110,245,.14)}
+.rowfields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* Results & Status */
+.result{
+  background:#f2f6ff;border:1px solid #d7e4ff;border-radius:14px;
+  padding:16px;margin-top:16px;display:none;
+}
+.result.show{display:block;animation:fadeIn .2s ease}
+.result strong.res-title{display:block;font-size:16px;margin-bottom:6px;color:#15284c}
+.inline-msg{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:9px;display:none}
+.inline-msg.show{display:block}
+.inline-msg.err{background:#fff1ef;color:var(--danger);border:1px solid #f7d2cd}
+.inline-msg.ok{background:var(--teal-soft);color:#08735e;border:1px solid #bfeadd}
+
+.pill{display:inline-block;padding:4px 10px;border-radius:20px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.5px}
+.notice{padding:12px 14px;background:#fff9eb;border:1px solid #f2e1b8;border-radius:12px;color:#78581e;font-size:12px;margin-top:14px}
+.good{color:var(--teal)}
+.danger{color:var(--danger)}
+
+/* Guide & Bars */
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.guide-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}
+.guide-card h4{margin:0 0 7px;font-size:15px}
+.guide-card p,.guide-card li{font-size:13px;color:var(--muted)}
+.guide-card ul,.guide-card ol{padding-left:19px;margin:8px 0}
+.budget-bars{display:grid;gap:10px;margin-top:12px}
+.budget-line{display:grid;grid-template-columns:115px 1fr auto;gap:10px;align-items:center;font-size:12px}
+.budget-track{height:8px;background:#eaf0f7;border-radius:20px;overflow:hidden}
+.budget-fill{height:100%;background:var(--teal);border-radius:20px;transition:width .3s ease}
+.guide-kicker{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--blue);text-transform:uppercase}
+
+/* Info items inside cards */
+.info-box{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fafcff;margin-top:10px}
+.info-box b{display:block;font-size:14px;margin-bottom:3px}
+.info-box p{margin:0;color:var(--muted);font-size:12.5px}
+
+/* Table */
+.tablewrap{overflow:auto}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th,.table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.delete{border:0;background:#fff0ed;color:var(--danger);border-radius:8px;padding:6px 10px;font-weight:600;font-size:12px}
+.delete:hover{background:#ffe1dc}
+.empty{color:var(--muted);text-align:center;padding:22px}
+
+.bottomnav{display:none}
+.footer{color:#8a95a7;text-align:center;font-size:11px;margin-top:38px}
+
+@media(max-width:950px){
+  .sidebar{width:220px}
+  .main{margin-left:220px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+  .sidebar{display:none}
+  .main{margin:0;padding:18px 14px 92px}
+  .topbar{margin-bottom:18px}
+  .topbar h1{font-size:21px}
+  .hero{padding:22px 18px;border-radius:18px}
+  .stats{gap:10px;margin:14px 0 22px}
+  .stat{padding:13px}
+  .stat strong{font-size:17px}
+  .grid2,.guide-grid{grid-template-columns:1fr}
+  .card{padding:16px}
+  .sectionhead{align-items:start;flex-direction:column;gap:6px}
+  .bottomnav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:#fff;border-top:1px solid var(--line);
+    padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+    justify-content:space-around;z-index:12;box-shadow:0 -5px 20px rgba(23,32,51,.06);
+  }
+  .bottomnav button{border:0;background:none;color:#778297;font-size:10px;display:grid;justify-items:center;gap:2px;padding:4px 8px}
+  .bottomnav button span{font-size:18px}
+  .bottomnav button.active{color:var(--blue);font-weight:800}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">
+  <div class="brandmark">✦</div>
+  <div><strong>SMART LIFE 360</strong><small>Plan smarter. Live better.</small></div>
+ </div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
+  <button data-page="travel"><span class="ico">✈</span>Travel Planner</button>
+  <button data-page="business"><span class="ico">▥</span>Business Finder</button>
+  <button data-page="problem"><span class="ico">◈</span>Problem Solver</button>
+  <button data-page="money"><span class="ico">₹</span>Money Manager</button>
+ </nav>
+ <div class="sidebottom">A smarter year starts here.<br>Prototype v1.2</div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div>
+   <div class="eyebrow">YOUR PERSONAL LIFE PLATFORM</div>
+   <h1 id="pageTitle">Good day. What's your next move?</h1>
+  </div>
+  <div class="avatar">SL</div>
+ </header>
+
+ <!-- HOME OVERVIEW -->
+ <section class="section active" id="home">
+  <div class="hero">
+   <div class="tag">WELCOME TO SMART LIFE 360</div>
+   <h2>Make your next year more meaningful.</h2>
+   <p>Plan a memorable trip, explore business possibilities, organize a problem, and understand where your money goes — all in one simple workspace.</p>
+   <div class="hero-actions">
+    <button class="btn-hero" onclick="showPage('travel')">Plan a trip →</button>
+    <button class="btn-hero-ghost" onclick="showPage('money')">Track money</button>
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><span class="sicon">✈️</span><label>Travel planning</label><strong>6+ Destination guides</strong></div>
+   <div class="stat"><span class="sicon">📈</span><label>Business ideas</label><strong>Feasibility checks</strong></div>
+   <div class="stat"><span class="sicon">🧭</span><label>Problem support</label><strong>Action checklists</strong></div>
+   <div class="stat"><span class="sicon">💰</span><label>Money habits</label><strong id="homeSavings">₹0 balance</strong></div>
+  </div>
+
+  <div class="sectionhead">
+   <div><h2>Your four tools</h2><p>Tap any card below to start planning.</p></div>
+  </div>
+
+  <div class="grid2">
+   <div class="feature" onclick="showPage('travel')">
+    <div class="bigico">🌍</div>
+    <h3>Travel Planner</h3>
+    <p>Discover attractions, calculate per-person costs, split your budget, and set a monthly saving target.</p>
+    <div class="cta">Open travel planner →</div>
+   </div>
+   <div class="feature" onclick="showPage('business')">
+    <div class="bigico">🏪</div>
+    <h3>Business Finder</h3>
+    <p>Evaluate local needs, competitor distance, budget readiness, and key feasibility checks.</p>
+    <div class="cta">Explore opportunities →</div>
+   </div>
+   <div class="feature" onclick="showPage('problem')">
+    <div class="bigico">🧩</div>
+    <h3>Problem Solver</h3>
+    <p>Organize land, consumer, or paperwork issues into a calm, step-by-step action checklist.</p>
+    <div class="cta">Describe a problem →</div>
+   </div>
+   <div class="feature" onclick="showPage('money')">
+    <div class="bigico">📊</div>
+    <h3>Money Manager</h3>
+    <p>Record income and expenses, see category-wise spending, and track your savings goal.</p>
+    <div class="cta">Manage money →</div>
+   </div>
+  </div>
+ </section>
+
+ <!-- TRAVEL PLANNER -->
+ <section class="section" id="travel">
+  <div class="sectionhead">
+   <div><h2>✈️ Smart Travel Planner</h2><p>Start with a destination and a budget that works for you.</p></div>
+   <span class="pill">TRAVEL</span>
+  </div>
+  <div class="grid2">
+   <div class="card">
+    <h3>Build your trip plan</h3>
+    <p class="muted">Enter a destination or try a sample trip to see how it works.</p>
+    <div class="field"><label>Where do you want to go?</label><input id="destination" placeholder="e.g. Jaipur, Manali, Goa, Udaipur"></div>
+    <div class="field"><label>Starting city (optional)</label><input id="originCity" placeholder="e.g. Bikaner, Delhi, Chandigarh"></div>
+    <div class="rowfields">
+     <div class="field"><label>Trip length (days)</label><input id="days" type="number" min="1" max="60" value="3"></div>
+     <div class="field"><label>People</label><input id="people" type="number" min="1" max="30" value="2"></div>
+    </div>
+    <div class="rowfields">
+     <div class="field"><label>Total budget (₹)</label><input id="tripBudget" type="number" min="0" value="30000"></div>
+     <div class="field"><label>Already saved (₹)</label><input id="tripSaved" type="number" min="0" value="5000"></div>
+    </div>
+    <div class="field"><label>When do you plan to travel?</label><input id="tripDate" type="date"></div>
+    <div class="btn-row">
+     <button class="primary" onclick="makeTrip()">Create my trip plan</button>
+     <button class="secondary" type="button" onclick="fillTripSample()">Try Sample (Jaipur)</button>
+    </div>
+    <div class="result" id="tripResult"></div>
+   </div>
+
+   <div class="card">
+    <h3>What your guide includes</h3>
+    <p class="muted">After you create a plan, destination ideas and a day-wise outline appear below.</p>
+    <div class="info-box"><b>🏛️ Famous & historic places</b><p>Landmarks, temples, museums, forts and local history.</p></div>
+    <div class="info-box"><b>🌿 Hidden & nature spots</b><p>Nature walks, viewpoints and quieter public places.</p></div>
+    <div class="info-box"><b>🌙 Folklore & unusual places</b><p>Local legends clearly labelled as folklore, not verified fact.</p></div>
+    <div class="info-box"><b>🛏️ Stay, transport & safety</b><p>Planning checklist for hotels, local travel, food and safety.</p></div>
+   </div>
+  </div>
+  <div class="result" id="tripGuide"></div>
+  <div class="notice">Place suggestions are starter research, not live-verified listings. Hotel rates, transport schedules, opening hours, permits, weather and access can change. Verify with official tourism/transport sources and the property before booking.</div>
+ </section>
+
+ <!-- BUSINESS FINDER -->
+ <section class="section" id="business">
+  <div class="sectionhead">
+   <div><h2>📈 Business & Opportunity Finder</h2><p>Turn a local need into a structured research plan.</p></div>
+   <span class="pill">IDEAS</span>
+  </div>
+  <div class="grid2">
+   <div class="card">
+    <h3>Describe your opportunity</h3>
+    <p class="muted">Creates a preliminary feasibility checklist, not an investment recommendation.</p>
+    <div class="field"><label>Area / town / district</label><input id="bizArea" placeholder="e.g. a highway town near Bikaner"></div>
+    <div class="rowfields">
+     <div class="field"><label>Available budget (₹)</label><input id="bizBudget" type="number" placeholder="e.g. 1000000"></div>
+     <div class="field"><label>Area type</label><select id="bizType"><option>Village</option><option>Town</option><option>Highway</option><option>Tourist area</option><option>Industrial area</option></select></div>
+    </div>
+    <div class="field"><label>What is missing nearby?</label><select id="bizNeed"><option>Hotel or guest house</option><option>Fuel station</option><option>Restaurant or food shop</option><option>Medical store / clinic</option><option>Farm equipment service</option><option>Grocery / daily needs</option><option>Solar / electrical service</option><option>Other local service</option></select></div>
+    <div class="field"><label>What do you know about demand?</label><textarea id="bizDemand" placeholder="Nearby population, daily traffic, visitors, existing competitors..."></textarea></div>
+    <div class="btn-row">
+     <button class="primary" onclick="makeBusiness()">Explore this idea</button>
+     <button class="secondary" type="button" onclick="fillBizSample()">Try Sample</button>
+    </div>
+    <div class="result" id="bizResult"></div>
+   </div>
+
+   <div class="card">
+    <h3>Feasibility checklist</h3>
+    <p class="muted">Before spending money, investigate these 6 pillars:</p>
+    <ul>
+     <li>How many customers realistically need this service every week?</li>
+     <li>How far are existing competitors and why would customers switch?</li>
+     <li>Is the location accessible and legally zoned for commercial use?</li>
+     <li>What licenses, NOCs, permissions and utilities are required?</li>
+     <li>What are setup, monthly operating and maintenance costs?</li>
+     <li>How would the business survive during a slow or off-season month?</li>
+    </ul>
+    <div class="notice">A missing shop or service nearby does not automatically mean a profitable opportunity. Real demand, road access, regulations and operating costs matter most.</div>
+   </div>
+  </div>
+ </section>
+
+ <!-- PROBLEM SOLVER -->
+ <section class="section" id="problem">
+  <div class="sectionhead">
+   <div><h2>🧭 Problem Support Desk</h2><p>Organize a difficult situation and prepare calm, practical next steps.</p></div>
+   <span class="pill">SUPPORT</span>
+  </div>
+  <div class="grid2">
+   <div class="card">
+    <h3>Tell us what happened</h3>
+    <p class="muted">Avoid entering passwords, bank account numbers, Aadhaar/ID numbers or private document scans.</p>
+    <div class="field"><label>Problem category</label><select id="problemType"><option>Land / property documents</option><option>Consumer complaint</option><option>Work / business issue</option><option>Government paperwork</option><option>Family / general issue</option><option>Other</option></select></div>
+    <div class="field"><label>Describe the situation</label><textarea id="problemText" placeholder="Explain what happened, what you have tried so far, and what clarity you need."></textarea></div>
+    <div class="btn-row">
+     <button class="primary" onclick="makeProblem()">Create action checklist</button>
+     <button class="secondary" type="button" onclick="fillProblemSample()">Try Sample</button>
+    </div>
+    <div class="result" id="problemResult"></div>
+   </div>
+
+   <div class="card">
+    <h3>Standard safety & record steps</h3>
+    <ol>
+     <li>Keep original documents safe in a dry folder; use photocopies for daily reference.</li>
+     <li>Collect relevant registry, mutation, receipt or application reference numbers.</li>
+     <li>Verify official records directly with the concerned local office or portal.</li>
+     <li>Write down dates, names and a factual timeline without assumptions.</li>
+     <li>Consult a qualified professional or lawyer before signing or transferring anything.</li>
+    </ol>
+    <div class="notice">This tool provides general organizational guidance, not legal advice. Never confront anyone aggressively or publish unverified accusations. For immediate danger, contact local emergency services.</div>
+   </div>
+  </div>
+ </section>
+
+ <!-- MONEY MANAGER -->
+ <section class="section" id="money">
+  <div class="sectionhead">
+   <div><h2>💰 Income & Expense Manager</h2><p>Track where money comes from and where it goes.</p></div>
+   <span class="pill">YOUR FINANCES</span>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><label>Total income</label><strong class="good" id="totalIncome">₹0</strong></div>
+   <div class="stat"><label>Total expenses</label><strong class="danger" id="totalExpense">₹0</strong></div>
+   <div class="stat"><label>Money remaining</label><strong id="balance">₹0</strong></div>
+   <div class="stat"><label>Total entries</label><strong id="entryCount">0</strong></div>
+  </div>
+
+  <div class="grid2">
+   <div class="card">
+    <h3>Add a transaction</h3>
+    <div class="rowfields">
+     <div class="field"><label>Type</label><select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+     <div class="field"><label>Category</label><select id="txCategory"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Education</option><option>Health</option><option>Salary</option><option>Business</option><option>Other</option></select></div>
+    </div>
+    <div class="rowfields">
+     <div class="field"><label>Amount (₹)</label><input id="txAmount" type="number" min="1" placeholder="e.g. 500"></div>
+     <div class="field"><label>Date</label><input id="txDate" type="date"></div>
+    </div>
+    <div class="field"><label>Note (optional)</label><input id="txNote" placeholder="e.g. lunch, bus fare, electricity bill"></div>
+    <button class="primary" onclick="addTransaction()">Add transaction</button>
+    <div id="txMsg" class="inline-msg"></div>
+   </div>
+
+   <div class="card">
+    <h3>Monthly savings goal</h3>
+    <p class="muted">Set a target and compare it with your recorded balance.</p>
+    <div class="field"><label>Monthly savings target (₹)</label><input id="savingsGoal" type="number" min="0" value="5000"></div>
+    <div id="goalText" class="muted">Add income and expense entries to see your progress.</div>
+    <div style="height:10px;background:#eaf0f7;border-radius:20px;overflow:hidden;margin:13px 0">
+     <div id="goalBar" style="height:100%;width:0;background:var(--teal);border-radius:20px;transition:width .3s ease"></div>
+    </div>
+    <h3 style="margin-top:18px">Expense breakdown</h3>
+    <div id="catBreakdown" class="budget-bars"><p class="muted">Add expense entries to see category spending.</p></div>
+    <div class="notice">Entries are stored locally in this browser on this device. Avoid using a shared computer for private financial records.</div>
+   </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+   <div class="sectionhead" style="margin:0 0 12px">
+    <div><h3>Recent transactions</h3><p class="muted">Your locally saved records.</p></div>
+    <button class="delete" onclick="clearTransactions()">Clear all</button>
+   </div>
+   <div class="tablewrap">
+    <table class="table">
+     <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr></thead>
+     <tbody id="txRows"><tr><td colspan="6" class="empty">No transactions yet. Add your first entry above.</td></tr></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <div class="footer">SMART LIFE 360 · Prototype v1.2 · Verify important information before making travel, business, legal or financial decisions.</div>
+</main>
+
+<nav class="bottomnav">
+ <button class="active" data-page="home"><span>⌂</span>Home</button>
+ <button data-page="travel"><span>✈</span>Travel</button>
+ <button data-page="business"><span>▥</span>Business</button>
+ <button data-page="problem"><span>◈</span>Help</button>
+ <button data-page="money"><span>₹</span>Money</button>
+</nav>
+</div>
+
+<script>
+const titles={
+  home:"Good day. What's your next move?",
+  travel:"Plan your next adventure.",
+  business:"Explore local business possibilities.",
+  problem:"Let's organize your problem.",
+  money:"Understand your money."
+};
+
+function showPage(page){
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  document.getElementById('pageTitle').textContent=titles[page];
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+const moneyFmt=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const destinationGuides={
+  manali:{name:'Manali, Himachal Pradesh',famous:[['Hadimba Devi Temple','Historic wooden temple in a cedar forest; check current visiting hours.'],['Manu Temple, Old Manali','Well-known temple area; respect local customs.'],['Vashisht Temple & hot springs','Village temple area known for traditional hot springs.'],['Solang Valley','Mountain activity and scenic area; check weather and operator safety.']],nature:[['Jogini Waterfall trail','Popular nature walk from the Vashisht side; check trail and weather conditions.'],['Naggar village & castle','Heritage village and mountain views; confirm opening times.'],['Jana Waterfall','Nature outing outside central Manali; arrange return transport in advance.']],folklore:'Himachal has many local deity traditions and mountain stories. Ask local guides about cultural context; treat supernatural claims as folklore, not verified fact.',transport:'Common access routes include road travel from Chandigarh or Delhi by bus/taxi. Bhuntar/Kullu airport is the nearest airport, followed by a road transfer.',stay:'Compare stays in Old Manali, Mall Road or nearby villages based on road access, heating, parking and cancellation policy.',safety:'Check weather and road advisories before leaving. Use registered activity operators and carry warm layers.'},
+  jaipur:{name:'Jaipur, Rajasthan',famous:[['Amber Fort','Historic hill fort; check ticketing and visiting hours.'],['City Palace','Museum and palace complex in the old city.'],['Hawa Mahal','Iconic historic façade; check access to interior areas.'],['Jantar Mantar','Historic astronomical observatory.']],nature:[['Jal Mahal viewpoint','Lakeside viewpoint; follow current access rules.'],['Central Park','Urban green space for a relaxed walk.'],['Nahargarh viewpoints','Hilltop views; check road and entry conditions.']],folklore:'Jaipur has many royal-era legends and local stories. Confirm historical details from museum or official heritage sources; label ghost stories as folklore.',transport:'Jaipur is connected by rail, road and air. Use licensed taxis/auto-rickshaws or verified app-based rides; agree fares where meters are not used.',stay:'Choose a stay near the Old City for heritage sightseeing, C-Scheme for central access, or near the railway/airport for transit convenience.',safety:'Use marked public entrances, stay hydrated in warm months and check monument timings before travel.'},
+  goa:{name:'Goa',famous:[['Basilica of Bom Jesus','Historic church in Old Goa.'],['Fort Aguada','Historic fort and coastal views; check current access.'],['Church of St. Cajetan','Heritage church in Old Goa.'],['Chapora Fort','Popular viewpoint; check safe access and weather.']],nature:[['Dona Paula viewpoint','Coastal viewpoint.'],['Dr. Salim Ali Bird Sanctuary','Mangrove and bird habitat; check boat/tour timings.'],['South Goa beaches','Compare public access, lifeguard availability and seasonal conditions.']],folklore:'Goa has coastal legends and old village stories. Treat unusual or haunted-place stories as folklore, and visit only legal public areas during permitted hours.',transport:'Goa has two airports and rail connections. Local travel involves buses, licensed taxis or rented vehicles; check licence and insurance rules before renting.',stay:'Choose North or South Goa based on the areas you plan to visit. Confirm beach access, transport availability, taxes and cancellation rules.',safety:'Follow beach flags and lifeguard advice, avoid swimming in rough seas, and use licensed transport.'},
+  shimla:{name:'Shimla, Himachal Pradesh',famous:[['The Ridge','Central public promenade and views.'],['Christ Church','Historic church on the Ridge.'],['Viceregal Lodge / IIAS','Heritage building; check current tour access.'],['Jakhu Temple','Hilltop temple; check walking route or transport.']],nature:[['Kufri','Nearby hill destination; check road and seasonal conditions.'],['Annandale','Open area with managed access in parts; follow posted rules.'],['Mashobra','Quieter forested area outside central Shimla.']],folklore:'Shimla and surrounding hills have colonial-era tales and local legends. Treat ghost stories as folklore, not established history.',transport:'Shimla is connected by road and the heritage Kalka–Shimla railway. Plan extra time for hill roads and confirm train schedules.',stay:'Compare stays near Mall Road, Cart Road or quieter outskirts; check walking distance, stairs, parking and luggage access.',safety:'Hill weather changes quickly. Check road conditions, wear suitable footwear and avoid unstable slopes.'},
+  udaipur:{name:'Udaipur, Rajasthan',famous:[['City Palace','Large palace complex overlooking Lake Pichola.'],['Jag Mandir','Lake island palace; boat access depends on operations.'],['Jagdish Temple','Historic temple near the City Palace.'],['Bagore Ki Haveli','Heritage haveli and cultural displays; verify show timings.']],nature:[['Fateh Sagar Lake','Popular lakefront area.'],['Saheliyon-ki-Bari','Historic garden.'],['Sajjangarh viewpoint','Hilltop palace/viewpoint; check access and weather.']],folklore:'Mewar has many royal and lake-related legends. Separate documented history from oral stories and folklore.',transport:'Udaipur is connected by air, rail and road. Use authorised boat services and licensed local transport.',stay:'Lake Pichola/old city areas suit heritage visits; outer areas offer easier vehicle access. Check stairs and parking.',safety:'Use authorised boat operators, follow lake safety instructions and check heat conditions in summer.'},
+  agra:{name:'Agra, Uttar Pradesh',famous:[['Taj Mahal','UNESCO-listed monument; check official ticket and closure information.'],['Agra Fort','Historic Mughal fort.'],['Fatehpur Sikri','Historic city complex outside Agra.'],['Itmad-ud-Daulah','Historic tomb often called the Baby Taj.']],nature:[['Mehtab Bagh','Garden viewpoint across the river; check access.'],['Keetham Lake / Sur Sarovar','Nature area outside the city; verify visitor rules.']],folklore:'Agra has many popular stories connected to Mughal history. Check historical claims against museum or official heritage sources.',transport:'Agra is connected by rail and road, including expressway routes. Use authorised local transport and confirm transfer costs.',stay:'Compare hotels near Taj East Gate, Fatehabad Road and central Agra. Confirm monument transfer arrangements and recent reviews.',safety:'Use official ticket counters/websites, beware of unsolicited guide offers and follow monument security rules.'}
+};
+
+function destinationData(dest){
+  let key=dest.toLowerCase().replace(/[^a-z]/g,'');
+  for(const k of Object.keys(destinationGuides)){if(key.includes(k))return destinationGuides[k]}
+  return {
+    name:dest,
+    famous:[['Main local landmark','Search the official tourism website for the destination’s best-known landmark.'],['Museum / heritage site','Check local museums, forts, temples or heritage sites and their official timings.']],
+    nature:[['Public nature area','Look for an officially managed park, lake, viewpoint or marked walking trail.'],['Nearby day trip','Choose a well-reviewed public attraction and confirm travel time before leaving.']],
+    folklore:'Ask a recognised local guide or museum about regional legends. Treat paranormal or horror claims as folklore unless independently verified; do not enter abandoned or restricted places.',
+    transport:'Compare rail, bus, air and licensed local transport. Check schedules, station/airport distance, last-mile transfers and cancellation rules directly with providers.',
+    stay:'Compare accommodation by location, recent reviews, total price including taxes, safety, cancellation policy and verified contact details.',
+    safety:'Check official weather and travel advisories, local rules, opening hours and emergency contacts. Avoid isolated or restricted areas.'
+  };
+}
+
+function fillTripSample(){
+  document.getElementById('destination').value='Jaipur';
+  document.getElementById('originCity').value='Bikaner';
+  document.getElementById('days').value=3;
+  document.getElementById('people').value=2;
+  document.getElementById('tripBudget').value=24000;
+  document.getElementById('tripSaved').value=6000;
+  const future=new Date();future.setMonth(future.getMonth()+3);
+  document.getElementById('tripDate').value=future.toISOString().slice(0,10);
+  makeTrip();
+}
+
+function makeTrip(){
+  const dest=document.getElementById('destination').value.trim(),
+        origin=document.getElementById('originCity').value.trim(),
+        days=Math.min(60,Math.max(1,Math.floor(+document.getElementById('days').value||1))),
+        people=Math.min(30,Math.max(1,Math.floor(+document.getElementById('people').value||1))),
+        budget=Math.max(0,+document.getElementById('tripBudget').value||0),
+        saved=Math.max(0,+document.getElementById('tripSaved').value||0),
+        date=document.getElementById('tripDate').value;
+  const el=document.getElementById('tripResult'),guide=document.getElementById('tripGuide');
+  guide.classList.remove('show');
+  if(!dest){el.innerHTML='Please enter your destination first.';el.classList.add('show');return}
+  if(!(budget>0)){el.innerHTML='Please enter a trip budget greater than ₹0.';el.classList.add('show');return}
+  if(saved>budget){el.innerHTML='Already-saved amount cannot be greater than the trip budget. Please check both amounts.';el.classList.add('show');return}
+
+  const remaining=Math.max(0,budget-saved),today=new Date(),todayUTC=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+  let daysLeft=null;
+  if(date){
+    const parts=date.split('-').map(Number),targetUTC=Date.UTC(parts[0],parts[1]-1,parts[2]);
+    daysLeft=Math.round((targetUTC-todayUTC)/86400000);
+    if(daysLeft<0){el.innerHTML='Your selected travel date is in the past. Please choose a future date.';el.classList.add('show');return}
+  }
+
+  let savingText='';
+  if(remaining===0){savingText='<p class="good"><b>Great! Your entered trip budget is already saved.</b></p>'}
+  else if(daysLeft===null){savingText=`<p><b>Saving target:</b> ${moneyFmt(remaining/12)} per month if you plan to save over 12 months.</p>`}
+  else if(daysLeft===0){savingText=`<p><b>Travel date is today.</b> Remaining target: ${moneyFmt(remaining)}.</p>`}
+  else if(daysLeft<30){savingText=`<p><b>Short-term saving target:</b> ${moneyFmt(remaining/daysLeft)} per day for ${daysLeft} days.</p>`}
+  else {const months=daysLeft/30.4375;savingText=`<p><b>Monthly saving target:</b> ${moneyFmt(remaining/months)} per month for about ${months.toFixed(1)} months (${daysLeft} days).</p>`}
+
+  const perPerson=budget/people,perDay=budget/days,alloc=[['Transport',.30],['Stay',.30],['Food',.20],['Activities',.10],['Emergency buffer',.10]];
+  el.innerHTML=`<strong class="res-title">Your trip budget: ${escapeHtml(dest)}</strong><p>• Duration: ${days} days · Travellers: ${people}<br>• Total budget: ${moneyFmt(budget)} · Per person: ${moneyFmt(perPerson)}<br>• Group budget per day: ${moneyFmt(perDay)}<br>• Already saved: ${moneyFmt(saved)} · Still needed: ${moneyFmt(remaining)}</p>${savingText}<p class="muted">Planning estimate based only on your entered numbers.</p>`;
+  el.classList.add('show');
+
+  const d=destinationData(dest),
+        itinerary=Array.from({length:days},(_,i)=>{const items=i===0?d.famous.slice(0,2):i===1?d.famous.slice(2).concat(d.nature.slice(0,1)):i%2===0?d.nature:d.famous;return `<li><b>Day ${i+1}:</b> ${items.map(x=>escapeHtml(x[0])).join(' · ')||'Explore a nearby public attraction'} <span class="muted">— Keep flexible for travel time, meals and rest.</span></li>`}).join('');
+  const split=alloc.map(([name,pct])=>`<div class="budget-line"><span>${name}</span><div class="budget-track"><div class="budget-fill" style="width:${pct*100}%"></div></div><b>${moneyFmt(budget*pct)}</b></div>`).join('');
+  const list=arr=>arr.map(x=>`<li><b>${escapeHtml(x[0])}:</b> ${escapeHtml(x[1])}</li>`).join('');
+
+  guide.innerHTML=`<div class="guide-kicker">Destination starter guide</div><h3 style="margin:4px 0">${escapeHtml(d.name)}</h3><p class="muted">${origin?'Starting from '+escapeHtml(origin)+' · ':''}${days}-day outline for ${people} traveller(s).</p><div class="guide-grid"><div class="guide-card"><h4>🏛️ Famous & historic places</h4><ul>${list(d.famous)}</ul></div><div class="guide-card"><h4>🌿 Hidden & nature ideas</h4><ul>${list(d.nature)}</ul></div><div class="guide-card"><h4>🌙 Folklore & unusual stories</h4><p>${escapeHtml(d.folklore)}</p></div><div class="guide-card"><h4>🚌 Transport planning</h4><p>${escapeHtml(d.transport)}</p></div><div class="guide-card"><h4>🛏️ Hotel / stay checklist</h4><p>${escapeHtml(d.stay)}</p></div><div class="guide-card"><h4>🛡️ Safety reminders</h4><p>${escapeHtml(d.safety)}</p></div></div><div class="guide-card" style="margin-top:12px"><h4>🗓️ Suggested ${days}-day itinerary</h4><ol>${itinerary}</ol></div><div class="guide-card" style="margin-top:12px"><h4>📊 Suggested budget split</h4><div class="budget-bars">${split}</div></div>`;
+  guide.classList.add('show');
+}
+
+function fillBizSample(){
+  document.getElementById('bizArea').value='Pugal Highway Junction, Bikaner';
+  document.getElementById('bizBudget').value=800000;
+  document.getElementById('bizType').value='Highway';
+  document.getElementById('bizNeed').value='Solar / electrical service';
+  document.getElementById('bizDemand').value='Growing rooftop solar installations and agricultural pump users in nearby villages with few local repair technicians.';
+  makeBusiness();
+}
+
+function makeBusiness(){
+  let area=document.getElementById('bizArea').value.trim(),
+      budget=+document.getElementById('bizBudget').value||0,
+      need=document.getElementById('bizNeed').value,
+      type=document.getElementById('bizType').value,
+      demand=document.getElementById('bizDemand').value.trim(),
+      el=document.getElementById('bizResult');
+  if(!area){el.innerHTML='Please enter the area you want to research.';el.classList.add('show');return}
+  let checks=[
+    'Map existing competitors within 15–30 km and note their pricing.',
+    'Talk to 15–20 local residents or customers to confirm actual demand.',
+    'Verify shop/land agreement, electricity load, access and required local registrations.',
+    'Separate one-time setup cost from 6 months of fixed running expenses.',
+    'Calculate monthly break-even sales and test a low-demand month.'
+  ];
+  el.innerHTML=`<strong class="res-title">Opportunity research: ${escapeHtml(need)} in ${escapeHtml(area)}</strong><p>Area type: ${escapeHtml(type)} · Budget entered: ${moneyFmt(budget)}</p><p><b>First checks to complete:</b></p><ol>${checks.map(x=>'<li>'+x+'</li>').join('')}</ol><p><b>Demand notes:</b> ${escapeHtml(demand||'Not provided yet.')}</p><p class="muted"><b>Next step:</b> Compare at least three existing alternatives before committing funds.</p>`;
+  el.classList.add('show');
+}
+
+function fillProblemSample(){
+  document.getElementById('problemType').value='Land / property documents';
+  document.getElementById('problemText').value='Need to verify old family agricultural land mutation entries and boundary records before dividing or selling a plot.';
+  makeProblem();
+}
+
+function makeProblem(){
+  let type=document.getElementById('problemType').value,
+      desc=document.getElementById('problemText').value.trim(),
+      el=document.getElementById('problemResult');
+  if(!desc){el.innerHTML='Please describe the problem in a few sentences.';el.classList.add('show');return}
+  let list=type.includes('Land')?[
+    'Create a dated timeline of ownership, registry and mutation events.',
+    'Keep original papers secure and prepare photocopies for office visits.',
+    'Obtain certified Jamabandi / Khasra / mutation copies from the local revenue or land-record office.',
+    'Consult a qualified property lawyer before signing any agreement or transfer.'
+  ]:[
+    'Write a short dated timeline of events and gather bills, receipts or messages.',
+    'Identify the exact department, company desk or professional responsible.',
+    'Submit your query/application in writing and keep the receipt or reference number.',
+    'Maintain a single folder with copies of every submission and reply.'
+  ];
+  el.innerHTML=`<strong class="res-title">Action checklist · ${escapeHtml(type)}</strong><p>${escapeHtml(desc)}</p><ol>${list.map(x=>'<li>'+x+'</li>').join('')}</ol><p class="muted">General organizational guidance only — not a legal opinion.</p>`;
+  el.classList.add('show');
+}
+
+/* Money Manager */
+let txs=[];
+try{txs=JSON.parse(localStorage.getItem('sl360_transactions')||'[]')}catch(e){txs=[]}
+
+const goalInput=document.getElementById('savingsGoal');
+try{
+  const savedGoal=localStorage.getItem('sl360_savings_goal');
+  if(savedGoal!==null)goalInput.value=savedGoal;
+}catch(e){}
+
+function showTxMsg(text,isErr){
+  const m=document.getElementById('txMsg');
+  m.textContent=text;
+  m.className='inline-msg show '+(isErr?'err':'ok');
+  clearTimeout(m._t);
+  m._t=setTimeout(()=>m.classList.remove('show'),3200);
+}
+
+function saveTx(){
+  try{localStorage.setItem('sl360_transactions',JSON.stringify(txs))}
+  catch(e){showTxMsg('Could not save in this browser. Check storage settings.',true)}
+}
+
+function addTransaction(){
+  let type=document.getElementById('txType').value,
+      category=document.getElementById('txCategory').value,
+      amount=+document.getElementById('txAmount').value,
+      date=document.getElementById('txDate').value,
+      note=document.getElementById('txNote').value.trim();
+  if(!(amount>0)){showTxMsg('Please enter an amount greater than ₹0.',true);return}
+  txs.unshift({id:Date.now(),type,category,amount,date,note});
+  saveTx();
+  document.getElementById('txAmount').value='';
+  document.getElementById('txNote').value='';
+  renderTx();
+  showTxMsg('Transaction saved.',false);
+}
+
+function deleteTx(id){txs=txs.filter(t=>t.id!==id);saveTx();renderTx()}
+function clearTransactions(){
+  if(!txs.length)return;
+  if(confirm('Delete all transactions saved in this browser?')){txs=[];saveTx();renderTx()}
+}
+
+function renderTx(){
+  let income=txs.filter(t=>t.type==='income').reduce((a,t)=>a+t.amount,0),
+      expense=txs.filter(t=>t.type==='expense').reduce((a,t)=>a+t.amount,0),
+      balance=income-expense;
+  document.getElementById('totalIncome').textContent=moneyFmt(income);
+  document.getElementById('totalExpense').textContent=moneyFmt(expense);
+  document.getElementById('balance').textContent=moneyFmt(balance);
+  document.getElementById('entryCount').textContent=txs.length;
+  document.getElementById('homeSavings').textContent=moneyFmt(balance)+' balance';
+
+  let goal=Math.max(0,+goalInput.value||0),
+      pct=goal?Math.max(0,Math.min(100,balance/goal*100)):0;
+  document.getElementById('goalText').textContent=goal
+    ?`${moneyFmt(Math.max(0,balance))} saved toward ${moneyFmt(goal)} (${Math.round(pct)}%).`
+    :'Set a savings target above.';
+  document.getElementById('goalBar').style.width=pct+'%';
+
+  /* Category Breakdown */
+  const catBox=document.getElementById('catBreakdown');
+  if(expense>0){
+    const totals={};
+    txs.filter(t=>t.type==='expense').forEach(t=>{totals[t.category]=(totals[t.category]||0)+t.amount});
+    const sorted=Object.entries(totals).sort((a,b)=>b[1]-a[1]);
+    catBox.innerHTML=sorted.map(([cat,val])=>{
+      const share=Math.round((val/expense)*100);
+      return `<div class="budget-line"><span>${escapeHtml(cat)} (${share}%)</span><div class="budget-track"><div class="budget-fill" style="width:${share}%;background:var(--blue)"></div></div><b>${moneyFmt(val)}</b></div>`;
+    }).join('');
+  } else {
+    catBox.innerHTML='<p class="muted">Add expense entries to see category spending.</p>';
+  }
+
+  document.getElementById('txRows').innerHTML=txs.length
+    ?txs.map(t=>`<tr><td>${escapeHtml(t.date||'—')}</td><td>${t.type==='income'?'<span class="good"><b>Income</b></span>':'Expense'}</td><td>${escapeHtml(t.category)}</td><td>${escapeHtml(t.note||'—')}</td><td><b>${t.type==='income'?'+':'−'}${moneyFmt(t.amount)}</b></td><td><button class="delete" onclick="deleteTx(${t.id})">Remove</button></td></tr>`).join('')
+    :'<tr><td colspan="6" class="empty">No transactions yet. Add your first entry above.</td></tr>';
+}
+
+goalInput.addEventListener('input',()=>{
+  try{localStorage.setItem('sl360_savings_goal',goalInput.value)}catch(e){}
+  renderTx();
+});
+
+const todayLocal=new Date();
+const todayString=new Date(todayLocal.getTime()-todayLocal.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById('txDate').value=todayString;
+document.getElementById('tripDate').min=todayString;
+renderTx();
+</script>
+</body>
+</html>
