@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMART LIFE 360</title>
+  <style>
+    /* Basic Reset & Modern Variables */
+    :root {
+      --sky: #0ea5e9;
+      --sky-light: #38bdf8;
+      --sky-dark: #0284c7;
+      --orange: #f97316;
+      --orange-light: #fb923c;
+      --orange-dark: #ea580c;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Noto Sans Devanagari, sans-serif;
+    }
+
+    body {
+      line-height: 1.65;
+      color: #1e293b;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 30%, #fff7ed 100%);
+      min-height: 100vh;
+    }
+
+    /* Animated Intro Video / Splash Screen */
+    #introSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at top left, #0369a1 0%, #0f172a 55%, #7c2d12 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem;
+      color: #fff;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #introSplash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #introCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.45;
+    }
+
+    .splash-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      animation: popIn 0.9s ease forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .splash-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .splash-welcome {
+      font-size: 1.25rem;
+      color: #fed7aa;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.5px;
+    }
+
+    .splash-title {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-sky {
+      color: #38bdf8;
+    }
+
+    .brand-orange {
+      color: #fb923c;
+    }
+
+    .splash-maker {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+      background: linear-gradient(90deg, rgba(14,165,233,0.35), rgba(249,115,22,0.35));
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      padding: 0.55rem 1.3rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .splash-progress-wrap {
+      width: min(320px, 80vw);
+      height: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 auto 1.25rem;
+    }
+
+    .splash-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #f97316);
+      animation: loadBar 4.2s linear forwards;
+    }
+
+    @keyframes loadBar {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .splash-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Header & Multi-Page Navigation */
+    header {
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 65%, #27201c 100%);
+      color: #fff;
+      padding: 0.85rem 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, #38bdf8, #f97316) 1;
+    }
+
+    .brand-logo {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-tab {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.46rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(56, 189, 248, 0.22);
+      color: #fff;
+      border-color: #38bdf8;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(90deg, #0284c7, #f97316);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.35);
+    }
+
+    .lang-picker {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #0f172a;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      font-size: 0.82rem;
+    }
+
+    .lang-picker select {
+      background: transparent;
+      color: #fff;
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .lang-picker select option {
+      background: #1e293b;
+      color: #fff;
+    }
+
+    /* Multi-Page Views */
+    .page-view {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .page-view.active-page {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner on Home Page */
+    .hero {
+      background: linear-gradient(135deg, #0369a1 0%, #0f172a 55%, #c2410c 100%);
+      color: white;
+      text-align: center;
+      padding: 3.5rem 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+      font-weight: 900;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.6px;
+    }
+
+    .hero p {
+      font-size: 1.04rem;
+      max-width: 760px;
+      margin: 0 auto 1.6rem;
+      color: #f1f5f9;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #0ea5e9, #0284c7);
+      color: #fff;
+      padding: 0.68rem 1.3rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-orange {
+      background: linear-gradient(90deg, #f97316, #ea580c);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-orange:hover {
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    /* Container & Beautiful Cards */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+      border-top: 4px solid #0ea5e9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:nth-child(even) {
+      border-top-color: #f97316;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .card h3 {
+      margin-bottom: 0.45rem;
+      color: #0f172a;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: #475569;
+    }
+
+    /* Tool Page Layout */
+    .tool-section {
+      max-width: 1080px;
+      margin: 1.8rem auto;
+      padding: 0 1rem;
+    }
+
+    .tool-card {
+      background: #fff;
+      padding: 1.75rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+      border-top: 5px solid #0ea5e9;
+    }
+
+    .tool-card.orange-top {
+      border-top-color: #f97316;
+    }
+
+    .page-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 0.6rem;
+    }
+
+    .tool-card h3 {
+      color: #0f172a;
+      font-size: 1.4rem;
+    }
+
+    .tool-sub {
+      color: #475569;
+      font-size: 0.94rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .step-title {
+      background: linear-gradient(90deg, #e0f2fe, #fff7ed);
+      color: #0f172a;
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 1.1rem 0 0.8rem;
+      border-left: 4px solid #f97316;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.65rem 0.8rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      color: #0f172a;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #0ea5e9;
+    }
+
+    .form-group textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .output-box {
+      margin-top: 1.2rem;
+      padding: 1.2rem 1.3rem;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #0ea5e9;
+      font-size: 0.95rem;
+      color: #0f172a;
+      display: none;
+    }
+
+    .output-box.active {
+      display: block;
+    }
+
+    .output-box ul {
+      margin-left: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .output-box li {
+      margin-bottom: 0.45rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .badge-high { background: #dcfce7; color: #166534; }
+    .badge-med { background: #fef9c3; color: #854d0e; }
+    .badge-low { background: #fee2e2; color: #991b1b; }
+
+    /* Founder Introduction Page Styling */
+    .founder-hero {
+      background: linear-gradient(135deg, #0284c7 0%, #0f172a 55%, #ea580c 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .founder-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #fff;
+      border: 4px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .founder-meta h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .founder-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+
+    .f-tag {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .intro-story-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #f97316;
+      border-radius: 10px;
+      padding: 1.35rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+      color: #1e293b;
+    }
+
+    .intro-story-box p {
+      margin-bottom: 0.85rem;
+    }
+
+    .intro-story-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Simple Visual Cards & Tables */
+    .simple-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+
+    .simple-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.95rem;
+    }
+
+    .simple-box .big-num {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.2rem 0;
+    }
+
+    .simple-box .hint {
+      font-size: 0.82rem;
+      color: #475569;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 0.8rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 0.6rem 0.55rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    tr.total-row td {
+      background: #e0f2fe;
+      font-weight: 800;
+      color: #0c4a6e;
+      border-top: 2px solid #0284c7;
+    }
+
+    .del-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Voice Assistant Floating Panel */
+    .voice-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: linear-gradient(90deg, #0284c7, #f97316);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.32);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .voice-panel {
+      position: fixed;
+      bottom: 78px;
+      right: 20px;
+      width: min(360px, calc(100vw - 32px));
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.25);
+      z-index: 60;
+      padding: 1rem;
+      display: none;
+    }
+
+    .voice-panel.open {
+      display: block;
+    }
+
+    .voice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .voice-log {
+      max-height: 190px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 0.65rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .voice-msg {
+      margin-bottom: 0.5rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .voice-user { background: #e0f2fe; color: #0c4a6e; text-align: right; }
+    .voice-bot { background: #fff7ed; color: #7c2d12; }
+
+    .voice-controls {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .voice-controls input {
+      flex: 1;
+      padding: 0.48rem 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: #0f172a;
+      color: #94a3b8;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      border-top: 3px solid transparent;
+      border-image: linear-gradient(90deg, #38bdf8, #f97316) 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STARTING ANIMATED INTRO VIDEO / SPLASH SCREEN -->
+  <div id="introSplash">
+    <canvas id="introCanvas"></canvas>
+    <div class="splash-content">
+      <div class="splash-badge">Startup Launch Presentation</div>
+      <div class="splash-welcome">Welcome in</div>
+      <div class="splash-title">
+        <span class="brand-sky">SMART LIFE</span> <span class="brand-orange">360</span>
+      </div>
+      <div class="splash-maker">Made by Gajender Singh Bhadercha</div>
+      <div class="splash-progress-wrap">
+        <div class="splash-progress-bar"></div>
+      </div>
+      <div class="splash-actions">
+        <button class="btn btn-orange" onclick="enterWebsite()">Enter Website &rarr;</button>
+        <button class="btn btn-outline" onclick="playIntroVoice()">🔊 Play Welcome Voice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER & MULTI-PAGE NAVIGATION (NO NAME WITH WEBSITE NAME) -->
+  <header>
+    <div class="brand-logo" onclick="openPage('homePage')">
+      <span class="brand-sky">SMART LIFE</span> <span class="brand-orange">360</span>
+    </div>
+    <nav>
+      <button class="nav-tab active" data-page="homePage" onclick="openPage('homePage')" id="nav_home">Home</button>
+      <button class="nav-tab" data-page="travelPage" onclick="openPage('travelPage')" id="nav_travel">India Travel</button>
+      <button class="nav-tab" data-page="businessPage" onclick="openPage('businessPage')" id="nav_invest">Business Check</button>
+      <button class="nav-tab" data-page="moneyPage" onclick="openPage('moneyPage')" id="nav_money">Money &amp; Saving</button>
+      <button class="nav-tab" data-page="problemPage" onclick="openPage('problemPage')" id="nav_problem">Case Help</button>
+      <button class="nav-tab" data-page="aboutPage" onclick="openPage('aboutPage')" id="nav_about">Founder Intro</button>
+      <div class="lang-picker">
+        <label for="langSelect" id="ui_langLabel">Lang:</label>
+        <select id="langSelect" onchange="changeLanguage(this.value)">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="bn">বাংলা</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+          <option value="mr">मराठी</option>
+          <option value="gu">ગુજરાતી</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== PAGE 1: HOME PAGE ==================== -->
+  <main id="homePage" class="page-view active-page">
+    <section class="hero">
+      <h2>Welcome to <span class="brand-sky">SMART LIFE</span> <span class="brand-orange">360</span></h2>
+      <p id="ui_heroDesc">Your all-in-one digital companion for smart India travel budgeting, business feasibility &amp; cost calculation, yearly income &amp; 6-bucket next-year saving tables, case-checked problem solving, and voice assistance—each organized on its own dedicated page.</p>
+      <div class="btn-group">
+        <button class="btn" onclick="openPage('travelPage')" id="btn_goTravel">Open India Travel Page</button>
+        <button class="btn btn-orange" onclick="openPage('businessPage')" id="btn_goInvest">Open Business Check Page</button>
+        <button class="btn btn-outline" onclick="openPage('aboutPage')" id="btn_goAbout">Founder Introduction</button>
+        <button class="btn btn-outline" onclick="replayIntroVideo()">▶ Replay Welcome Video</button>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="card">
+        <div>
+          <h3>1. India Travel &amp; Saving Page</h3>
+          <p>Dedicated page with real per-day hotel, food, local travel &amp; activity rates, famous/viral/horror spots, and exact daily/monthly trip saving targets.</p>
+        </div>
+        <button class="btn" onclick="openPage('travelPage')">Go to India Travel &rarr;</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>2. Customer Business Check Page</h3>
+          <p>Dedicated page where you enter any business of your choice and any distance gap (e.g., 50 km) to check workability and item-wise setup cost.</p>
+        </div>
+        <button class="btn btn-orange" onclick="openPage('businessPage')">Go to Business Check &rarr;</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>3. Money &amp; Next Year Saving Page</h3>
+          <p>Dedicated page to enter current year full income &amp; monthly spend, generating a 12-month Next Year Saving Table across 6 buckets.</p>
+        </div>
+        <button class="btn" onclick="openPage('moneyPage')">Go to Money Hisab &rarr;</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>4. Case-Checked Problem Help Page</h3>
+          <p>Dedicated page that investigates your problem category first and provides practical, step-by-step action guidance.</p>
+        </div>
+        <button class="btn btn-orange" onclick="openPage('problemPage')">Go to Case Help &rarr;</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>5. Founder Introduction Page</h3>
+          <p>Dedicated page introducing the founder behind this first startup initiative from Khajuwala, Bikaner, Rajasthan, India.</p>
+        </div>
+        <button class="btn" onclick="openPage('aboutPage')">Read Founder Intro &rarr;</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 2: INDIA TRAVEL PAGE ==================== -->
+  <section id="travelPage" class="page-view">
+    <div class="tool-section">
+      <div class="tool-card">
+        <div class="page-header-row">
+          <h3>India Travel Real Cost, Places, Food, Activities &amp; Trip Saving</h3>
+          <button class="btn btn-sm btn-orange" onclick="openPage('homePage')">&larr; Back to Home</button>
+        </div>
+        <p class="tool-sub">Calculates realistic stay nights (Days - 1 for hotel nights), per-person per-day food/travel/activities, city cost tier, and exact daily/monthly savings needed.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="tripPlace">India Destination</label>
+            <input type="text" id="tripPlace" placeholder="e.g. Manali, Jaipur, Goa, Udaipur, Varanasi, Leh">
+          </div>
+          <div class="form-group">
+            <label for="tripDays">Days</label>
+            <input type="number" id="tripDays" min="1" value="4">
+          </div>
+          <div class="form-group">
+            <label for="tripPeople">Travellers</label>
+            <input type="number" id="tripPeople" min="1" value="2">
+          </div>
+          <div class="form-group">
+            <label for="tripStyle">Stay &amp; Travel Style</label>
+            <select id="tripStyle">
+              <option value="budget">Budget / Backpacker (Hostel/Budget Room, Bus/Shared)</option>
+              <option value="comfort" selected>Standard / Comfort (Clean Hotel, Cab/Auto, Good Food)</option>
+              <option value="premium">Premium / Family Comfort (3-4 Star / Private Cab)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tripBudget">Your Target Trip Budget (₹)</label>
+            <input type="number" id="tripBudget" min="500" value="30000">
+          </div>
+          <div class="form-group">
+            <label for="tripSaved">Already Saved (₹)</label>
+            <input type="number" id="tripSaved" min="0" value="5000">
+          </div>
+          <div class="form-group">
+            <label for="tripMonths">Months Left to Save</label>
+            <input type="number" id="tripMonths" min="1" value="5">
+          </div>
+        </div>
+        <button class="btn" onclick="planIndiaTrip()">Run Real Cost &amp; Saving Calculation</button>
+        <div class="output-box" id="tripOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: BUSINESS CHECK PAGE ==================== -->
+  <section id="businessPage" class="page-view">
+    <div class="tool-section">
+      <div class="tool-card orange-top">
+        <div class="page-header-row">
+          <h3>Customer Business Feasibility Check &amp; Approximate Item-Wise Cost</h3>
+          <button class="btn btn-sm" onclick="openPage('homePage')">&larr; Back to Home</button>
+        </div>
+        <p class="tool-sub">Enter <strong>any business you want</strong> and <strong>any distance/gap</strong> (50 km is only an example). Checks whether that business can work at that location and breaks down approximate costs for every item.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custBusiness">Business You Want to Start (Customer Choice)</label>
+            <input type="text" id="custBusiness" placeholder="e.g. Petrol Pump, EV Station, Hotel, Kirana, Medical, Dairy, Gym, Cafe">
+          </div>
+          <div class="form-group">
+            <label for="custLocation">Location / Belt / Highway Name</label>
+            <input type="text" id="custLocation" placeholder="e.g. Village hub, Highway stretch, Town market">
+          </div>
+          <div class="form-group">
+            <label for="custGapKm">Nearest Similar Business Distance (km) — 50 km is just an example</label>
+            <input type="number" id="custGapKm" min="0" value="50">
+          </div>
+          <div class="form-group">
+            <label for="custCrowd">People Living / Passing Daily</label>
+            <select id="custCrowd">
+              <option value="high">High (Busy highway, town, or dense population)</option>
+              <option value="medium" selected>Medium (Regular local village/suburb/route)</option>
+              <option value="low">Low (Sparse/remote area with few passersby)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="custBudget">Your Available Budget (₹)</label>
+            <input type="number" id="custBudget" min="5000" value="2500000">
+          </div>
+        </div>
+        <button class="btn btn-orange" onclick="checkCustomerBusiness()">Check Workability &amp; Item-Wise Cost</button>
+        <div class="output-box" id="investOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: MONEY & NEXT YEAR SAVING PAGE ==================== -->
+  <section id="moneyPage" class="page-view">
+    <div class="tool-section">
+      <div class="tool-card">
+        <div class="page-header-row">
+          <h3>Current Year Income, Monthly Expense &amp; Next Year 6-Bucket Saving Plan</h3>
+          <button class="btn btn-sm btn-orange" onclick="openPage('homePage')">&larr; Back to Home</button>
+        </div>
+        <p class="tool-sub">Pehle <strong>is saal ki poori income</strong> daalein, phir <strong>har mahine kis cheez par kitna kharch</strong> hota hai woh likhein. System aapko <strong>agle saal ke 12 mahine ki alag-alag bachat table</strong> (Family Health, Food, Clothes, Baccho ka Kharch, Future Saving, Personal Saving) bana kar dega.</p>
+
+        <div class="step-title">Step 1: Is Saal Ki Poori Income Likhein (Current Year Full Income)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="annualIncomeInput">Current Year Ki Full Income (Poore Saal Ki Aamdani ₹)</label>
+            <input type="number" id="annualIncomeInput" min="0" placeholder="e.g. 600000" oninput="recalculateMoneyAll()">
+          </div>
+          <div class="form-group">
+            <label for="monthlyAvgIncomeView">Is Hisaab Se Har Mahine Ki Aamdani (Monthly Average)</label>
+            <input type="text" id="monthlyAvgIncomeView" readonly value="₹0 / mahina" style="background:#f1f5f9;font-weight:700;">
+          </div>
+        </div>
+
+        <div class="step-title">Step 2: Har Mahine Kis Cheez Par Kitna Kharch Hota Hai (Monthly Expense Details)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="expMonthSelect">Kaunsa Mahina (Month)</label>
+            <select id="expMonthSelect">
+              <option value="January">January</option>
+              <option value="February">February</option>
+              <option value="March">March</option>
+              <option value="April">April</option>
+              <option value="May">May</option>
+              <option value="June">June</option>
+              <option value="July">July</option>
+              <option value="August">August</option>
+              <option value="September">September</option>
+              <option value="October">October</option>
+              <option value="November">November</option>
+              <option value="December">December</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="expCategory">Kis Cheez Par Kharch Hua?</label>
+            <select id="expCategory">
+              <option value="Food & Ration">Food &amp; Ration (Khana / Sabzi / Kirana)</option>
+              <option value="Family Health & Medicine">Family Health &amp; Medicine (Dawai / Ilaj)</option>
+              <option value="Clothes & Shopping">Clothes &amp; Shopping (Kapde)</option>
+              <option value="Children Education & Needs">Children (Baccho ki Padhai / School / Zaroorat)</option>
+              <option value="Rent, Bijli & Bills">Rent, Bijli, Gas &amp; Recharge</option>
+              <option value="Unnecessary / Faltu Spend">Bematlab / Faltu Kharch (Extra Show-off / Junk)</option>
+              <option value="Other Expense">Other (Koi Aur Kaam)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="expAmount">Kitna Paisa Kharch Hua (₹)</label>
+            <input type="number" id="expAmount" min="1" placeholder="e.g. 5000">
+          </div>
+          <div class="form-group">
+            <label for="expNote">Kaam Ka Naam (Note)</label>
+            <input type="text" id="expNote" placeholder="e.g. Ghar ka ration, bachho ki fees">
+          </div>
+        </div>
+        <div class="btn-group" style="justify-content:flex-start;margin-bottom:0.8rem;">
+          <button class="btn" onclick="addMonthlyExpense()">Kharch Jodein</button>
+          <button class="btn btn-orange" onclick="loadSampleYearData()">Sample Hisab Bharein</button>
+          <button class="del-btn" style="padding:0.65rem 1rem;" onclick="clearMoneyData()">Sab Saaf Karein</button>
+        </div>
+
+        <div class="simple-cards">
+          <div class="simple-box">
+            <div class="hint">1. Current Year Full Income</div>
+            <div class="big-num" id="cardYearIncome">₹0</div>
+            <div class="hint" id="cardMonthIncomeHint">₹0 / mahina</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">2. Darj Kiya Gaya Kul Kharch</div>
+            <div class="big-num" id="cardTotalExpense">₹0</div>
+            <div class="hint" id="cardAvgMonthExpenseHint">Avg ₹0 / mahina</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">3. Bematlab / Faltu Kharch</div>
+            <div class="big-num" id="cardWasteExpense" style="color:#b91c1c;">₹0</div>
+            <div class="hint">Ise rokne se bachat badhegi</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">4. Next Year Kul Bachat (12 Mahine)</div>
+            <div class="big-num" id="cardNextYearTotalSave" style="color:#15803d;">₹0</div>
+            <div class="hint" id="cardNextMonthTotalSaveHint">₹0 / mahina 6 hisson mein</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Mahina (Month)</th>
+                <th>Kis Cheez Par Kharch</th>
+                <th>Vivran (Note)</th>
+                <th>Rashi (₹)</th>
+                <th>Hataayein</th>
+              </tr>
+            </thead>
+            <tbody id="expenseLogBody">
+              <tr><td colspan="5" style="text-align:center;color:#64748b;">Abhi koi kharch nahi joda gaya. Upar se mahina aur kharch jodein.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="step-title" style="margin-top:1.4rem;">Step 3: Next Year Ke Liye Har Mahine Ki Alag-Alag Saving Table (6 Hisson Mein)</div>
+        <div class="simple-cards">
+          <div class="simple-box">
+            <div class="hint">1. Family Health Saving (20%)</div>
+            <div class="big-num" id="bHealth">₹0/mo</div>
+            <div class="hint" id="bHealthYr">Saal ka: ₹0</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">2. Food Expenses Saving (20%)</div>
+            <div class="big-num" id="bFood">₹0/mo</div>
+            <div class="hint" id="bFoodYr">Saal ka: ₹0</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">3. Clothes Expenses Saving (10%)</div>
+            <div class="big-num" id="bClothes">₹0/mo</div>
+            <div class="hint" id="bClothesYr">Saal ka: ₹0</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">4. Baccho Ka Kharch Saving (20%)</div>
+            <div class="big-num" id="bKids">₹0/mo</div>
+            <div class="hint" id="bKidsYr">Saal ka: ₹0</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">5. Future Saving (20%)</div>
+            <div class="big-num" id="bFuture">₹0/mo</div>
+            <div class="hint" id="bFutureYr">Saal ka: ₹0</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">6. Personal Saving (10%)</div>
+            <div class="big-num" id="bPersonal">₹0/mo</div>
+            <div class="hint" id="bPersonalYr">Saal ka: ₹0</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Mahina (Next Year)</th>
+                <th>Family Health (20%)</th>
+                <th>Food Expenses (20%)</th>
+                <th>Clothes Expenses (10%)</th>
+                <th>Baccho Ka Kharch (20%)</th>
+                <th>Future Saving (20%)</th>
+                <th>Personal Saving (10%)</th>
+                <th>Kul Mahine Ki Bachat</th>
+              </tr>
+            </thead>
+            <tbody id="nextYearSavingTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="output-box active" id="easyMoneySummary" style="margin-top:1rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: CASE HELP PAGE ==================== -->
+  <section id="problemPage" class="page-view">
+    <div class="tool-section">
+      <div class="tool-card orange-top">
+        <div class="page-header-row">
+          <h3>Case Investigation &amp; Practical Problem Solution</h3>
+          <button class="btn btn-sm" onclick="openPage('homePage')">&larr; Back to Home</button>
+        </div>
+        <p class="tool-sub">Apni problem likhein—system pehle aapke <strong>case ka prakar aur jaanch (case check)</strong> karega, phir us case ke mutabik sahi aur safe tarika batayega. (Password, OTP ya ID number na likhein.)</p>
+        <div class="form-group" style="margin-bottom:0.9rem;">
+          <label for="probInput">Apna Case / Problem Likhein</label>
+          <textarea id="probInput" placeholder="Example: Mera udhar/paisa atak gaya hai, ya business mein nuksan ho raha hai, ya ghar/parivar mein vivad hai..."></textarea>
+        </div>
+        <button class="btn btn-orange" onclick="solveProblem()">Case Ki Jaanch Karein &amp; Sahi Tarika Paayein</button>
+        <div class="output-box" id="problemOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: FOUNDER INTRODUCTION PAGE ==================== -->
+  <section id="aboutPage" class="page-view">
+    <div class="tool-section">
+      <div class="tool-card">
+        <div class="page-header-row">
+          <h3>Founder Introduction — About the Creator</h3>
+          <button class="btn btn-sm btn-orange" onclick="openPage('homePage')">&larr; Back to Home</button>
+        </div>
+
+        <div class="founder-hero">
+          <div class="founder-avatar">GS</div>
+          <div class="founder-meta">
+            <h2>Gajender Singh Bhadercha</h2>
+            <p style="color:#e0f2fe;font-weight:600;">Founder &amp; Creator of <span class="brand-sky">SMART LIFE</span> <span class="brand-orange">360</span></p>
+            <div class="founder-tags">
+              <span class="f-tag">Age: 18 Years</span>
+              <span class="f-tag">Khajuwala, Bikaner, Rajasthan, India</span>
+              <span class="f-tag">First Startup Initiative</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-story-box">
+          <p>
+            Hello and welcome! My name is <strong>Gajender Singh Bhadercha</strong>. I am an 18-year-old aspiring entrepreneur from <strong>Khajuwala, located in the Bikaner district of Rajasthan, India</strong>.
+          </p>
+          <p>
+            I built <strong>SMART LIFE 360</strong> entirely from my own ideas and vision, turning every concept that came to my mind into practical digital tools designed to help everyday people plan their travel, evaluate business opportunities, manage household savings, and solve real-life problems with clarity.
+          </p>
+          <p>
+            This platform represents my <strong>very first startup venture</strong>. Built with dedication, curiosity, and a passion for creating useful technology from a small town in Rajasthan, <strong>SMART LIFE 360</strong> is just the beginning of my entrepreneurial journey. Your encouragement, feedback, and support mean the world to me as I continue to grow and improve this initiative.
+          </p>
+        </div>
+
+        <div class="simple-cards">
+          <div class="simple-box">
+            <div class="hint">Founder Name</div>
+            <div class="big-num" style="font-size:1.1rem;">Gajender Singh Bhadercha</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">Age</div>
+            <div class="big-num" style="font-size:1.1rem;">18 Years Old</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">Hometown</div>
+            <div class="big-num" style="font-size:1.1rem;">Khajuwala, Bikaner, Rajasthan</div>
+          </div>
+          <div class="simple-box">
+            <div class="hint">Milestone</div>
+            <div class="big-num" style="font-size:1.1rem;color:#ea580c;">First Startup Venture</div>
+          </div>
+        </div>
+
+        <div class="btn-group" style="justify-content:flex-start;margin-top:1rem;">
+          <button class="btn btn-orange" onclick="supportFounder()">❤️ Support Gajender's First Startup (<span id="supportCount">108</span>)</button>
+          <button class="btn" onclick="openPage('homePage')">Explore All Tools</button>
+        </div>
+        <div class="output-box" id="supportOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (NO NAME WITH WEBSITE NAME) -->
+  <footer>
+    <p id="ui_footer">&copy; 2026 <span class="brand-sky">SMART LIFE</span> <span class="brand-orange">360</span>. All rights reserved.</p>
+  </footer>
+
+  <!-- FLOATING VOICE ASSISTANT -->
+  <button class="voice-fab" onclick="toggleVoicePanel()" title="Voice Assistant">
+    <span>🎤</span>
+    <span id="ui_voiceBtn">Voice Help</span>
+  </button>
+
+  <div class="voice-panel" id="voicePanel">
+    <div class="voice-header">
+      <strong id="ui_voiceTitle">SMART LIFE 360 Voice Assistant</strong>
+      <button class="del-btn" onclick="toggleVoicePanel(false)">✕</button>
+    </div>
+    <div class="voice-log" id="voiceLog">
+      <div class="voice-msg voice-bot">Namaste! Welcome to SMART LIFE 360. Aap bol kar ya likh kar kisi bhi page par ja sakte hain: India Travel, Business Check, Money Saving Table, Case Help, ya Founder Intro.</div>
+    </div>
+    <div class="voice-controls">
+      <input type="text" id="voiceTextInput" placeholder="Bol kar ya likh kar poochein..." onkeydown="if(event.key==='Enter') sendVoiceQuery()">
+      <button class="btn btn-sm" onclick="startSpeechInput()" title="Speak">🎙️</button>
+      <button class="btn btn-sm btn-orange" onclick="sendVoiceQuery()">Send</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#475569;">
+      <label><input type="checkbox" id="voiceSpeakToggle" checked> Jawab bol kar sunayein</label>
+      <span id="voiceStatus">Ready</span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPT -->
+  <script>
+    /* INTRO VIDEO / ANIMATED CANVAS SPLASH */
+    let splashTimer = null;
+
+    function initSplashCanvas() {
+      const canvas = document.getElementById("introCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 48 }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 3.5 + 1.5,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: (Math.random() - 0.5) * 1.2,
+        color: i % 2 === 0 ? "#38bdf8" : "#fb923c"
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = "rgba(255,255,255," + (1 - dist / 130) * 0.22 + ")";
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function playIntroVoice() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance("Welcome in Smart Life 360, made by Gajender Singh Bhadercha.");
+        msg.lang = "en-IN";
+        msg.rate = 0.96;
+        window.speechSynthesis.speak(msg);
+      }
+    }
+
+    function enterWebsite() {
+      clearTimeout(splashTimer);
+      const splash = document.getElementById("introSplash");
+      splash.classList.add("hidden");
+    }
+
+    function replayIntroVideo() {
+      const splash = document.getElementById("introSplash");
+      const bar = splash.querySelector(".splash-progress-bar");
+      bar.style.animation = "none";
+      bar.offsetHeight;
+      bar.style.animation = "loadBar 4.2s linear forwards";
+      splash.classList.remove("hidden");
+      playIntroVoice();
+      clearTimeout(splashTimer);
+      splashTimer = setTimeout(enterWebsite, 4500);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSplashCanvas();
+      splashTimer = setTimeout(enterWebsite, 4500);
+    });
+
+    /* MULTI-PAGE ROUTER (SEPARATE PAGE FOR EVERY WORK) */
+    function openPage(pageId) {
+      document.querySelectorAll(".page-view").forEach(sec => {
+        sec.classList.remove("active-page");
+      });
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add("active-page");
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-page") === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* LANGUAGE SWITCHER */
+    const LANG_TEXT = {
+      en: {
+        navHome: "Home",
+        navTravel: "India Travel",
+        navInvest: "Business Check",
+        navMoney: "Money & Saving",
+        navProblem: "Case Help",
+        navAbout: "Founder Intro",
+        heroDesc: "Your all-in-one digital companion for smart India travel budgeting, business feasibility & cost calculation, yearly income & 6-bucket next-year saving tables, case-checked problem solving, and voice assistance—each organized on its own dedicated page.",
+        voiceBtn: "Voice Help"
+      },
+      hi: {
+        navHome: "मुख्य पेज",
+        navTravel: "भारत यात्रा",
+        navInvest: "व्यापार जाँच",
+        navMoney: "आय व बचत",
+        navProblem: "केस मदद",
+        navAbout: "संस्थापक परिचय",
+        heroDesc: "भारत यात्रा बजट, किसी भी व्यापार की कामयाबी व खर्च, इस साल की आय और अगले साल की ६-हिस्सों वाली बचत तालिका, केस जाँच और वॉइस असिस्टेंट—हर काम के लिए अलग पेज।",
+        voiceBtn: "वॉइस मदद"
+      },
+      hinglish: {
+        navHome: "Home",
+        navTravel: "India Travel",
+        navInvest: "Business Check",
+        navMoney: "Money & Saving",
+        navProblem: "Case Help",
+        navAbout: "Founder Intro",
+        heroDesc: "India travel budget, kisi bhi business ki feasibility & cost, current year income & next year 6-bucket saving table, case check aur voice assistant—har kaam ke liye alag-alag page.",
+        voiceBtn: "Voice Help"
+      },
+      bn: {
+        navHome: "হোম",
+        navTravel: "ভারত ভ্রমণ",
+        navInvest: "ব্যবসা যাচাই",
+        navMoney: "আয় ও সঞ্চয়",
+        navProblem: "কেস সাহায্য",
+        navAbout: "প্রতিষ্ঠাতা পরিচিতি",
+        heroDesc: "ভারত ভ্রমণ বাজেট, ব্যবসার খরচ যাচাই, বার্ষিক আয় ও আগামী বছরের সঞ্চয় তালিকা এবং কেস সমাধান—প্রতিটি কাজের জন্য আলাদা পেজ।",
+        voiceBtn: "ভয়েস সাহায্য"
+      },
+      ta: {
+        navHome: "முகப்பு",
+        navTravel: "இந்தியா பயணம்",
+        navInvest: "தொழில் ஆய்வு",
+        navMoney: "வருமானம் & சேமிப்பு",
+        navProblem: "வழக்கு உதவி",
+        navAbout: "நிறுவனர் அறிமுகம்",
+        heroDesc: "இந்திய பயண பட்ஜெட், தொழில் செலவு ஆய்வு, அடுத்த ஆண்டு சேமிப்பு அட்டவணை மற்றும் வழக்கு உதவி—ஒவ்வொரு பணிக்கும் தனிப் பக்கம்.",
+        voiceBtn: "குரல் உதவி"
+      },
+      te: {
+        navHome: "హోమ్",
+        navTravel: "భారత ప్రయాణం",
+        navInvest: "వ్యాపార తనిఖీ",
+        navMoney: "ఆదాయం & పొదుపు",
+        navProblem: "కేసు సహాయం",
+        navAbout: "వ్యవస్థాపక పరిచయం",
+        heroDesc: "భారత ప్రయాణ బడ్జెట్, వ్యాపార ఖర్చు తనిఖీ, వచ్చే ఏడాది పొదుపు పట్టిక మరియు కేసు సహాయం—ప్రతి పనికి ప్రత్యేక పేజీ.",
+        voiceBtn: "వాయిస్ సహాయం"
+      },
+      mr: {
+        navHome: "मुख्य पान",
+        navTravel: "भारत प्रवास",
+        navInvest: "व्यवसाय तपासणी",
+        navMoney: "उत्पन्न व बचत",
+        navProblem: "केस मदत",
+        navAbout: "संस्थापक परिचय",
+        heroDesc: "भारत प्रवास बजेट, व्यवसाय खर्च तपासणी, पुढील वर्षाचा बचत तक्ता आणि केस मदत—प्रत्येक कामासाठी स्वतंत्र पान.",
+        voiceBtn: "व्हॉइस मदत"
+      },
+      gu: {
+        navHome: "હોમ",
+        navTravel: "ભારત પ્રવાસ",
+        navInvest: "વ્યવસાય ચકાસણી",
+        navMoney: "આવક અને બચત",
+        navProblem: "કેસ મદદ",
+        navAbout: "સ્થાપક પરિચય",
+        heroDesc: "ભારત પ્રવાસ બજેટ, વ્યવસાય ખર્ચ ચકાસણી, આવતા વર્ષનું બચત ટેબલ અને કેસ મદદ—દરેક કામ માટે અલગ પેજ.",
+        voiceBtn: "વૉઇસ મદદ"
+      }
+    };
+
+    let currentLang = "en";
+    function changeLanguage(lang) {
+      currentLang = lang;
+      const t = LANG_TEXT[lang] || LANG_TEXT.en;
+      document.getElementById("nav_home").textContent = t.navHome;
+      document.getElementById("nav_travel").textContent = t.navTravel;
+      document.getElementById("nav_invest").textContent = t.navInvest;
+      document.getElementById("nav_money").textContent = t.navMoney;
+      document.getElementById("nav_problem").textContent = t.navProblem;
+      document.getElementById("nav_about").textContent = t.navAbout;
+      document.getElementById("ui_heroDesc").textContent = t.heroDesc;
+      document.getElementById("ui_voiceBtn").textContent = t.voiceBtn;
+    }
+
+    const fmt = (n) => "₹" + Math.round(n || 0).toLocaleString("en-IN");
+
+    /* SUPPORT BUTTON ON FOUNDER PAGE */
+    let supports = 108;
+    function supportFounder() {
+      supports++;
+      document.getElementById("supportCount").textContent = supports;
+      const out = document.getElementById("supportOutput");
+      out.innerHTML = `<strong>Thank you for supporting Gajender Singh Bhadercha's first startup!</strong> Your encouragement motivates new features and continuous improvement on SMART LIFE 360.`;
+      out.classList.add("active");
+    }
+
+    /* 1. REAL INDIA TRAVEL & SAVING CALCULATION */
+    const PLACE_DB = {
+      manali: {
+        name: "Manali, Himachal Pradesh",
+        tier: 1.15,
+        famous: "Hadimba Devi Temple, Mall Road, Solang Valley, Vashisht",
+        viral: "Atal Tunnel / Sissu viewpoints, Old Manali riverside cafes",
+        horror: "Kullu-Manali highway & old mountain house folklore (avoid isolated roads late at night)",
+        food: "Siddu, fresh trout, momos, thukpa",
+        activities: "Paragliding, river rafting, mountain cafe walks"
+      },
+      jaipur: {
+        name: "Jaipur, Rajasthan",
+        tier: 1.0,
+        famous: "Amber Fort, Hawa Mahal, City Palace, Nahargarh Fort",
+        viral: "Patrika Gate, Panna Meena Ka Kund stepwell, Nahargarh sunset",
+        horror: "Bhangarh Fort haunted folklore (follow official daylight visiting hours)",
+        food: "Pyaaz kachori, dal baati churma, ghewar, kulhad lassi",
+        activities: "Fort tours, block-print/craft shopping, folk evening"
+      },
+      goa: {
+        name: "Goa",
+        tier: 1.25,
+        famous: "Fort Aguada, Basilica of Bom Jesus, North & South Goa beaches",
+        viral: "Fontainhas colorful streets, cliff cafes, sunset points",
+        horror: "Old coastal mansion & night-beach folklore (follow lifeguard zones & avoid dark isolated spots)",
+        food: "Fish curry rice, prawn balchao, bebinca, beach shack snacks",
+        activities: "Water sports, coastal scooty/cab ride, dolphin boat trip"
+      },
+      udaipur: {
+        name: "Udaipur, Rajasthan",
+        tier: 1.05,
+        famous: "City Palace, Lake Pichola, Jagdish Temple, Fateh Sagar",
+        viral: "Ambrai Ghat lake view, sunset rooftop & lakeside cafes",
+        horror: "Local fort & lakeside folk stories (visit open spots during daytime)",
+        food: "Dal baati, kachori, rabri malpua, Rajasthani thali",
+        activities: "Lake Pichola boat ride, Bagore Ki Haveli dance show, old bazaar walk"
+      },
+      varanasi: {
+        name: "Varanasi, Uttar Pradesh",
+        tier: 0.9,
+        famous: "Kashi Vishwanath Corridor, Dashashwamedh & Assi Ghats, Sarnath",
+        viral: "Subah-e-Banaras sunrise boat view, narrow alley street food reels",
+        horror: "Manikarnika / old ghat & alley night folklore (stick to main lit ghats & verified guides)",
+        food: "Kachori sabzi, malaiyyo, blue lassi, banarasi paan",
+        activities: "Ganga aarti, morning boat ride, Sarnath heritage walk"
+      },
+      leh: {
+        name: "Leh-Ladakh",
+        tier: 1.35,
+        famous: "Pangong Lake, Nubra Valley, Thiksey Monastery, Shanti Stupa",
+        viral: "Magnetic Hill, high-pass prayer flag viewpoints, starry camping",
+        horror: "High-altitude desert pass folklore (main real risk is AMS/altitude sickness—acclimatize properly)",
+        food: "Skyu, chhang/butter tea, momos, Ladakhi thukpa",
+        activities: "Monastery trail, valley road trip, stargazing"
+      }
+    };
+
+    const STYLE_RATES = {
+      budget: { label: "Budget / Backpacker", roomPerNight: 1100, peoplePerRoom: 2, foodPerPersonDay: 450, localTravelPerPersonDay: 400, activityPerPersonDay: 350 },
+      comfort: { label: "Standard / Comfort", roomPerNight: 2600, peoplePerRoom: 2, foodPerPersonDay: 850, localTravelPerPersonDay: 800, activityPerPersonDay: 750 },
+      premium: { label: "Premium / Family Comfort", roomPerNight: 5200, peoplePerRoom: 2, foodPerPersonDay: 1500, localTravelPerPersonDay: 1600, activityPerPersonDay: 1400 }
+    };
+
+    function planIndiaTrip() {
+      const placeRaw = document.getElementById("tripPlace").value.trim() || "India Destination";
+      const days = Math.max(1, Math.round(Number(document.getElementById("tripDays").value) || 1));
+      const nights = Math.max(0, days - 1);
+      const people = Math.max(1, Math.round(Number(document.getElementById("tripPeople").value) || 1));
+      const styleKey = document.getElementById("tripStyle").value;
+      const userBudget = Math.max(500, Number(document.getElementById("tripBudget").value) || 0);
+      const saved = Math.max(0, Number(document.getElementById("tripSaved").value) || 0);
+      const months = Math.max(1, Math.round(Number(document.getElementById("tripMonths").value) || 1));
+
+      const style = STYLE_RATES[styleKey] || STYLE_RATES.comfort;
+      const key = placeRaw.toLowerCase();
+      let info = null;
+      for (const k of Object.keys(PLACE_DB)) {
+        if (key.includes(k)) { info = PLACE_DB[k]; break; }
+      }
+      if (!info) {
+        info = {
+          name: placeRaw,
+          tier: 1.0,
+          famous: "Main heritage monument, temple/fort, central bazaar & scenic viewpoint",
+          viral: "Trending photo spot, local cafe lane & sunrise/sunset point",
+          horror: "Local ghost/folklore stories exist in many places (stay safe in daylight & avoid isolated spots at night)",
+          food: "Famous local street snack, regional thali & traditional sweet",
+          activities: "Local sightseeing, cultural/nature walk & photography"
+        };
+      }
+
+      const roomsNeeded = Math.max(1, Math.ceil(people / style.peoplePerRoom));
+      const realHotel = nights * roomsNeeded * style.roomPerNight * info.tier;
+      const realFood = days * people * style.foodPerPersonDay * info.tier;
+      const realTravel = days * people * style.localTravelPerPersonDay * info.tier;
+      const realActivities = days * people * style.activityPerPersonDay * info.tier;
+      const realTotal = realHotel + realFood + realTravel + realActivities;
+
+      const diff = userBudget - realTotal;
+      const gapFromBudget = Math.max(0, userBudget - saved);
+      const gapFromReal = Math.max(0, realTotal - saved);
+
+      const budgetStatus = diff >= 0
+        ? `Your budget (${fmt(userBudget)}) covers the real estimated cost (${fmt(realTotal)}) with ~${fmt(diff)} buffer.`
+        : `Real estimated cost (${fmt(realTotal)}) is higher than your budget (${fmt(userBudget)}) by ~${fmt(Math.abs(diff))}.`;
+
+      const out = document.getElementById("tripOutput");
+      out.innerHTML = `
+        <strong>${info.name} — ${days} Days / ${nights} Hotel Nights · ${people} Travellers (${style.label})</strong>
+        <ul>
+          <li><strong>Real Cost Calculation:</strong>
+            Hotel (${nights} nights × ${roomsNeeded} room × ${fmt(style.roomPerNight * info.tier)}/night) = <strong>${fmt(realHotel)}</strong> ·
+            Food (${days}d × ${people}p × ${fmt(style.foodPerPersonDay * info.tier)}/p/d) = <strong>${fmt(realFood)}</strong> ·
+            Travelling (${days}d × ${people}p × ${fmt(style.localTravelPerPersonDay * info.tier)}/p/d) = <strong>${fmt(realTravel)}</strong> ·
+            Activities (${days}d × ${people}p × ${fmt(style.activityPerPersonDay * info.tier)}/p/d) = <strong>${fmt(realActivities)}</strong> ·
+            <strong>Total Real Estimate = ${fmt(realTotal)}</strong>
+          </li>
+          <li><strong>Budget Check:</strong> ${budgetStatus}</li>
+          <li><strong>Saving Plan (${months} Month(s), Already Saved ${fmt(saved)}):</strong>
+            To hit your target budget (${fmt(userBudget)}), save <strong>${fmt(gapFromBudget / months)}/month</strong> (<strong>${fmt(gapFromBudget / (months * 30))}/day</strong>).
+            To cover full real estimate (${fmt(realTotal)}), save <strong>${fmt(gapFromReal / months)}/month</strong> (<strong>${fmt(gapFromReal / (months * 30))}/day</strong>).
+          </li>
+          <li><strong>Famous Places:</strong> ${info.famous}</li>
+          <li><strong>Viral Spots:</strong> ${info.viral}</li>
+          <li><strong>Horror / Folklore:</strong> ${info.horror}</li>
+          <li><strong>Viral Food &amp; Activities:</strong> Food: ${info.food} | Activities: ${info.activities}</li>
+        </ul>
+      `;
+      out.classList.add("active");
+    }
+
+    /* 2. CUSTOMER-CHOSEN BUSINESS FEASIBILITY & ITEM-WISE COST */
+    const BUSINESS_TEMPLATES = [
+      {
+        keys: ["petrol", "pump", "fuel", "diesel", "cng"],
+        title: "Petrol / Diesel / Fuel Pump",
+        baseCost: 7500000,
+        items: [
+          ["Land / Lease & Approach Road Work", 0.32],
+          ["Fuel Dispensing Units & Underground Tanks", 0.28],
+          ["Canopy, Yard Paving, Lights & Safety/Fire Gear", 0.18],
+          ["NOC, Licenses, Dealer Fee & Initial Fuel Stock", 0.14],
+          ["Working Capital & Staff Setup", 0.08]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low" && gap < 15) return { level: "low", msg: "Risky: Low daily traffic and another pump is nearby—fuel volume may stay low." };
+          if (gap >= 15 || crowd === "high") return { level: "high", msg: "Strong Workability: High highway/town traffic or wide pump gap gives steady daily fuel demand." };
+          return { level: "med", msg: "Moderate Workability: Works if placed on an active vehicle route with enough space for cars/trucks." };
+        }
+      },
+      {
+        keys: ["ev", "charging", "charge", "electric"],
+        title: "EV Charging & Roadside Stop",
+        baseCost: 1200000,
+        items: [
+          ["EV Chargers (Fast/AC) & Electrical Transformer/Load", 0.42],
+          ["Bay Marking, Shade, CCTV & Lighting", 0.18],
+          ["Power Connection, Meter & Approvals", 0.15],
+          ["Tea / Water / Tyre-Air Add-on Setup", 0.15],
+          ["Initial Operating Cash", 0.10]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low" && gap < 10) return { level: "low", msg: "Slow Start: Very few EVs pass low-crowd areas if another charger is close." };
+          if (gap >= 15 || crowd === "high") return { level: "high", msg: "Good Potential: Highway/city EV movement and wide charging gap attract waiting drivers." };
+          return { level: "med", msg: "Moderate Potential: Best near highway dhabas, markets, or residential colonies." };
+        }
+      },
+      {
+        keys: ["hotel", "lodge", "guest house", "stay", "dhaba", "room"],
+        title: "Hotel / Guest House / Stay & Dining",
+        baseCost: 3000000,
+        items: [
+          ["Building / Lease / Room Construction or Renovation", 0.45],
+          ["Beds, Mattresses, AC/Fans, Geysers & Bath Fittings", 0.20],
+          ["Kitchen / Dining Setup & Utensils", 0.12],
+          ["Licenses, Signage, Wi-Fi & Security", 0.08],
+          ["Staff Salary & Working Reserve", 0.15]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low" && gap < 15) return { level: "low", msg: "Low Occupancy Risk: Few travellers/visitors if similar rooms already exist nearby." };
+          if (gap >= 15 || crowd === "high") return { level: "high", msg: "High Need: Travellers, families, or workers need stay/food when no hotel is around or traffic is heavy." };
+          return { level: "med", msg: "Moderate Need: Focus on clean budget rooms, parking, and reliable home-style food." };
+        }
+      },
+      {
+        keys: ["kirana", "grocery", "supermarket", "general store", "ration"],
+        title: "Kirana / Grocery & Daily Needs Store",
+        baseCost: 450000,
+        items: [
+          ["Opening Stock (Ration, Pulses, Oil, FMCG)", 0.50],
+          ["Racks, Counter, Weighing Scale & Billing", 0.20],
+          ["Shop Deposit / Advance & Paint/Board", 0.15],
+          ["Working Cash for Restocking", 0.15]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low") return { level: "low", msg: "Small Market: Low population limits daily repeat buyers." };
+          if (crowd === "high" || gap >= 2) return { level: "high", msg: "Strong Daily Demand: Families buy groceries every week—works well near homes." };
+          return { level: "med", msg: "Steady Local Demand: Keep fast-moving daily items in stock to build repeat customers." };
+        }
+      },
+      {
+        keys: ["medical", "pharmacy", "chemist", "clinic", "medicine"],
+        title: "Medical / Pharmacy Store",
+        baseCost: 700000,
+        items: [
+          ["Medicines & Healthcare Stock", 0.48],
+          ["Fridge (Cold-Chain), Racks & Counter", 0.20],
+          ["Drug License, Pharmacist Setup & Shop Deposit", 0.17],
+          ["Working Cash Reserve", 0.15]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low") return { level: "low", msg: "Low Footfall: Needs enough nearby households or clinic visits to move stock before expiry." };
+          if (gap >= 3 || crowd === "high") return { level: "high", msg: "High Essential Demand: Essential healthcare need with strong repeat visits near homes/clinics." };
+          return { level: "med", msg: "Moderate Demand: Works best near clinics, hospitals, or populated localities." };
+        }
+      }
+    ];
+
+    function checkCustomerBusiness() {
+      const bizRaw = document.getElementById("custBusiness").value.trim() || "Custom Business";
+      const locRaw = document.getElementById("custLocation").value.trim() || "Your Location";
+      const gapKm = Math.max(0, Number(document.getElementById("custGapKm").value) || 0);
+      const crowd = document.getElementById("custCrowd").value;
+      const budget = Math.max(5000, Number(document.getElementById("custBudget").value) || 0);
+
+      const bLower = bizRaw.toLowerCase();
+      let matched = BUSINESS_TEMPLATES.find(t => t.keys.some(k => bLower.includes(k)));
+
+      if (!matched) {
+        matched = {
+          title: bizRaw,
+          baseCost: Math.max(300000, budget),
+          items: [
+            ["Space / Rent Deposit / Basic Civil Setup", 0.30],
+            ["Main Machines / Equipment / Furniture", 0.30],
+            ["Initial Raw Material / Stock / Inventory", 0.20],
+            ["Licenses, Marketing & Local Launch", 0.08],
+            ["Working Cash Buffer (First 2–3 Months)", 0.12]
+          ],
+          workRule: (gap, c) => {
+            if (c === "low" && gap < 5) return { level: "low", msg: `Caution: Low crowd and nearby competition (${gap} km) can slow sales for "${bizRaw}".` };
+            if (c === "high" || gap >= 10) return { level: "high", msg: `Favorable Gap: "${bizRaw}" has good room to grow in ${locRaw} with ${gap} km gap / ${c} crowd.` };
+            return { level: "med", msg: `Moderate Feasibility: "${bizRaw}" can work if you test local demand first and keep fixed rent low.` };
+          }
+        };
+      }
+
+      const verdict = matched.workRule(gapKm, crowd);
+      const scaleFactor = budget > 0 ? Math.min(1.5, Math.max(0.45, budget / matched.baseCost)) : 1;
+      const planTotal = budget >= matched.baseCost * 0.6 ? budget : matched.baseCost * scaleFactor;
+
+      const itemLines = matched.items.map(([name, ratio]) =>
+        `<li><strong>${name}:</strong> ~${fmt(planTotal * ratio)} (${Math.round(ratio * 100)}%)</li>`
+      ).join("");
+
+      const badgeClass = verdict.level === "high" ? "badge-high" : (verdict.level === "med" ? "badge-med" : "badge-low");
+      const badgeText = verdict.level === "high" ? "Likely to Work" : (verdict.level === "med" ? "Conditional" : "High Risk");
+
+      const budgetNote = budget < matched.baseCost * 0.5
+        ? `Your budget (${fmt(budget)}) is below typical full-scale cost (~${fmt(matched.baseCost)}). Start smaller/phased or partner up rather than taking heavy debt.`
+        : `Your budget (${fmt(budget)}) is reasonable for a ~${fmt(planTotal)} phased/standard setup.`;
+
+      const out = document.getElementById("investOutput");
+      out.innerHTML = `
+        <strong>Business Check: ${matched.title} at "${locRaw}" (Gap: ${gapKm} km, Crowd: ${crowd.toUpperCase()}) <span class="badge ${badgeClass}">${badgeText}</span></strong>
+        <ul>
+          <li><strong>Will It Work Here?</strong> ${verdict.msg}</li>
+          <li><strong>Budget Reality:</strong> ${budgetNote}</li>
+          <li><strong>Approximate Item-Wise Cost Breakdown (~${fmt(planTotal)}):</strong>
+            <ul>${itemLines}</ul>
+          </li>
+        </ul>
+      `;
+      out.classList.add("active");
+    }
+
+    /* 3. CURRENT YEAR INCOME, MONTHLY SPEND & NEXT YEAR 6-BUCKET SAVING TABLE */
+    const MONTHS_LIST = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    let monthlyExpenses = [];
+
+    function addMonthlyExpense() {
+      const month = document.getElementById("expMonthSelect").value;
+      const category = document.getElementById("expCategory").value;
+      const amount = Number(document.getElementById("expAmount").value);
+      const note = document.getElementById("expNote").value.trim() || category;
+      if (!(amount > 0)) return;
+      monthlyExpenses.push({ month, category, amount, note });
+      document.getElementById("expAmount").value = "";
+      document.getElementById("expNote").value = "";
+      recalculateMoneyAll();
+    }
+
+    function deleteMonthlyExpense(idx) {
+      monthlyExpenses.splice(idx, 1);
+      recalculateMoneyAll();
+    }
+
+    function clearMoneyData() {
+      document.getElementById("annualIncomeInput").value = "";
+      monthlyExpenses = [];
+      recalculateMoneyAll();
+    }
+
+    function loadSampleYearData() {
+      document.getElementById("annualIncomeInput").value = 600000;
+      monthlyExpenses = [
+        { month: "January", category: "Food & Ration", amount: 9000, note: "Ghar ka ration aur sabzi" },
+        { month: "January", category: "Family Health & Medicine", amount: 2500, note: "Dawai aur checkup" },
+        { month: "January", category: "Children Education & Needs", amount: 4500, note: "Baccho ki school fees" },
+        { month: "January", category: "Rent, Bijli & Bills", amount: 6000, note: "Bijli, gas, recharge" },
+        { month: "January", category: "Clothes & Shopping", amount: 2000, note: "Kapde" },
+        { month: "January", category: "Unnecessary / Faltu Spend", amount: 3000, note: "Bahar ka faltu kharch" }
+      ];
+      recalculateMoneyAll();
+    }
+
+    function recalculateMoneyAll() {
+      const yearIncome = Math.max(0, Number(document.getElementById("annualIncomeInput").value) || 0);
+      const avgMonthIncome = yearIncome / 12;
+
+      document.getElementById("monthlyAvgIncomeView").value = fmt(avgMonthIncome) + " / mahina";
+      document.getElementById("cardYearIncome").textContent = fmt(yearIncome);
+      document.getElementById("cardMonthIncomeHint").textContent = fmt(avgMonthIncome) + " / mahina";
+
+      const totalLoggedExpense = monthlyExpenses.reduce((sum, e) => sum + e.amount, 0);
+      const wasteLogged = monthlyExpenses.filter(e => e.category === "Unnecessary / Faltu Spend").reduce((sum, e) => sum + e.amount, 0);
+      const monthsCount = Math.max(1, new Set(monthlyExpenses.map(e => e.month)).size);
+      const avgMonthlySpend = totalLoggedExpense / monthsCount;
+      const avgMonthlyWaste = wasteLogged / monthsCount;
+
+      document.getElementById("cardTotalExpense").textContent = fmt(totalLoggedExpense);
+      document.getElementById("cardAvgMonthExpenseHint").textContent =
+        monthlyExpenses.length > 0 ? `Avg ${fmt(avgMonthlySpend)} / mahina (${monthsCount} mahine ka data)` : "Avg ₹0 / mahina";
+      document.getElementById("cardWasteExpense").textContent = fmt(wasteLogged);
+
+      const expBody = document.getElementById("expenseLogBody");
+      if (monthlyExpenses.length === 0) {
+        expBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">Abhi koi kharch nahi joda gaya. Upar se mahina aur kharch jodein.</td></tr>';
+      } else {
+        expBody.innerHTML = monthlyExpenses.map((e, i) => `
+          <tr>
+            <td>${e.month}</td>
+            <td>${e.category}</td>
+            <td>${e.note.replace(/</g, "&lt;")}</td>
+            <td>${fmt(e.amount)}</td>
+            <td><button class="del-btn" onclick="deleteMonthlyExpense(${i})">Hataayein</button></td>
+          </tr>
+        `).join("");
+      }
+
+      let monthlySurplus = Math.max(0, avgMonthIncome - avgMonthlySpend);
+      let monthlySavingPool = monthlySurplus + (avgMonthlyWaste * 0.80);
+      if (yearIncome > 0 && monthlySavingPool <= 0) monthlySavingPool = avgMonthIncome * 0.15;
+
+      const nextYearTotalSave = monthlySavingPool * 12;
+      document.getElementById("cardNextYearTotalSave").textContent = fmt(nextYearTotalSave);
+      document.getElementById("cardNextMonthTotalSaveHint").textContent = fmt(monthlySavingPool) + " / mahina 6 hisson mein";
+
+      const mHealth = monthlySavingPool * 0.20;
+      const mFood = monthlySavingPool * 0.20;
+      const mClothes = monthlySavingPool * 0.10;
+      const mKids = monthlySavingPool * 0.20;
+      const mFuture = monthlySavingPool * 0.20;
+      const mPersonal = monthlySavingPool * 0.10;
+
+      document.getElementById("bHealth").textContent = fmt(mHealth) + "/mo";
+      document.getElementById("bHealthYr").textContent = "Saal ka: " + fmt(mHealth * 12);
+      document.getElementById("bFood").textContent = fmt(mFood) + "/mo";
+      document.getElementById("bFoodYr").textContent = "Saal ka: " + fmt(mFood * 12);
+      document.getElementById("bClothes").textContent = fmt(mClothes) + "/mo";
+      document.getElementById("bClothesYr").textContent = "Saal ka: " + fmt(mClothes * 12);
+      document.getElementById("bKids").textContent = fmt(mKids) + "/mo";
+      document.getElementById("bKidsYr").textContent = "Saal ka: " + fmt(mKids * 12);
+      document.getElementById("bFuture").textContent = fmt(mFuture) + "/mo";
+      document.getElementById("bFutureYr").textContent = "Saal ka: " + fmt(mFuture * 12);
+      document.getElementById("bPersonal").textContent = fmt(mPersonal) + "/mo";
+      document.getElementById("bPersonalYr").textContent = "Saal ka: " + fmt(mPersonal * 12);
+
+      const saveBody = document.getElementById("nextYearSavingTableBody");
+      let rowsHtml = MONTHS_LIST.map((mName, idx) => `
+        <tr>
+          <td><strong>${idx + 1}. ${mName}</strong></td>
+          <td>${fmt(mHealth)}</td>
+          <td>${fmt(mFood)}</td>
+          <td>${fmt(mClothes)}</td>
+          <td>${fmt(mKids)}</td>
+          <td>${fmt(mFuture)}</td>
+          <td>${fmt(mPersonal)}</td>
+          <td><strong>${fmt(monthlySavingPool)}</strong></td>
+        </tr>
+      `).join("");
+
+      rowsHtml += `
+        <tr class="total-row">
+          <td>Kul Saal Bhar (12 Months)</td>
+          <td>${fmt(mHealth * 12)}</td>
+          <td>${fmt(mFood * 12)}</td>
+          <td>${fmt(mClothes * 12)}</td>
+          <td>${fmt(mKids * 12)}</td>
+          <td>${fmt(mFuture * 12)}</td>
+          <td>${fmt(mPersonal * 12)}</td>
+          <td>${fmt(nextYearTotalSave)}</td>
+        </tr>
+      `;
+      saveBody.innerHTML = rowsHtml;
+
+      const summary = document.getElementById("easyMoneySummary");
+      if (yearIncome > 0) {
+        summary.innerHTML = `
+          <strong>Aasan Hisab (Next Year Ka Plan):</strong>
+          Aapki is saal ki full income <strong>${fmt(yearIncome)}</strong> (<strong>${fmt(avgMonthIncome)}/mahina</strong>) hai aur har mahine lagbhag <strong>${fmt(monthlySavingPool)}</strong> ki bachat ban rahi hai.
+          Next year har mahine is paise ko 6 alag hisson mein rakhein:
+          <strong>Family Health (${fmt(mHealth)})</strong>,
+          <strong>Food (${fmt(mFood)})</strong>,
+          <strong>Clothes (${fmt(mClothes)})</strong>,
+          <strong>Baccho Ka Kharch (${fmt(mKids)})</strong>,
+          <strong>Future Saving (${fmt(mFuture)})</strong>, aur
+          <strong>Personal Saving (${fmt(mPersonal)})</strong>.
+          12 mahine mein kul <strong>${fmt(nextYearTotalSave)}</strong> jama honge.
+        `;
+      } else {
+        summary.innerHTML = `<strong>Aasan Salah:</strong> Pehle Step 1 mein is saal ki poori income daalein aur Step 2 mein har mahine ke kharch jodein—Step 3 ki poori 12-mahine ki saving table apne aap taiyaar ho jayegi.`;
+      }
+    }
+    recalculateMoneyAll();
+
+    /* 4. CASE-CHECKED PROBLEM SOLVER */
+    function solveProblem() {
+      const text = document.getElementById("probInput").value.trim();
+      const out = document.getElementById("problemOutput");
+      if (!text) {
+        out.innerHTML = "Pehle apni problem likhein taaki case ki jaanch ki ja sake.";
+        out.classList.add("active");
+        return;
+      }
+
+      const t = text.toLowerCase();
+      let caseType = "General / Daily Life Case";
+      let investigation = "Aapke bayan se lagta hai ki yeh ek rozmarra ya vyavaharik case hai jisme sabse pehle asli nuksan ya rukawat ka pata lagana zaroori hai.";
+      let steps = [
+        "<strong>Jaanch Kadam 1:</strong> Sabse bada nuksan ya rukawat kya hai aur woh kab shuru hui, uski 2–3 mukhya baatein likhein.",
+        "<strong>Jaanch Kadam 2:</strong> Kya is mamle mein paisa, samay, ya kisi vyakti ka bharosa juda hai? Pehle us hisse ko surakshit karein.",
+        "<strong>Sahi Tarika:</strong> Aaj sirf ek pakka kadam uthayein—saboot/hisab ikattha karein ya sahi vyakti se seedhi baat karein.",
+        "<strong>Follow-Up:</strong> 7 din baad dobara dekhein ki halat sudhri ya wahi hai; na sudhre to naya plan badlein."
+      ];
+
+      if (t.includes("paisa") || t.includes("udhar") || t.includes("karz") || t.includes("loan") || t.includes("money") || t.includes("debt") || t.includes("loss") || t.includes("kharch")) {
+        caseType = "Money / Debt / Financial Loss Case";
+        investigation = "Case Jaanch: Yeh paise, udhar/karz ya nuksan ka case hai. Ismein do cheezein dekhi jaati hain—(1) paisa aana baki hai ya jaana baki hai, aur (2) mahine ka cash flow positive hai ya negative.";
+        steps = [
+          "<strong>Case Check:</strong> Likhein—kitna paisa aana/jaana hai, kis tarikh tak dena/lena hai, aur byaj (interest) ya penalty kitni lag rahi hai.",
+          "<strong>Rok-Tham:</strong> Naya udhar lene ya bina zaroorat ke kharch karne ko turant rokein.",
+          "<strong>Sahi Tarika:</strong> Jisse paisa lena hai usse likhit/saaf tarikh tay karein; jisko dena hai usse kam kist ya samay ki baat karein.",
+          "<strong>Suraksha:</strong> Kisi anjaan link, OTP, ya jaldi ameer banne wali scheme se door rahein."
+        ];
+      } else if (t.includes("business") || t.includes("vyapar") || t.includes("dukkan") || t.includes("shop") || t.includes("customer") || t.includes("sale") || t.includes("nuksan")) {
+        caseType = "Business / Work / Sales Case";
+        investigation = "Case Jaanch: Yeh business ya kaam-kaaj ka case hai. Ismein jaanch karni hoti hai ki dikkat customer ki kami se hai, kiraye/kharch zyada hone se hai, ya stock/quality ki wajah se.";
+        steps = [
+          "<strong>Case Check:</strong> Pehle jaanchein ki pichle 15–30 din mein aane wale paison se dukaan/kaam ka kharcha nikal raha hai ya nahi.",
+          "<strong>Leakage Check:</strong> Dekhein kaunsa maal/item bik nahi raha ya fasa hua hai, aur kaunsa kharcha bina fayde ke ja raha hai.",
+          "<strong>Sahi Tarika:</strong> Sabse zyada bikne wali zaroori cheezon par dhyan dein aur customer se seedha poochein ki unhe kya chahiye.",
+          "<strong>Sudhar:</strong> Har hafte sale aur kharch ka chhota hisab milayein."
+        ];
+      } else if (t.includes("ghar") || t.includes("parivar") || t.includes("family") || t.includes("rishta") || t.includes("brother") || t.includes("friend") || t.includes("baat")) {
+        caseType = "Family / Relationship / Communication Case";
+        investigation = "Case Jaanch: Yeh parivar ya rishte/baatcheet ka case hai. Aise cases mein galatfahmi (misunderstanding), gusse mein boli gayi baat, ya chhupi hui umeed aksar baat bigaadti hai.";
+        steps = [
+          "<strong>Case Check:</strong> Apne aap se poochein—asli vivad kis baat par shuru hua, aur kya kisi ne bina poori baat sune faisla liya?",
+          "<strong>Gussa Shant Rakhein:</strong> Turant gusse ya ilzaam lagane se bachein; thoda waqt le kar shaant mann se baat karein.",
+          "<strong>Sahi Tarika:</strong> Seedhi aur saaf baat karein—apni baat batayein aur doosre ki baat bhi bina kaate sunein.",
+          "<strong>Boundary:</strong> Agar mamla zyada tanav bhara ho to madhyastha (samajhdar bade ya neutral vyakti) ki madad lein."
+        ];
+      } else if (t.includes("fraud") || t.includes("dhokha") || t.includes("police") || t.includes("court") || t.includes("legal") || t.includes("notice") || t.includes("scam")) {
+        caseType = "Fraud / Dispute / Legal-Safety Case";
+        investigation = "Case Jaanch: Yeh dhokhadhadi, vivad ya kanooni/suraksha se juda case hai. Ismein saboot (proof) bachana aur jaldbazi mein koi galat kagaz ya bhugtan na karna sabse zaroori hai.";
+        steps = [
+          "<strong>Case Check:</strong> Sabhi saboot—chat, payment slip, call/message detail, bill ya agreement—ek jagah surakshit rakhein.",
+          "<strong>Koi Jaldbazi Nahi:</strong> Dabav ya dhamki mein aakar turant paisa na dein aur bina padhe kisi kagaz par dastakhat na karein.",
+          "<strong>Sahi Tarika:</strong> Official/kanooni madhyam (bank dispute, cyber/police helpline ya vakil/legal aid) se sahi prakriya apnayein.",
+          "<strong>Record:</strong> Har baat ki tarikh aur samay likh kar rakhein."
+        ];
+      }
+
+      out.innerHTML = `
+        <strong>Case Prakar: ${caseType}</strong>
+        <ul>
+          <li><strong>Case Ki Jaanch:</strong> ${investigation}</li>
+          ${steps.map(s => `<li>${s}</li>`).join("")}
+        </ul>
+      `;
+      out.classList.add("active");
+    }
+
+    /* 5. VOICE ASSISTANT */
+    function toggleVoicePanel(forceOpen) {
+      const panel = document.getElementById("voicePanel");
+      if (typeof forceOpen === "boolean") panel.classList.toggle("open", forceOpen);
+      else panel.classList.toggle("open");
+    }
+
+    function appendVoiceMsg(sender, text) {
+      const log = document.getElementById("voiceLog");
+      const div = document.createElement("div");
+      div.className = "voice-msg " + (sender === "user" ? "voice-user" : "voice-bot");
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function speakText(text) {
+      const toggle = document.getElementById("voiceSpeakToggle");
+      if (!toggle || !toggle.checked) return;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const langMap = { hi: "hi-IN", hinglish: "hi-IN", bn: "bn-IN", ta: "ta-IN", te: "te-IN", mr: "mr-IN", gu: "gu-IN", en: "en-IN" };
+        utter.lang = langMap[currentLang] || "en-IN";
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function startSpeechInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById("voiceStatus");
+      if (!SpeechRec) {
+        statusEl.textContent = "Is browser mein mic support nahi hai, likh kar poochein.";
+        return;
+      }
+      const rec = new SpeechRec();
+      const langMap = { hi: "hi-IN", hinglish: "hi-IN", bn: "bn-IN", ta: "ta-IN", te: "te-IN", mr: "mr-IN", gu: "gu-IN", en: "en-IN" };
+      rec.lang = langMap[currentLang] || "hi-IN";
+      statusEl.textContent = "Listening...";
+      rec.onresult = (ev) => {
+        document.getElementById("voiceTextInput").value = ev.results[0][0].transcript;
+        statusEl.textContent = "Done";
+        sendVoiceQuery();
+      };
+      rec.onerror = () => { statusEl.textContent = "Try again"; };
+      rec.start();
+    }
+
+    function sendVoiceQuery() {
+      const input = document.getElementById("voiceTextInput");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      appendVoiceMsg("user", q);
+
+      const ql = q.toLowerCase();
+      let reply = "";
+
+      if (ql.includes("trip") || ql.includes("yatra") || ql.includes("travel") || ql.includes("manali") || ql.includes("jaipur") || ql.includes("goa")) {
+        openPage("travelPage");
+        planIndiaTrip();
+        reply = "Maine India Travel ka alag page khol diya hai aur trip calculation chala diya hai.";
+      } else if (ql.includes("business") || ql.includes("pump") || ql.includes("hotel") || ql.includes("invest") || ql.includes("vyapar") || ql.includes("50 km")) {
+        openPage("businessPage");
+        checkCustomerBusiness();
+        reply = "Maine Business Check ka alag page khol diya hai. Apna business, jagah aur distance gap daal kar check karein.";
+      } else if (ql.includes("hisab") || ql.includes("money") || ql.includes("income") || ql.includes("bachat") || ql.includes("kharch") || ql.includes("saving")) {
+        openPage("moneyPage");
+        reply = "Maine Money aur Next Year Saving ka alag page khol diya hai.";
+      } else if (ql.includes("problem") || ql.includes("case") || ql.includes("madad") || ql.includes("help") || ql.includes("udhar")) {
+        openPage("problemPage");
+        document.getElementById("probInput").value = q;
+        solveProblem();
+        reply = "Maine Case Help ka alag page khol kar aapke case ki jaanch kar di hai.";
+      } else if (ql.includes("founder") || ql.includes("gajender") || ql.includes("intro") || ql.includes("about")) {
+        openPage("aboutPage");
+        reply = "Maine Founder Introduction page khol diya hai, jahan Gajender Singh Bhadercha ka parichay diya gaya hai.";
+      } else {
+        reply = "Aap kisi bhi page par ja sakte hain: India Travel, Business Check, Money Saving, Case Help, ya Founder Intro.";
+      }
+
+      appendVoiceMsg("bot", reply);
+      speakText(reply);
+    }
+  </script>
+
+</body>
+</html>
