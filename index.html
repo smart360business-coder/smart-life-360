@@ -1,1115 +1,1765 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gajender's SMART LIFE 360 — India Travel, Investment, Money & Problem Hub</title>
-<style>
-:root{
-  --bg:#f4f1ea;
-  --paper:#ffffff;
-  --ink:#181a1f;
-  --muted:#5b6270;
-  --line:rgba(24,26,31,.12);
-  --navy:#13293d;
-  --teal:#0e7c66;
-  --teal-soft:#e3f4f0;
-  --amber:#b4690e;
-  --amber-soft:#fdf4e3;
-  --rose:#b83227;
-  --rose-soft:#fdeceb;
-  --radius:18px;
-  --shadow:0 12px 30px rgba(19,41,61,.08);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font:15px/1.62 system-ui,-apple-system,Segoe UI,Roboto,Noto Sans Devanagari,Arial,sans-serif;
-  color:var(--ink);
-  background:radial-gradient(circle at top right,#e7efe9 0%,var(--bg) 48%,#ede7dc 100%);
-  -webkit-font-smoothing:antialiased;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;transition:.18s ease}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMART LIFE 360 — Created by Gajender</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Noto Sans Devanagari, sans-serif;
+    }
 
-/* Header */
-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.header-wrap{
-  max-width:1240px;margin:0 auto;padding:12px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-}
-.brand{
-  display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;
-}
-.brand-badge{
-  width:46px;height:46px;border-radius:14px;
-  background:linear-gradient(135deg,var(--navy),var(--teal));
-  color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:.04em;
-  box-shadow:0 8px 18px rgba(19,41,61,.2);
-}
-.brand-name{font-size:18px;font-weight:900;color:var(--navy);line-height:1.1}
-.brand-creator{font-size:12px;font-weight:700;color:var(--teal)}
+    body {
+      line-height: 1.65;
+      color: #1e293b;
+      background-color: #f4f6f9;
+    }
 
-.nav-links{display:flex;gap:6px;flex-wrap:wrap}
-.nav-links button{
-  background:transparent;border:1px solid transparent;border-radius:999px;
-  padding:8px 13px;font-size:12.5px;font-weight:700;color:var(--muted);
-}
-.nav-links button:hover{background:#f1f4f8;color:var(--ink)}
-.nav-links button.active{background:var(--navy);color:#fff}
+    /* Navigation Bar */
+    header {
+      background: #1e293b;
+      color: #fff;
+      padding: 0.9rem 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
 
-.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.lang-box{display:flex;align-items:center;gap:6px;background:#f4f6f8;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.lang-box label{font-size:11.5px;font-weight:800;color:var(--muted)}
-.lang-box select{border:0;background:transparent;font-size:12.5px;font-weight:800;color:var(--navy);outline:none}
-.pill-stat{
-  background:var(--teal-soft);color:var(--teal);border:1px solid rgba(14,124,102,.2);
-  border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;
-}
+    .brand-box h1 {
+      font-size: 1.4rem;
+      line-height: 1.2;
+      letter-spacing: 0.4px;
+    }
 
-/* Sections */
-.section{display:none;animation:fadeUp .24s ease}
-.section.active{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+    .brand-box span {
+      font-size: 0.82rem;
+      color: #38bdf8;
+      font-weight: 600;
+    }
 
-/* Front Page Hero & Overview */
-.hero{
-  background:linear-gradient(135deg,#13293d 0%,#1d4e56 58%,#0e7c66 100%);
-  color:#fff;border-radius:26px;padding:34px 30px;box-shadow:0 20px 44px rgba(19,41,61,.18);
-}
-.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.kicker{
-  display:inline-flex;align-items:center;gap:8px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
-  padding:6px 13px;border-radius:999px;font-size:12px;font-weight:700;
-}
-.creator-tag{
-  background:#ffd166;color:#181a1f;padding:6px 14px;border-radius:999px;
-  font-size:12px;font-weight:900;
-}
-.hero h1{margin:6px 0 10px;font-size:clamp(28px,4.4vw,46px);line-height:1.1;letter-spacing:-.02em}
-.hero p{margin:0 0 20px;max-width:780px;color:rgba(255,255,255,.9);font-size:15.5px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn-light{background:#fff;color:var(--navy);border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:13.5px}
-.btn-light:hover{transform:translateY(-1px)}
-.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:12px;padding:12px 18px;font-weight:700;font-size:13.5px}
-.btn-ghost:hover{background:rgba(255,255,255,.2)}
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
 
-.front-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
-.front-card{
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:14px;
-}
-.front-card .tag{
-  display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
-  padding:4px 10px;border-radius:999px;background:var(--teal-soft);color:var(--teal);width:fit-content;
-}
-.front-card h3{margin:6px 0 6px;font-size:18px;color:var(--navy)}
-.front-card p{margin:0;font-size:13.5px;color:var(--muted)}
-.front-card ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink)}
-.front-card li{margin-bottom:4px}
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
 
-.page-head{
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow);
-  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-}
-.page-head h2{margin:4px 0;font-size:26px;color:var(--navy)}
-.page-head p{margin:0;color:var(--muted);font-size:13.5px}
+    nav a:hover {
+      color: #38bdf8;
+    }
 
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-.card h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
-.muted{color:var(--muted);font-size:13.5px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.rowfields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.rowfields3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .lang-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      padding: 0.32rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
 
-.field{display:grid;gap:6px;margin:12px 0}
-.field label{font-size:12px;font-weight:700;color:#2c323d}
-.field input,.field select,.field textarea{
-  width:100%;border:1px solid rgba(24,26,31,.2);border-radius:11px;padding:10px 13px;
-  background:#fff;color:var(--ink);outline:none;
-}
-.field textarea{min-height:92px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,124,102,.14);
-}
+    .lang-picker select {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 0.22rem 0.4rem;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
 
-.primary{
-  background:linear-gradient(135deg,var(--teal),#085b4a);
-  color:#fff;border:0;border-radius:11px;padding:11px 18px;font-weight:800;font-size:13.5px;
-}
-.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.secondary{
-  background:#fff;color:var(--ink);border:1px solid rgba(24,26,31,.2);
-  border-radius:11px;padding:10px 15px;font-weight:700;font-size:13px;
-}
-.secondary:hover{background:#f3f5f8}
-.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0284c7, #1e293b);
+      color: white;
+      text-align: center;
+      padding: 3.6rem 1.2rem;
+    }
 
-.result{
-  background:#fff;border:1px solid var(--line);border-radius:18px;
-  padding:20px;margin-top:18px;display:none;box-shadow:var(--shadow);
-}
-.result.show{display:block;animation:fadeUp .2s ease}
-.result-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px}
-.result-title{margin:0;font-size:19px;font-weight:800;color:var(--navy)}
-.chip{background:var(--teal-soft);color:var(--teal);padding:6px 12px;border-radius:999px;font-weight:800;font-size:12.5px}
-.chip-amber{background:var(--amber-soft);color:var(--amber)}
+    .hero h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
 
-.cost-list{display:grid;gap:11px;margin-top:14px}
-.cost-item{background:#faf8f4;border:1px solid var(--line);border-radius:14px;padding:13px 15px}
-.cost-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:14px}
-.cost-sub{font-size:12.5px;color:var(--muted);margin-top:4px}
-.bar-bg{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:8px}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),#23a98a);border-radius:999px}
-.bar-fill.navy{background:linear-gradient(90deg,var(--navy),#3b6998)}
-.bar-fill.amber{background:linear-gradient(90deg,var(--amber),#e29c2c)}
+    .hero p {
+      font-size: 1.04rem;
+      max-width: 760px;
+      margin: 0 auto 1.6rem;
+      opacity: 0.96;
+    }
 
-.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-.guide-card{background:#faf8f4;border:1px solid var(--line);border-radius:15px;padding:16px}
-.guide-card h4{margin:0 0 8px;font-size:15px;color:var(--navy)}
-.guide-card ul,.guide-card ol{margin:6px 0;padding-left:18px;font-size:13px;color:#2c323d}
-.guide-card li{margin-bottom:5px}
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
 
-.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-.stat-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
-.stat-box span{display:block;font-size:12px;color:var(--muted)}
-.stat-box strong{display:block;font-size:21px;margin-top:4px}
-.good{color:var(--teal)}
-.bad{color:var(--rose)}
+    .btn {
+      background: #38bdf8;
+      color: #0f172a;
+      padding: 0.68rem 1.25rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-.tablewrap{overflow:auto}
-.table{width:100%;border-collapse:collapse;font-size:13px}
-.table th,.table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-.table th{font-size:11px;text-transform:uppercase;color:var(--muted)}
-.delete{border:0;background:var(--rose-soft);color:var(--rose);border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px}
-.empty{text-align:center;color:var(--muted);padding:22px}
-.inline-msg{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:10px;display:none}
-.inline-msg.show{display:block}
-.inline-msg.err{background:var(--rose-soft);color:var(--rose)}
-.inline-msg.ok{background:var(--teal-soft);color:var(--teal)}
+    .btn:hover {
+      background: #7dd3fc;
+    }
 
-.notice{
-  margin-top:16px;padding:13px 15px;background:var(--amber-soft);
-  border:1px solid #ebd094;border-radius:14px;color:#684307;font-size:12.5px;
-}
+    .btn:active {
+      transform: scale(0.99);
+    }
 
-footer{
-  background:var(--navy);color:#e6edf5;padding:28px 20px;margin-top:40px;
-}
-.foot-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.foot-sub{font-size:12.5px;color:#b8c7d9}
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid #38bdf8;
+    }
 
-@media(max-width:940px){
-  .front-grid,.grid2,.grid3,.guide-grid,.stat-strip{grid-template-columns:1fr}
-}
-@media(max-width:640px){
-  .nav-links{display:none}
-  .rowfields,.rowfields3{grid-template-columns:1fr}
-  .hero{padding:24px 20px}
-}
-</style>
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.16);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    /* Front Page Overview */
+    .front-overview {
+      max-width: 1080px;
+      margin: 1.8rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .overview-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      border-left: 5px solid #0284c7;
+    }
+
+    .overview-box h3 {
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+
+    .overview-list {
+      margin-left: 1.25rem;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    .overview-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Feature Cards */
+    .container {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: white;
+      padding: 1.45rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.45rem;
+      color: #0284c7;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: #475569;
+    }
+
+    /* Tool Sections */
+    .tool-section {
+      max-width: 1080px;
+      margin: 1.8rem auto;
+      padding: 0 1rem;
+    }
+
+    .tool-card {
+      background: #fff;
+      padding: 1.6rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .tool-card h3 {
+      color: #0f172a;
+      margin-bottom: 0.35rem;
+      font-size: 1.3rem;
+    }
+
+    .tool-sub {
+      color: #475569;
+      font-size: 0.93rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .step-title {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      padding: 0.55rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 1rem 0 0.75rem;
+      border-left: 4px solid #0284c7;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.62rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      color: #0f172a;
+      background: #fff;
+    }
+
+    .form-group textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .output-box {
+      margin-top: 1.1rem;
+      padding: 1.1rem 1.25rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      font-size: 0.94rem;
+      color: #0f172a;
+      display: none;
+    }
+
+    .output-box.active {
+      display: block;
+    }
+
+    .output-box ul {
+      margin-left: 1.25rem;
+      margin-top: 0.45rem;
+    }
+
+    .output-box li {
+      margin-bottom: 0.45rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .badge-high {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-med {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .badge-low {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Simple Visual Cards for Easy Understanding */
+    .simple-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+
+    .simple-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.95rem;
+    }
+
+    .simple-box .big-num {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.2rem 0;
+    }
+
+    .simple-box .hint {
+      font-size: 0.82rem;
+      color: #475569;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 0.8rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 0.58rem 0.55rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    tr.total-row td {
+      background: #e0f2fe;
+      font-weight: 800;
+      color: #0c4a6e;
+      border-top: 2px solid #0284c7;
+    }
+
+    .del-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 0.28rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Voice Assistant Floating Panel */
+    .voice-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .voice-fab:hover {
+      background: #0369a1;
+    }
+
+    .voice-panel {
+      position: fixed;
+      bottom: 78px;
+      right: 20px;
+      width: min(360px, calc(100vw - 32px));
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      z-index: 60;
+      padding: 1rem;
+      display: none;
+    }
+
+    .voice-panel.open {
+      display: block;
+    }
+
+    .voice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .voice-log {
+      max-height: 190px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 0.65rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .voice-msg {
+      margin-bottom: 0.5rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .voice-user {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      text-align: right;
+    }
+
+    .voice-bot {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .voice-controls {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .voice-controls input {
+      flex: 1;
+      padding: 0.48rem 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: #1e293b;
+      color: #94a3b8;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
 
-<header>
- <div class="header-wrap">
-  <button class="brand" type="button" onclick="showPage('home')">
-   <span class="brand-badge">SL360</span>
-   <span>
-    <span class="brand-name" id="t_brandName">SMART LIFE 360</span><br>
-    <span class="brand-creator" id="t_brandBy">Created by Gajender</span>
-   </span>
+  <!-- Header & Navigation -->
+  <header>
+    <div class="brand-box">
+      <h1 id="ui_brand">SMART LIFE 360</h1>
+      <span id="ui_creator">Created by Gajender</span>
+    </div>
+    <nav>
+      <a href="#home" id="nav_home">Front Page</a>
+      <a href="#travel-tool" id="nav_travel">India Travel</a>
+      <a href="#invest-tool" id="nav_invest">Business Check</a>
+      <a href="#money-tool" id="nav_money">Money &amp; Next Year Plan</a>
+      <a href="#problem-tool" id="nav_problem">Case Help</a>
+      <div class="lang-picker">
+        <label for="langSelect" id="ui_langLabel">Language:</label>
+        <select id="langSelect" onchange="changeLanguage(this.value)">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="bn">বাংলা</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+          <option value="mr">मराठी</option>
+          <option value="gu">ગુજરાતી</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Banner (Front Page) -->
+  <section class="hero" id="home">
+    <h2 id="ui_heroTitle">SMART LIFE 360 — Website by Gajender</h2>
+    <p id="ui_heroDesc">Real-rate India trip &amp; saving calculator, customer-chosen business feasibility &amp; cost breakdown (including 50 km or any distance gap), current-year income &amp; monthly spend tracker with 6-bucket Next Year Saving Table, case-checked problem solver, and Voice Assistant.</p>
+    <div class="btn-group">
+      <a href="#travel-tool" class="btn" id="btn_goTravel">India Trip &amp; Saving</a>
+      <a href="#invest-tool" class="btn btn-outline" id="btn_goInvest">Business Check</a>
+      <a href="#money-tool" class="btn btn-outline" id="btn_goMoney">Money &amp; Next Year Plan</a>
+      <button class="btn" onclick="toggleVoicePanel(true)" id="btn_voiceHero">Voice Assistant</button>
+    </div>
+  </section>
+
+  <!-- Front Page Details -->
+  <section class="front-overview">
+    <div class="overview-box">
+      <h3 id="ui_overviewTitle">Front Page Guide: What This Website Offers (Created by Gajender)</h3>
+      <p id="ui_overviewText">This website has been built by <strong>Gajender</strong> with practical calculators, voice guidance, and simple visuals:</p>
+      <ul class="overview-list" id="ui_overviewList">
+        <li><strong>Real-Rate India Travel &amp; Trip Savings:</strong> Calculates realistic per-person per-day hotel, food, local travel, and activity costs by destination &amp; stay style, compares against your budget, and gives exact daily/monthly saving targets plus famous/viral/horror spots, viral food, and activities.</li>
+        <li><strong>Customer-Chosen Business Feasibility &amp; Cost Sheet:</strong> You type the business you want and distance/gap (50 km is only an example)—the tool checks whether that business fits the location/customer demand and gives approximate item-wise setup costs.</li>
+        <li><strong>Current Year Income, Monthly Expense &amp; 6-Bucket Next Year Saving Table:</strong> First enter your Current Year Full Income, then record monthly spending by category, and get a complete 12-month Next Year Saving Table dividing savings into 6 separate buckets: <strong>Family Health, Food Expenses, Clothes Expenses, Children's Expenses, Future Saving, and Personal Saving</strong>.</li>
+        <li><strong>Case-Checked Problem Solver + Voice Assistant:</strong> Detects your case type, checks real risk factors, gives step-by-step action, and speaks/listens via Voice Assistant.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Feature Cards -->
+  <section class="container">
+    <div class="card">
+      <div>
+        <h3>1. Real India Trip &amp; Saving</h3>
+        <p>Uses real per-day hotel, food, travel &amp; activity rates by city &amp; comfort level—not arbitrary fixed percentages—plus exact saving plan.</p>
+      </div>
+      <a href="#travel-tool" class="btn">Calculate Trip</a>
+    </div>
+    <div class="card">
+      <div>
+        <h3>2. Any Business Feasibility &amp; Cost</h3>
+        <p>Customer names any business &amp; any distance gap (50 km is just an example). Checks if it works there and shows approximate item-wise cost.</p>
+      </div>
+      <a href="#invest-tool" class="btn">Check Business</a>
+    </div>
+    <div class="card">
+      <div>
+        <h3>3. Money Hisab &amp; 6-Bucket Next Year Table</h3>
+        <p>Asks current year full income &amp; monthly spend by item, then creates a 12-month Next Year Saving Table for Health, Food, Clothes, Kids, Future &amp; Personal.</p>
+      </div>
+      <a href="#money-tool" class="btn">Open Money Hisab</a>
+    </div>
+  </section>
+
+  <!-- 1. INDIA TRAVEL & TRIP SAVING (REAL CALCULATION) -->
+  <section class="tool-section" id="travel-tool">
+    <div class="tool-card">
+      <h3>1. India Travel Real Cost, Places, Food, Activities &amp; Trip Saving</h3>
+      <p class="tool-sub">Calculates realistic stay nights (Days - 1 for hotel nights), per-person per-day food/travel/activities, city cost tier, and exact daily/monthly savings needed.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="tripPlace">India Destination</label>
+          <input type="text" id="tripPlace" placeholder="e.g. Manali, Jaipur, Goa, Udaipur, Varanasi, Leh">
+        </div>
+        <div class="form-group">
+          <label for="tripDays">Days</label>
+          <input type="number" id="tripDays" min="1" value="4">
+        </div>
+        <div class="form-group">
+          <label for="tripPeople">Travellers</label>
+          <input type="number" id="tripPeople" min="1" value="2">
+        </div>
+        <div class="form-group">
+          <label for="tripStyle">Stay &amp; Travel Style</label>
+          <select id="tripStyle">
+            <option value="budget">Budget / Backpacker (Hostel/Budget Room, Bus/Shared)</option>
+            <option value="comfort" selected>Standard / Comfort (Clean Hotel, Cab/Auto, Good Food)</option>
+            <option value="premium">Premium / Family Comfort (3-4 Star / Private Cab)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tripBudget">Your Target Trip Budget (₹)</label>
+          <input type="number" id="tripBudget" min="500" value="30000">
+        </div>
+        <div class="form-group">
+          <label for="tripSaved">Already Saved (₹)</label>
+          <input type="number" id="tripSaved" min="0" value="5000">
+        </div>
+        <div class="form-group">
+          <label for="tripMonths">Months Left to Save</label>
+          <input type="number" id="tripMonths" min="1" value="5">
+        </div>
+      </div>
+      <button class="btn" onclick="planIndiaTrip()">Run Real Cost &amp; Saving Calculation</button>
+      <div class="output-box" id="tripOutput"></div>
+    </div>
+  </section>
+
+  <!-- 2. CUSTOMER-CHOSEN BUSINESS FEASIBILITY & ITEM-WISE COST -->
+  <section class="tool-section" id="invest-tool">
+    <div class="tool-card">
+      <h3>2. Customer Business Feasibility Check &amp; Approximate Item-Wise Cost</h3>
+      <p class="tool-sub">Enter <strong>any business you want</strong> and <strong>any distance/gap</strong> (50 km is only an example). Checks whether that business can work at that location and breaks down approximate costs for every item.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="custBusiness">Business You Want to Start (Customer Choice)</label>
+          <input type="text" id="custBusiness" placeholder="e.g. Petrol Pump, EV Station, Hotel, Kirana, Medical, Dairy, Gym, Cafe, Workshop">
+        </div>
+        <div class="form-group">
+          <label for="custLocation">Location / Belt / Highway Name</label>
+          <input type="text" id="custLocation" placeholder="e.g. Village hub, Highway stretch, Town market">
+        </div>
+        <div class="form-group">
+          <label for="custGapKm">Nearest Similar Business Distance (km) — 50 km is just an example</label>
+          <input type="number" id="custGapKm" min="0" value="50">
+        </div>
+        <div class="form-group">
+          <label for="custCrowd">People Living / Passing Daily</label>
+          <select id="custCrowd">
+            <option value="high">High (Busy highway, town, or dense population)</option>
+            <option value="medium" selected>Medium (Regular local village/suburb/route)</option>
+            <option value="low">Low (Sparse/remote area with few passersby)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="custBudget">Your Available Budget (₹)</label>
+          <input type="number" id="custBudget" min="5000" value="2500000">
+        </div>
+      </div>
+      <button class="btn" onclick="checkCustomerBusiness()">Check Workability &amp; Item-Wise Cost</button>
+      <div class="output-box" id="investOutput"></div>
+    </div>
+  </section>
+
+  <!-- 3. CURRENT YEAR INCOME, MONTHLY SPEND & NEXT YEAR 6-BUCKET SAVING TABLE -->
+  <section class="tool-section" id="money-tool">
+    <div class="tool-card">
+      <h3>3. Current Year Income, Monthly Expense &amp; Next Year 6-Bucket Saving Plan</h3>
+      <p class="tool-sub">Aasan shabdon mein: Pehle <strong>is saal ki poori income</strong> daalein, phir <strong>har mahine kis cheez par kitna kharch</strong> hota hai woh likhein. System aapko <strong>agle saal ke 12 mahine ki alag-alag bachat table</strong> (Family Health, Food, Clothes, Baccho ka Kharch, Future Saving, Personal Saving) bana kar dega.</p>
+
+      <!-- STEP 1: CURRENT YEAR FULL INCOME -->
+      <div class="step-title">Step 1: Is Saal Ki Poori Income Likhein (Current Year Full Income)</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="annualIncomeInput">Current Year Ki Full Income (Poore Saal Ki Aamdani ₹)</label>
+          <input type="number" id="annualIncomeInput" min="0" placeholder="e.g. 600000 (6 Lakh saal ka)" oninput="recalculateMoneyAll()">
+        </div>
+        <div class="form-group">
+          <label for="monthlyAvgIncomeView">Is Hisaab Se Har Mahine Ki Aamdani (Monthly Average)</label>
+          <input type="text" id="monthlyAvgIncomeView" readonly value="₹0 / mahina" style="background:#f1f5f9;font-weight:700;">
+        </div>
+      </div>
+
+      <!-- STEP 2: MONTHLY EXPENSES BY ITEM / CATEGORY -->
+      <div class="step-title">Step 2: Har Mahine Kis Cheez Par Kitna Kharch Hota Hai (Monthly Expense Details)</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="expMonthSelect">Kaunsa Mahina (Month)</label>
+          <select id="expMonthSelect">
+            <option value="January">January</option>
+            <option value="February">February</option>
+            <option value="March">March</option>
+            <option value="April">April</option>
+            <option value="May">May</option>
+            <option value="June">June</option>
+            <option value="July">July</option>
+            <option value="August">August</option>
+            <option value="September">September</option>
+            <option value="October">October</option>
+            <option value="November">November</option>
+            <option value="December">December</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="expCategory">Kis Cheez Par Kharch Hua?</label>
+          <select id="expCategory">
+            <option value="Food & Ration">Food &amp; Ration (Khana / Sabzi / Kirana)</option>
+            <option value="Family Health & Medicine">Family Health &amp; Medicine (Dawai / Ilaj)</option>
+            <option value="Clothes & Shopping">Clothes &amp; Shopping (Kapde)</option>
+            <option value="Children Education & Needs">Children (Baccho ki Padhai / School / Zaroorat)</option>
+            <option value="Rent, Bijli & Bills">Rent, Bijli, Gas &amp; Recharge</option>
+            <option value="Unnecessary / Faltu Spend">Bematlab / Faltu Kharch (Extra Show-off / Junk)</option>
+            <option value="Other Expense">Other (Koi Aur Kaam)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="expAmount">Kitna Paisa Kharch Hua (₹)</label>
+          <input type="number" id="expAmount" min="1" placeholder="e.g. 5000">
+        </div>
+        <div class="form-group">
+          <label for="expNote">Kaam Ka Naam (Note)</label>
+          <input type="text" id="expNote" placeholder="e.g. Ghar ka ration, bachho ki fees">
+        </div>
+      </div>
+      <div class="btn-group" style="justify-content:flex-start;margin-bottom:0.8rem;">
+        <button class="btn" onclick="addMonthlyExpense()">Kharch Jodein</button>
+        <button class="btn btn-outline" style="color:#0f172a;border-color:#94a3b8;" onclick="loadSampleYearData()">Sample Hisab Bharein</button>
+        <button class="btn btn-outline" style="color:#b91c1c;border-color:#fca5a5;" onclick="clearMoneyData()">Sab Saaf Karein</button>
+      </div>
+
+      <!-- SUMMARY CARDS -->
+      <div class="simple-cards">
+        <div class="simple-box">
+          <div class="hint">1. Current Year Full Income</div>
+          <div class="big-num" id="cardYearIncome">₹0</div>
+          <div class="hint" id="cardMonthIncomeHint">₹0 / mahina</div>
+        </div>
+        <div class="simple-box">
+          <div class="hint">2. Darj Kiya Gaya Kul Kharch</div>
+          <div class="big-num" id="cardTotalExpense">₹0</div>
+          <div class="hint" id="cardAvgMonthExpenseHint">Avg ₹0 / mahina</div>
+        </div>
+        <div class="simple-box">
+          <div class="hint">3. Bematlab / Faltu Kharch</div>
+          <div class="big-num" id="cardWasteExpense" style="color:#b91c1c;">₹0</div>
+          <div class="hint">Ise rokne se bachat badhegi</div>
+        </div>
+        <div class="simple-box">
+          <div class="hint">4. Next Year Kul Bachat (12 Mahine)</div>
+          <div class="big-num" id="cardNextYearTotalSave" style="color:#15803d;">₹0</div>
+          <div class="hint" id="cardNextMonthTotalSaveHint">₹0 / mahina 6 hisson mein</div>
+        </div>
+      </div>
+
+      <!-- EXPENSE LOG TABLE -->
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Mahina (Month)</th>
+              <th>Kis Cheez Par Kharch</th>
+              <th>Vivran (Note)</th>
+              <th>Rashi (₹)</th>
+              <th>Hataayein</th>
+            </tr>
+          </thead>
+          <tbody id="expenseLogBody">
+            <tr><td colspan="5" style="text-align:center;color:#64748b;">Abhi koi kharch nahi joda gaya. Upar se mahina aur kharch jodein.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- STEP 3: NEXT YEAR 6-BUCKET MONTHLY SAVING TABLE -->
+      <div class="step-title" style="margin-top:1.4rem;">Step 3: Next Year Ke Liye Har Mahine Ki Alag-Alag Saving Table (6 Hisson Mein)</div>
+      <p class="tool-sub" id="nextYearPlanExplain">
+        Is saal ki income aur kharch ke hisaab se aapki har mahine ki bachat ko 6 alag-alag zaroori hisson mein baanta gaya hai taaki har kaam ke liye paisa pehle se surakshit rahe:
+      </p>
+
+      <div class="simple-cards" id="bucketSummaryCards">
+        <div class="simple-box">
+          <div class="hint">1. Family Health Saving (20%)</div>
+          <div class="big-num" id="bHealth">₹0/mo</div>
+          <div class="hint" id="bHealthYr">Saal ka: ₹0</div>
+        </div>
+        <div class="simple-box">
+          <div class="hint">2. Food Expenses Saving (20%)</div>
+          <div class="big-num" id="bFood">₹0/mo</div>
+          <div class="hint" id="bFoodYr">Saal ka: ₹0</div>
+        </div>
+        <div class="simple-box">
+          <div class="hint">3. Clothes Expenses Saving (10%)</div>
+          <div class="big-num" id="bClothes">₹0/mo</div>
+          <div class="hint" id="bClothesYr">Saal ka: ₹0</div>
+        </div>
+        <div class="simple-box">
+          <div class="hint">4. Baccho Ka Kharch Saving (20%)</div>
+          <div class="big-num" id="bKids">₹0/mo</div>
+          <div class="hint" id="bKidsYr">Saal ka: ₹0</div>
+        </div>
+        <div class="simple-box">
+          <div class="hint">5. Future Saving (20%)</div>
+          <div class="big-num" id="bFuture">₹0/mo</div>
+          <div class="hint" id="bFutureYr">Saal ka: ₹0</div>
+        </div>
+        <div class="simple-box">
+          <div class="hint">6. Personal Saving (10%)</div>
+          <div class="big-num" id="bPersonal">₹0/mo</div>
+          <div class="hint" id="bPersonalYr">Saal ka: ₹0</div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Mahina (Next Year)</th>
+              <th>Family Health (20%)</th>
+              <th>Food Expenses (20%)</th>
+              <th>Clothes Expenses (10%)</th>
+              <th>Baccho Ka Kharch (20%)</th>
+              <th>Future Saving (20%)</th>
+              <th>Personal Saving (10%)</th>
+              <th>Kul Mahine Ki Bachat</th>
+            </tr>
+          </thead>
+          <tbody id="nextYearSavingTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="output-box active" id="easyMoneySummary" style="margin-top:1rem;">
+        <strong>Aasan Salah:</strong> Pehle Step 1 mein is saal ki poori income daalein aur Step 2 mein har mahine ke kharch jodein—Step 3 ki poori 12-mahine ki saving table apne aap taiyaar ho jayegi.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASE-CHECKED PROBLEM SOLVER -->
+  <section class="tool-section" id="problem-tool">
+    <div class="tool-card">
+      <h3>4. Case Investigation &amp; Practical Problem Solution</h3>
+      <p class="tool-sub">Apni problem likhein—system pehle aapke <strong>case ka prakar aur jaanch (case check)</strong> karega, phir us case ke mutabik sahi aur safe tarika batayega. (Password, OTP ya ID number na likhein.)</p>
+      <div class="form-group" style="margin-bottom:0.9rem;">
+        <label for="probInput">Apna Case / Problem Likhein</label>
+        <textarea id="probInput" placeholder="Example: Mera udhar/paisa atak gaya hai, ya business mein nuksan ho raha hai, ya ghar/parivar mein vivad hai..."></textarea>
+      </div>
+      <button class="btn" onclick="solveProblem()">Case Ki Jaanch Karein &amp; Sahi Tarika Paayein</button>
+      <div class="output-box" id="problemOutput"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p id="ui_footer">&copy; 2026 SMART LIFE 360 · Created by Gajender. All rights reserved.</p>
+  </footer>
+
+  <!-- Floating Voice Assistant Button & Panel -->
+  <button class="voice-fab" onclick="toggleVoicePanel()" title="Voice Assistant">
+    <span>🎤</span>
+    <span id="ui_voiceBtn">Voice Help</span>
   </button>
 
-  <nav class="nav-links" aria-label="Main Menu">
-   <button class="active" data-page="home" id="nav_home">Front Page</button>
-   <button data-page="travel" id="nav_travel">India Travel</button>
-   <button data-page="invest" id="nav_invest">Invest & Business</button>
-   <button data-page="money" id="nav_money">Income & Expense</button>
-   <button data-page="problem" id="nav_problem">Problem Solver</button>
-  </nav>
-
-  <div class="header-right">
-   <div class="lang-box">
-    <label for="langSelect" id="t_langLabel">Language:</label>
-    <select id="langSelect" onchange="setLanguage(this.value)">
-     <option value="en">English</option>
-     <option value="hi">हिन्दी (Hindi)</option>
-     <option value="hinglish">Hinglish</option>
-     <option value="bn">বাংলা (Bengali)</option>
-     <option value="ta">தமிழ் (Tamil)</option>
-     <option value="te">తెలుగు (Telugu)</option>
-     <option value="mr">मराठी (Marathi)</option>
-     <option value="gu">ગુજરાતી (Gujarati)</option>
-    </select>
-   </div>
-   <div class="pill-stat" id="topBalancePill">Saved Balance: ₹0</div>
-  </div>
- </div>
-</header>
-
-<!-- 1. FRONT PAGE -->
-<section class="section active" id="home">
- <div class="wrap">
-  <div class="hero">
-   <div class="hero-top">
-    <span class="kicker" id="t_heroKicker">✦ India Travel · Investment · Money Tracker · Problem Help</span>
-    <span class="creator-tag" id="t_heroCreator">Website Made by Gajender</span>
-   </div>
-   <h1 id="t_heroTitle">SMART LIFE 360 — Plan Trips, Invest Smart & Control Every Rupee</h1>
-   <p id="t_heroDesc">Built by Gajender as an all-in-one life planning website. Research India trip costs (food, hotels, travel, activities), explore viral/famous/horror places, save for trips, find high-gap business investments (like hotels or fuel/EV stops where none exist within 50 km), solve real problems step by step, and track income so next year you cut unnecessary spending.</p>
-   <div class="hero-actions">
-    <button class="btn-light" onclick="showPage('travel')" id="t_ctaTravel">Explore India Travel & Savings →</button>
-    <button class="btn-ghost" onclick="showPage('invest')" id="t_ctaInvest">Find Investment Ideas</button>
-    <button class="btn-ghost" onclick="showPage('money')" id="t_ctaMoney">Track Income & Next-Year Cuts</button>
-    <button class="btn-ghost" onclick="showPage('problem')" id="t_ctaProblem">Solve a Problem</button>
-   </div>
+  <div class="voice-panel" id="voicePanel">
+    <div class="voice-header">
+      <strong id="ui_voiceTitle">SMART LIFE 360 Voice Assistant</strong>
+      <button class="del-btn" onclick="toggleVoicePanel(false)">✕</button>
+    </div>
+    <div class="voice-log" id="voiceLog">
+      <div class="voice-msg voice-bot">Namaste! Main Gajender ki banayi SMART LIFE 360 website ka Voice Assistant hoon. Aap bol kar ya likh kar pooch sakte hain: trip budget, business cost, current year income aur next year saving table, ya koi problem.</div>
+    </div>
+    <div class="voice-controls">
+      <input type="text" id="voiceTextInput" placeholder="Bol kar ya likh kar poochein..." onkeydown="if(event.key==='Enter') sendVoiceQuery()">
+      <button class="btn btn-sm" onclick="startSpeechInput()" id="micBtn" title="Speak">🎙️</button>
+      <button class="btn btn-sm" onclick="sendVoiceQuery()">Bhejein</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:#475569;">
+      <label><input type="checkbox" id="voiceSpeakToggle" checked> Jawab bol kar sunayein</label>
+      <span id="voiceStatus">Taiyaar</span>
+    </div>
   </div>
 
-  <div class="front-grid">
-   <div class="front-card">
-    <div>
-     <span class="tag">01 · India Travel & Trip Savings</span>
-     <h3 id="t_f1Title">Full Trip Research + Trip Savings Plan</h3>
-     <p id="t_f1Desc">Enter any Indian destination, days, travellers, budget, and current savings to get daily/monthly saving targets and full place details:</p>
-     <ul>
-      <li><b>Food, Hotel, Travel & Activity Costs:</b> Per-day & per-person rupee split.</li>
-      <li><b>Viral & Famous Spots:</b> Iconic landmarks plus trending spots.</li>
-      <li><b>Horror & Folklore Places:</b> Haunted legends & daytime safety notes.</li>
-      <li><b>Viral Food & Fun Activities:</b> Must-try local dishes & experiences.</li>
-     </ul>
-    </div>
-    <button class="primary" onclick="showPage('travel')" id="t_f1Btn">Open India Travel Planner</button>
-   </div>
+  <!-- Interactive Script -->
+  <script>
+    const LANG_TEXT = {
+      en: {
+        brand: "SMART LIFE 360",
+        creator: "Created by Gajender",
+        langLabel: "Language:",
+        navHome: "Front Page",
+        navTravel: "India Travel",
+        navInvest: "Business Check",
+        navMoney: "Money & Next Year Plan",
+        navProblem: "Case Help",
+        heroTitle: "SMART LIFE 360 — Website by Gajender",
+        heroDesc: "Real-rate India trip & saving calculator, customer-chosen business feasibility & cost breakdown (including 50 km or any distance gap), current-year income & monthly spend tracker with 6-bucket Next Year Saving Table, case-checked problem solver, and Voice Assistant.",
+        goTravel: "India Trip & Saving",
+        goInvest: "Business Check",
+        goMoney: "Money & Next Year Plan",
+        voiceHero: "Voice Assistant",
+        overviewTitle: "Front Page Guide: What This Website Offers (Created by Gajender)",
+        overviewText: "This website has been built by Gajender with practical calculators, voice guidance, and simple visuals:",
+        footer: "© 2026 SMART LIFE 360 · Created by Gajender. All rights reserved.",
+        voiceBtn: "Voice Help",
+        voiceTitle: "SMART LIFE 360 Voice Assistant"
+      },
+      hi: {
+        brand: "SMART LIFE 360",
+        creator: "निर्माता: गजेन्द्र (Gajender)",
+        langLabel: "भाषा:",
+        navHome: "मुख्य पेज",
+        navTravel: "भारत यात्रा",
+        navInvest: "व्यापार जाँच",
+        navMoney: "आय व अगले साल की बचत",
+        navProblem: "केस मदद",
+        heroTitle: "SMART LIFE 360 — गजेन्द्र द्वारा बनाई गई वेबसाइट",
+        heroDesc: "असली दरों पर भारत यात्रा और बचत गणना, ग्राहक के चुने व्यापार की कामयाबी व हर चीज़ का अनुमानित खर्च, इस साल की आय और हर महीने के खर्च के आधार पर अगले साल की 6-हिस्सों वाली बचत तालिका, केस जाँच व वॉइस असिस्टेंट।",
+        goTravel: "भारत यात्रा और बचत",
+        goInvest: "व्यापार जाँच",
+        goMoney: "अगले साल की बचत तालिका",
+        voiceHero: "वॉइस असिस्टेंट",
+        overviewTitle: "मुख्य पेज विवरण: इस वेबसाइट में क्या-क्या है (निर्माता: गजेन्द्र)",
+        overviewText: "यह वेबसाइट गजेन्द्र ने बनाई है ताकि हर व्यक्ति आसानी से यात्रा, व्यापार, हिसाब, समस्या मदद और वॉइस सुविधा का लाभ ले सके:",
+        footer: "© 2026 SMART LIFE 360 · निर्माता: गजेन्द्र (Gajender)।",
+        voiceBtn: "वॉइस मदद",
+        voiceTitle: "SMART LIFE 360 वॉइस असिस्टेंट"
+      },
+      hinglish: {
+        brand: "SMART LIFE 360",
+        creator: "Gajender ne website banai hai",
+        langLabel: "Language:",
+        navHome: "Front Page",
+        navTravel: "India Trip",
+        navInvest: "Business Check",
+        navMoney: "Money & Next Year Plan",
+        navProblem: "Case Help",
+        heroTitle: "SMART LIFE 360 — Gajender ne website banai hai",
+        heroDesc: "Real rate India trip & saving hisab, customer ke pasand ke business ki feasibility aur har cheez ka kharcha, current year full income aur har mahine ke kharch ke hisaab se next year ki 6-bucket saving table, case check aur Voice Assistant.",
+        goTravel: "India Trip & Saving",
+        goInvest: "Business Check",
+        goMoney: "Next Year Saving Table",
+        voiceHero: "Voice Assistant",
+        overviewTitle: "Front Page Details: Is Website Mein Kya-Kya Hai (Gajender ne banai hai)",
+        overviewText: "Yeh website Gajender ne banai hai taaki har insaan aasan tarike se trip, business, money hisab, problem help aur voice assistant use kar sake:",
+        footer: "© 2026 SMART LIFE 360 · Gajender ne website banai hai.",
+        voiceBtn: "Voice Help",
+        voiceTitle: "SMART LIFE 360 Voice Assistant"
+      },
+      bn: {
+        brand: "SMART LIFE 360",
+        creator: "তৈরি করেছেন গজেন্দ্র (Gajender)",
+        langLabel: "ভাষা:",
+        navHome: "মূল পাতা",
+        navTravel: "ভারত ভ্রমণ",
+        navInvest: "ব্যবসা যাচাই",
+        navMoney: "আয় ও আগামী বছরের সঞ্চয়",
+        navProblem: "কেস সাহায্য",
+        heroTitle: "SMART LIFE 360 — গজেন্দ্র তৈরি ওয়েবসাইট",
+        heroDesc: "বাস্তব খরচে ভারত ভ্রমণ ও সঞ্চয় হিসাব, গ্রাহকের পছন্দের ব্যবসার সাধ্যতা ও খরচ, চলতি বছরের আয় ও মাসিক খরচের ভিত্তিতে আগামী বছরের ৬-ভাগের সঞ্চয় তালিকা, কেস যাচাই এবং ভয়েস অ্যাসিস্ট্যান্ট।",
+        goTravel: "ভারত ভ্রমণ ও সঞ্চয়",
+        goInvest: "ব্যবসা যাচাই",
+        goMoney: "আগামী বছরের সঞ্চয়",
+        voiceHero: "ভয়েস অ্যাসিস্ট্যান্ট",
+        overviewTitle: "মূল পাতার বিবরণ: এই ওয়েবসাইটে কী কী আছে (গজেন্দ্র তৈরি)",
+        overviewText: "এই ওয়েবসাইটটি গজেন্দ্র তৈরি করেছেন যাতে সবাই সহজেই ভ্রমণ, ব্যবসা, হিসাব, সমস্যা সাহায্য ও ভয়েস সুবিধা নিতে পারেন:",
+        footer: "© 2026 SMART LIFE 360 · তৈরি করেছেন গজেন্দ্র (Gajender)।",
+        voiceBtn: "ভয়েস সাহায্য",
+        voiceTitle: "SMART LIFE 360 ভয়েস অ্যাসিস্ট্যান্ট"
+      },
+      ta: {
+        brand: "SMART LIFE 360",
+        creator: "உருவாக்கியவர்: கஜேந்தர் (Gajender)",
+        langLabel: "மொழி:",
+        navHome: "முதல் பக்கம்",
+        navTravel: "இந்தியா பயணம்",
+        navInvest: "தொழில் ஆய்வு",
+        navMoney: "வருமானம் & அடுத்த ஆண்டு சேமிப்பு",
+        navProblem: "வழக்கு உதவி",
+        heroTitle: "SMART LIFE 360 — கஜேந்தர் உருவாக்கிய இணையதளம்",
+        heroDesc: "உண்மையான செலவுடன் இந்திய பயண & சேமிப்பு கணக்கு, வாடிக்கையாளர் தேர்ந்தெடுக்கும் தொழிலின் சாத்தியம் & செலவு, நடப்பு ஆண்டு வருமானம் & மாதாந்திர செலவு அடிப்படையில் அடுத்த ஆண்டு 6-பிரிவு சேமிப்பு அட்டவணை மற்றும் குரல் உதவியாளர்.",
+        goTravel: "பயணம் & சேமிப்பு",
+        goInvest: "தொழில் ஆய்வு",
+        goMoney: "அடுத்த ஆண்டு சேமிப்பு",
+        voiceHero: "குரல் உதவியாளர்",
+        overviewTitle: "முதல் பக்கம்: இந்த இணையதளத்தில் உள்ளவை (கஜேந்தர் உருவாக்கியது)",
+        overviewText: "இந்த இணையதளம் கஜேந்தர் உருவாக்கியது; அனைவரும் எளிதாகப் பயன்படுத்தலாம்:",
+        footer: "© 2026 SMART LIFE 360 · உருவாக்கியவர்: கஜேந்தர் (Gajender).",
+        voiceBtn: "குரல் உதவி",
+        voiceTitle: "SMART LIFE 360 குரல் உதவியாளர்"
+      },
+      te: {
+        brand: "SMART LIFE 360",
+        creator: "రూపొందించినవారు: గజేందర్ (Gajender)",
+        langLabel: "భాష:",
+        navHome: "మొదటి పేజీ",
+        navTravel: "భారత ప్రయాణం",
+        navInvest: "వ్యాపార తనిఖీ",
+        navMoney: "ఆదాయం & వచ్చే ఏడాది పొదుపు",
+        navProblem: "కేసు సహాయం",
+        heroTitle: "SMART LIFE 360 — గజేందర్ రూపొందించిన వెబ్‌సైట్",
+        heroDesc: "వాస్తవ రేట్లతో భారత ప్రయాణ & పొదుపు లెక్క, కస్టమర్ ఎంచుకునే వ్యాపార సాధ్యత & ఖర్చు, ప్రస్తుత సంవత్సర ఆదాయం & నెలవారీ ఖర్చుల ఆధారంగా వచ్చే ఏడాది 6-భాగాల పొదుపు పట్టిక మరియు వాయిస్ అసిస్టెంట్.",
+        goTravel: "ప్రయాణం & పొదుపు",
+        goInvest: "వ్యాపార తనిఖీ",
+        goMoney: "వచ్చే ఏడాది పొదుపు",
+        voiceHero: "వాయిస్ అసిస్టెంట్",
+        overviewTitle: "మొదటి పేజీ వివరాలు: ఈ వెబ్‌సైట్‌లో ఏమున్నాయి (గజేందర్ రూపొందించినది)",
+        overviewText: "ఈ వెబ్‌సైట్ గజేందర్ రూపొందించారు; అందరికీ సులభంగా అర్థమయ్యేలా రూపొందించబడింది:",
+        footer: "© 2026 SMART LIFE 360 · రూపొందించినవారు: గజేందర్ (Gajender).",
+        voiceBtn: "వాయిస్ సహాయం",
+        voiceTitle: "SMART LIFE 360 వాయిస్ అసిస్టెంట్"
+      },
+      mr: {
+        brand: "SMART LIFE 360",
+        creator: "निर्मिती: गजेंद्र (Gajender)",
+        langLabel: "भाषा:",
+        navHome: "मुख्य पान",
+        navTravel: "भारत प्रवास",
+        navInvest: "व्यवसाय तपासणी",
+        navMoney: "उत्पन्न व पुढील वर्षाची बचत",
+        navProblem: "केस मदत",
+        heroTitle: "SMART LIFE 360 — गजेंद्र यांनी बनवलेली वेबसाइट",
+        heroDesc: "वास्तविक दरांवर भारत प्रवास व बचत हिशोब, ग्राहकाने निवडलेल्या व्यवसायाची व्यवहार्यता व खर्च, चालू वर्षाचे उत्पन्न व मासिक खर्चावरून पुढील वर्षाचा ६-भागांचा बचत तक्ता आणि व्हॉइस असिस्टंट.",
+        goTravel: "प्रवास व बचत",
+        goInvest: "व्यवसाय तपासणी",
+        goMoney: "पुढील वर्षाची बचत",
+        voiceHero: "व्हॉइस असिस्टंट",
+        overviewTitle: "मुख्य पान माहिती: या वेबसाइटमध्ये काय आहे (निर्मिती: गजेंद्र)",
+        overviewText: "ही वेबसाइट गजेंद्र यांनी बनवली आहे; प्रत्येकाला सोप्या भाषेत सर्व माहिती मिळावी यासाठी:",
+        footer: "© 2026 SMART LIFE 360 · निर्मिती: गजेंद्र (Gajender).",
+        voiceBtn: "व्हॉइस मदत",
+        voiceTitle: "SMART LIFE 360 व्हॉइस असिस्टंट"
+      },
+      gu: {
+        brand: "SMART LIFE 360",
+        creator: "નિર્માતા: ગજેન્દ્ર (Gajender)",
+        langLabel: "ભાષા:",
+        navHome: "મુખ્ય પાનું",
+        navTravel: "ભારત પ્રવાસ",
+        navInvest: "વ્યવસાય ચકાસણી",
+        navMoney: "આવક અને આવતા વર્ષની બચત",
+        navProblem: "કેસ મદદ",
+        heroTitle: "SMART LIFE 360 — ગજેન્દ્ર દ્વારા બનાવેલી વેબસાઇટ",
+        heroDesc: "વાસ્તવિક દરો સાથે ભારત પ્રવાસ અને બચત ગણતરી, ગ્રાહક પસંદ કરે તે વ્યવસાયની સફળતા શક્યતા અને ખર્ચ, ચાલુ વર્ષની આવક અને માસિક ખર્ચ પરથી આવતા વર્ષનું ૬-ભાગનું બચત ટેબલ અને વૉઇસ આસિસ્ટન્ટ.",
+        goTravel: "પ્રવાસ અને બચત",
+        goInvest: "વ્યવસાય ચકાસણી",
+        goMoney: "આવતા વર્ષની બચત",
+        voiceHero: "વૉઇસ આસિસ્ટન્ટ",
+        overviewTitle: "મુખ્ય પાનું માહિતી: આ વેબસાઇટમાં શું છે (નિર્માતા: ગજેન્દ્ર)",
+        overviewText: "આ વેબસાઇટ ગજેન્દ્ર દ્વારા બનાવવામાં આવી છે જેથી દરેક વ્યક્તિ સરળતાથી ઉપયોગ કરી શકે:",
+        footer: "© 2026 SMART LIFE 360 · નિર્માતા: ગજેન્દ્ર (Gajender).",
+        voiceBtn: "વૉઇસ મદદ",
+        voiceTitle: "SMART LIFE 360 વૉઇસ આસિસ્ટન્ટ"
+      }
+    };
 
-   <div class="front-card">
-    <div>
-     <span class="tag">02 · Smart Investment & Business</span>
-     <h3 id="t_f2Title">Invest According to Budget & 50 km Gaps</h3>
-     <p id="t_f2Desc">Tell the website how much you can invest and what is missing nearby — such as no hotel within 50 km in a populated area or no fuel/charging pump within 50 km:</p>
-     <ul>
-      <li><b>Budget-Matched Ideas:</b> Fits small, medium, or larger capital.</li>
-      <li><b>50 km Gap Analyzer:</b> Highway/rural hotel, dhaba/stay, or fuel/EV stop.</li>
-      <li><b>Expense & Reserve Split:</b> Land/lease, setup, permits & working cash.</li>
-     </ul>
-    </div>
-    <button class="primary" onclick="showPage('invest')" id="t_f2Btn">Open Investment & Business Hub</button>
-   </div>
+    let currentLang = "en";
 
-   <div class="front-card">
-    <div>
-     <span class="tag">03 · Income, Cut Waste & Problem Desk</span>
-     <h3 id="t_f3Title">Next-Year Spending Control + Problem Steps</h3>
-     <p id="t_f3Desc">Track monthly income and every expense category so you see where unnecessary money went — and build next year's lower-waste plan:</p>
-     <ul>
-      <li><b>Income vs. Expense Ledger:</b> Spot unnecessary/wasteful spend.</li>
-      <li><b>Next-Year Cut Target:</b> Set a % cut on wasteful expenses.</li>
-      <li><b>Problem Solver Desk:</b> Step-by-step action plan for any issue.</li>
-     </ul>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-     <button class="primary" onclick="showPage('money')" id="t_f3Btn1">Money Tracker</button>
-     <button class="secondary" onclick="showPage('problem')" id="t_f3Btn2">Problem Desk</button>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- 2. INDIA TRAVEL PLANNER -->
-<section class="section" id="travel">
- <div class="wrap">
-  <div class="page-head">
-   <div>
-    <span class="chip">INDIA TRAVEL RESEARCH & TRIP SAVINGS</span>
-    <h2>India Trip Planner, Places, Viral Food, Horror Spots & Saving Idea</h2>
-    <p>Created by Gajender · Research travel costs, hotel rates, food, activities, and how much to save for your trip.</p>
-   </div>
-   <button class="secondary" onclick="showPage('home')">← Front Page</button>
-  </div>
-
-  <div class="grid2">
-   <div class="card">
-    <h3>Plan Your India Trip & Saving Target</h3>
-    <div class="field">
-     <label>Indian Destination (Manali, Jaipur, Goa, Udaipur, Varanasi, Leh-Ladakh, Rishikesh, or any city)</label>
-     <input id="destination" placeholder="e.g. Manali, Jaipur, Goa, Udaipur, Varanasi, Leh">
-    </div>
-    <div class="rowfields">
-     <div class="field"><label>Starting City</label><input id="originCity" placeholder="e.g. Bikaner, Jaipur, Delhi"></div>
-     <div class="field"><label>Travel Style</label>
-      <select id="travelStyle">
-       <option value="budget">Budget (₹1,300 – ₹2,500 / day)</option>
-       <option value="mid" selected>Mid-Range (₹3,500 – ₹7,000 / day)</option>
-       <option value="comfort">Comfort / Family (₹8,000 – ₹14,000 / day)</option>
-      </select>
-     </div>
-    </div>
-    <div class="rowfields3">
-     <div class="field"><label>Days</label><input id="days" type="number" min="1" max="60" value="4"></div>
-     <div class="field"><label>Travellers</label><input id="people" type="number" min="1" max="30" value="2"></div>
-     <div class="field"><label>Target Date (optional)</label><input id="tripDate" type="date"></div>
-    </div>
-    <div class="rowfields">
-     <div class="field"><label>Total Trip Budget (₹)</label><input id="tripBudget" type="number" min="0" value="32000"></div>
-     <div class="field"><label>Already Saved for Trip (₹)</label><input id="tripSaved" type="number" min="0" value="6000"></div>
-    </div>
-    <div class="btn-row">
-     <button class="primary" onclick="makeTrip()">Generate Full Trip & Saving Plan</button>
-     <button class="secondary" type="button" onclick="fillTripSample('Manali')">Sample: Manali</button>
-     <button class="secondary" type="button" onclick="fillTripSample('Jaipur')">Sample: Jaipur</button>
-    </div>
-   </div>
-
-   <div class="card">
-    <h3>India Travel Cost Benchmarks (Research Reference)</h3>
-    <p class="muted">Typical daily costs in India vary by city, hotel star rating, and peak vs. off-season:</p>
-    <div class="cost-list">
-     <div class="cost-item">
-      <div class="cost-top"><span>Hotels & Stays</span><span>₹600 – ₹10,000+ / night</span></div>
-      <div class="cost-sub">Hostels/homestays ₹600–₹1,500 · 3-star/boutique ₹2,000–₹5,500 · Premium/resort ₹6,000+.</div>
-     </div>
-     <div class="cost-item">
-      <div class="cost-top"><span>Food & Viral Street Eats</span><span>₹150 – ₹1,500+ / day</span></div>
-      <div class="cost-sub">Street/viral snacks ₹50–₹200 · Local thali/dhaba ₹150–₹400 · Cafes/restaurants ₹500–₹1,500+.</div>
-     </div>
-     <div class="cost-item">
-      <div class="cost-top"><span>Travelling (Trains, Buses, Cabs)</span><span>₹100 – ₹4,000+ / day</span></div>
-      <div class="cost-sub">Trains/buses/autos economical; private cab with driver often ₹2,500–₹4,500/day if shared.</div>
-     </div>
-     <div class="cost-item">
-      <div class="cost-top"><span>Activities & Entry Tickets</span><span>₹50 – ₹4,500+</span></div>
-      <div class="cost-sub">Monuments ₹50–₹500; adventure/water/river/mountain activities ₹800–₹4,500+ depending on sport.</div>
-     </div>
-    </div>
-   </div>
-  </div>
-
-  <div class="result" id="tripResult"></div>
-  <div class="result" id="tripGuide"></div>
-  <div class="notice">Research & planning estimates only — verify live hotel tariffs, transport fares, weather, permits, and safety rules before travelling.</div>
- </div>
-</section>
-
-<!-- 3. INVEST & BUSINESS -->
-<section class="section" id="invest">
- <div class="wrap">
-  <div class="page-head">
-   <div>
-    <span class="chip">INVESTMENT & BUSINESS IDEA ENGINE</span>
-    <h2>Invest Money to Earn More — Based on Your Budget & Local Gaps</h2>
-    <p>Created by Gajender · Enter how much you can invest and nearby gaps (like no hotel or no pump within 50 km).</p>
-   </div>
-   <button class="secondary" onclick="showPage('home')">← Front Page</button>
-  </div>
-
-  <div class="card">
-   <h3>Enter Your Investment Capacity & Area Details</h3>
-   <div class="rowfields">
-    <div class="field"><label>Area / Village / Highway Name</label><input id="invArea" placeholder="e.g. Populated belt / Highway stretch"></div>
-    <div class="field"><label>Available Investment Budget (₹)</label><input id="invBudget" type="number" min="5000" value="1500000"></div>
-   </div>
-   <div class="rowfields3">
-    <div class="field"><label>Population / Traffic Level</label>
-     <select id="invPop">
-      <option value="high">High population / busy highway</option>
-      <option value="medium" selected>Moderate town / growing route</option>
-      <option value="low">Sparse / remote stretch</option>
-     </select>
-    </div>
-    <div class="field"><label>No Hotel Within 50 km?</label>
-     <select id="noHotel50">
-      <option value="yes" selected>Yes — No hotel/stay within ~50 km</option>
-      <option value="no">No — Hotels already available nearby</option>
-     </select>
-    </div>
-    <div class="field"><label>No Fuel / EV Pump Within 50 km?</label>
-     <select id="noPump50">
-      <option value="yes" selected>Yes — No pump/charging within ~50 km</option>
-      <option value="no">No — Pumps already available nearby</option>
-     </select>
-    </div>
-   </div>
-   <div class="field">
-    <label>Additional Notes (land owned or rented, electricity/water, target customers)</label>
-    <textarea id="invNotes" placeholder="e.g. Many residents and travellers pass through, no hotel or fuel pump within 50 km..."></textarea>
-   </div>
-   <div class="btn-row">
-    <button class="primary" onclick="makeInvestmentPlan()">Generate Investment & Business Ideas</button>
-    <button class="secondary" type="button" onclick="fillInvSample(500000)">Sample: ₹5,00,000</button>
-    <button class="secondary" type="button" onclick="fillInvSample(2500000)">Sample: ₹25,00,000</button>
-    <button class="secondary" type="button" onclick="fillInvSample(8000000)">Sample: ₹80,00,000+</button>
-   </div>
-   <div class="result" id="invResult"></div>
-  </div>
-  <div class="notice">High-demand gaps (like a 50 km radius with no hotel or fuel pump) can create strong demand, but require land/zoning checks, licensing, safety compliance, and real quotes before investing.</div>
- </div>
-</section>
-
-<!-- 4. INCOME, EXPENSE & NEXT-YEAR WASTE CUT -->
-<section class="section" id="money">
- <div class="wrap">
-  <div class="page-head">
-   <div>
-    <span class="chip">INCOME, EXPENSE & NEXT-YEAR SPEND CONTROL</span>
-    <h2>Track Income, Cut Unnecessary Spend & Plan Next Year</h2>
-    <p>Created by Gajender · Record income and expenses, mark unnecessary/wasteful spend, and calculate next year's savings.</p>
-   </div>
-   <button class="secondary" onclick="showPage('home')">← Front Page</button>
-  </div>
-
-  <div class="stat-strip">
-   <div class="stat-box"><span>Total Income</span><strong class="good" id="totalIncome">₹0</strong></div>
-   <div class="stat-box"><span>Total Expenses</span><strong class="bad" id="totalExpense">₹0</strong></div>
-   <div class="stat-box"><span>Unnecessary Spend</span><strong class="bad" id="wasteTotal">₹0</strong></div>
-   <div class="stat-box"><span>Net Savings</span><strong id="balance">₹0</strong></div>
-  </div>
-
-  <div class="grid2">
-   <div class="card">
-    <h3>Add Income or Expense Entry</h3>
-    <div class="rowfields">
-     <div class="field"><label>Type</label><select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select></div>
-     <div class="field"><label>Category</label>
-      <select id="txCategory">
-       <option>Food & Snacks</option><option>Travel & Fuel</option><option>Bills & Rent</option>
-       <option>Shopping</option><option>Entertainment / Impulse</option><option>Health & Family</option>
-       <option>Salary / Job</option><option>Business / Investment</option><option>Other</option>
-      </select>
-     </div>
-    </div>
-    <div class="rowfields3">
-     <div class="field"><label>Amount (₹)</label><input id="txAmount" type="number" min="1" placeholder="e.g. 1200"></div>
-     <div class="field"><label>Date</label><input id="txDate" type="date"></div>
-     <div class="field"><label>Necessity</label>
-      <select id="txNecessity">
-       <option value="essential">Essential / Income</option>
-       <option value="unnecessary">Unnecessary / Avoidable</option>
-      </select>
-     </div>
-    </div>
-    <div class="field"><label>Note (where money went or came from)</label><input id="txNote" placeholder="e.g. impulse online order, extra snacks, monthly income"></div>
-    <button class="primary" onclick="addTransaction()">Save Entry</button>
-    <div id="txMsg" class="inline-msg"></div>
-   </div>
-
-   <div class="card">
-    <h3>Next-Year Spending Reduction & Savings Calculator</h3>
-    <div class="rowfields">
-     <div class="field"><label>Expected Annual Income Next Year (₹)</label><input id="nextYearIncome" type="number" min="0" value="360000"></div>
-     <div class="field"><label>Target Cut on Unnecessary Spend (%)</label><input id="wasteCutPct" type="number" min="0" max="100" value="70"></div>
-    </div>
-    <div class="field"><label>Monthly Savings Goal (₹)</label><input id="savingsGoal" type="number" min="0" value="10000"></div>
-    <div id="nextYearSummary" class="cost-item"></div>
-    <div class="bar-bg" style="margin:12px 0 14px"><div id="goalBar" class="bar-fill" style="width:0%"></div></div>
-    <div id="catBreakdown" class="cost-list"></div>
-   </div>
-  </div>
-
-  <div class="card" style="margin-top:18px">
-   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-    <h3 style="margin:0">Saved Income & Expense Entries</h3>
-    <div style="display:flex;gap:8px">
-     <button class="secondary" type="button" onclick="loadSampleLedger()">Load Sample Data</button>
-     <button class="delete" type="button" onclick="clearTransactions()">Clear All</button>
-    </div>
-   </div>
-   <div class="tablewrap">
-    <table class="table">
-     <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Necessity</th><th>Note</th><th>Amount</th><th></th></tr></thead>
-     <tbody id="txRows"><tr><td colspan="7" class="empty">No entries yet.</td></tr></tbody>
-    </table>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- 5. PROBLEM SOLVER DESK -->
-<section class="section" id="problem">
- <div class="wrap">
-  <div class="page-head">
-   <div>
-    <span class="chip">PROBLEM SOLVER DESK</span>
-    <h2>Share Your Problem — Get Step-by-Step Solution Plan</h2>
-    <p>Created by Gajender · Organize any personal, property, financial, travel, or business problem into clear steps.</p>
-   </div>
-   <button class="secondary" onclick="showPage('home')">← Front Page</button>
-  </div>
-
-  <div class="card">
-   <h3>Describe Your Problem</h3>
-   <p class="muted">Tip: Do not type passwords, OTPs, bank account numbers, or ID numbers.</p>
-   <div class="rowfields">
-    <div class="field"><label>Problem Type</label>
-     <select id="problemType">
-      <option>Overspending / Unnecessary Expenses</option>
-      <option>Property / Land / 50 km Site Setup</option>
-      <option>Trip Budget / Saving Shortage</option>
-      <option>Business / Service Loss or Slow Start</option>
-      <option>Document / Complaint / Dispute</option>
-     </select>
-    </div>
-    <div class="field"><label>Urgency Level</label>
-     <select id="problemUrgency">
-      <option>Normal (Plan calmly this week)</option>
-      <option>Important (Needs action in 2–3 days)</option>
-      <option>Urgent (Needs immediate step today)</option>
-     </select>
-    </div>
-   </div>
-   <div class="field"><label>What problem are you facing? Explain clearly:</label><textarea id="problemText" placeholder="Write what happened, what you already tried, and what result you want..."></textarea></div>
-   <div class="btn-row">
-    <button class="primary" onclick="makeProblemSolution()">Generate Step-by-Step Solution</button>
-    <button class="secondary" type="button" onclick="fillProblemSample()">Sample: Unnecessary Spend</button>
-   </div>
-   <div class="result" id="problemResult"></div>
-  </div>
-  <div class="notice">Structured planning guidance only — for legal disputes, property titles, or licensed medical/financial advice, consult an authorized professional.</div>
- </div>
-</section>
-
-<footer>
- <div class="foot-inner">
-  <div>
-   <strong>SMART LIFE 360</strong> · <span id="t_footCreator">Created by Gajender</span>
-  </div>
-  <div class="foot-sub" id="t_footNote">Multi-language support · India travel, investment, income/expense & problem guidance.</div>
- </div>
-</footer>
-
-<script>
-const I18N={
-  en:{
-    brandName:"SMART LIFE 360",brandBy:"Created by Gajender",langLabel:"Language:",
-    navHome:"Front Page",navTravel:"India Travel",navInvest:"Invest & Business",navMoney:"Income & Expense",navProblem:"Problem Solver",
-    heroKicker:"✦ India Travel · Investment · Money Tracker · Problem Help",
-    heroCreator:"Website Made by Gajender",
-    heroTitle:"SMART LIFE 360 — Plan Trips, Invest Smart & Control Every Rupee",
-    heroDesc:"Built by Gajender as an all-in-one life planning website. Research India trip costs (food, hotels, travel, activities), explore viral/famous/horror places, save for trips, find high-gap business investments (like hotels or fuel/EV stops where none exist within 50 km), solve real problems step by step, and track income so next year you cut unnecessary spending.",
-    ctaTravel:"Explore India Travel & Savings →",ctaInvest:"Find Investment Ideas",ctaMoney:"Track Income & Next-Year Cuts",ctaProblem:"Solve a Problem",
-    footCreator:"Created by Gajender",footNote:"Multi-language support · India travel, investment, income/expense & problem guidance."
-  },
-  hi:{
-    brandName:"SMART LIFE 360",brandBy:"निर्माता: गजेन्द्र (Gajender)",langLabel:"भाषा:",
-    navHome:"मुख्य पेज",navTravel:"भारत यात्रा",navInvest:"निवेश और व्यापार",navMoney:"आय और खर्च",navProblem:"समस्या समाधान",
-    heroKicker:"✦ भारत यात्रा · निवेश आइडिया · खर्च हिसाब · समस्या मदद",
-    heroCreator:"गजेन्द्र द्वारा बनाई गई वेबसाइट",
-    heroTitle:"SMART LIFE 360 — यात्रा प्लान करें, समझदारी से निवेश करें और हर रुपये का हिसाब रखें",
-    heroDesc:"गजेन्द्र द्वारा बनाई गई इस वेबसाइट में भारत की यात्रा का पूरा खर्च (खाना, होटल, सफर, गतिविधियाँ), वायरल/प्रसिद्ध/हॉरर जगहें, वायरल खाना, मजेदार एक्टिविटी और ट्रिप सेविंग प्लान है। साथ ही आपके बजट और 50 किमी के दायरे में होटल या पंप न होने जैसे मौकों पर निवेश आइडिया, समस्या समाधान और अगले साल फिजूलखर्ची घटाने का पूरा हिसाब है।",
-    ctaTravel:"भारत यात्रा और सेविंग प्लान देखें →",ctaInvest:"निवेश आइडिया देखें",ctaMoney:"आय-खर्च और अगले साल की बचत",ctaProblem:"समस्या का हल निकालें",
-    footCreator:"निर्माता: गजेन्द्र (Gajender)",footNote:"कई भाषाओं में उपलब्ध · यात्रा, निवेश, आय-खर्च और समस्या मार्गदर्शन।"
-  },
-  hinglish:{
-    brandName:"SMART LIFE 360",brandBy:"Gajender ne website banai hai",langLabel:"Language:",
-    navHome:"Front Page",navTravel:"India Trip",navInvest:"Invest & Business",navMoney:"Income & Kharcha",navProblem:"Problem Solver",
-    heroKicker:"✦ India Travel · Investment Ideas · Money Hisab · Problem Help",
-    heroCreator:"Gajender ne website banai hai",
-    heroTitle:"SMART LIFE 360 — Trip Plan Karein, Sahi Jagah Invest Karein & Har Rupaye Ka Hisab Rakhein",
-    heroDesc:"Gajender ne yeh website banai hai jahan aapko India trip ka full kharcha (food, hotel, travelling, activities), viral/prasiddh/horror jagah, viral food, fun activities aur trip saving idea milega. Saath hi aapke investment budget aur jahan 50 km mein hotel ya pump nahi hai wahan business idea, problem ka solution, aur income ka hisab taaki agle saal bematlab ka kharcha kam ho.",
-    ctaTravel:"India Trip & Saving Idea Dekhein →",ctaInvest:"Investment & Business Idea",ctaMoney:"Income & Next-Year Kharcha Cut",ctaProblem:"Problem Solve Karein",
-    footCreator:"Gajender ne website banai hai",footNote:"Har bhasha ka option · Travel, investment, money hisab & problem help."
-  },
-  bn:{
-    brandName:"SMART LIFE 360",brandBy:"তৈরি করেছেন গজেন্দ্র (Gajender)",langLabel:"ভাষা:",
-    navHome:"মূল পাতা",navTravel:"ভারত ভ্রমণ",navInvest:"বিনিয়োগ ও ব্যবসা",navMoney:"আয় ও খরচ",navProblem:"সমস্যার সমাধান",
-    heroKicker:"✦ ভারত ভ্রমণ · বিনিয়োগ পরিকল্পনা · খরচ হিসাব · সমস্যা সমাধান",
-    heroCreator:"গজেন্দ্র তৈরি ওয়েবসাইট",
-    heroTitle:"SMART LIFE 360 — ভ্রমণ পরিকল্পনা, স্মার্ট বিনিয়োগ এবং প্রতিটি টাকার সঠিক হিসাব",
-    heroDesc:"গজেন্দ্র তৈরি এই ওয়েবসাইটে ভারতের ভ্রমণ খরচ, ভাইরাল ও বিখ্যাত জায়গা, হরর স্থান, ভাইরাল খাবার, মজার অ্যাক্টিভিটি, ট্রিপ সেভিংস, ৫০ কিমির মধ্যে হোটেল বা পাম্প না থাকার মতো বিনিয়োগ সুযোগ, সমস্যার সমাধান এবং আগামী বছর অপ্রয়োজনীয় খরচ কমানোর হিসাব রয়েছে।",
-    ctaTravel:"ভারত ভ্রমণ ও সেভিংস দেখুন →",ctaInvest:"বিনিয়োগের আইডিয়া",ctaMoney:"আয়, খরচ ও আগামী বছরের সাশ্রয়",ctaProblem:"সমস্যার সমাধান করুন",
-    footCreator:"তৈরি করেছেন গজেন্দ্র (Gajender)",footNote:"একাধিক ভাষা সমর্থিত · ভ্রমণ, বিনিয়োগ, আয়-খরচ ও সমস্যার সমাধান।"
-  },
-  ta:{
-    brandName:"SMART LIFE 360",brandBy:"உருவாக்கியவர்: கஜேந்தர் (Gajender)",langLabel:"மொழி:",
-    navHome:"முதல் பக்கம்",navTravel:"இந்தியா பயணம்",navInvest:"முதலீடு & தொழில்",navMoney:"வருமானம் & செலவு",navProblem:"பிரச்சனை தீர்வு",
-    heroKicker:"✦ இந்தியா பயணம் · முதலீட்டு யோசனை · செலவு கணக்கு · உதவி",
-    heroCreator:"கஜேந்தர் உருவாக்கிய இணையதளம்",
-    heroTitle:"SMART LIFE 360 — பயண திட்டம், புத்திசாலி முதலீடு மற்றும் சரியான செலவு கணக்கு",
-    heroDesc:"கஜேந்தர் உருவாக்கிய இந்த தளத்தில் இந்திய பயண செலவுகள், பிரபலமான/வைரல்/திகில் இடங்கள், வைரல் உணவு, செயல்பாடுகள், பயண சேமிப்பு, 50 கி.மீ சுற்றளவில் ஹோட்டல் அல்லது பம்ப் இல்லாத இடங்களுக்கான முதலீடு, பிரச்சனை தீர்வு மற்றும் அடுத்த ஆண்டு வீண் செலவு குறைப்பு கணக்கு உள்ளது.",
-    ctaTravel:"இந்திய பயணம் & சேமிப்பு →",ctaInvest:"முதலீட்டு யோசனைகள்",ctaMoney:"வருமானம் & செலவு கணக்கு",ctaProblem:"பிரச்சனை தீர்வு",
-    footCreator:"உருவாக்கியவர்: கஜேந்தர் (Gajender)",footNote:"பல மொழி வசதி · பயணம், முதலீடு, செலவு கணக்கு & பிரச்சனை உதவி."
-  },
-  te:{
-    brandName:"SMART LIFE 360",brandBy:"రూపొందించినవారు: గజేందర్ (Gajender)",langLabel:"భాష:",
-    navHome:"మొదటి పేజీ",navTravel:"భారత ప్రయాణం",navInvest:"పెట్టుబడి & వ్యాపారం",navMoney:"ఆదాయం & ఖర్చులు",navProblem:"సమస్య పరిష్కారం",
-    heroKicker:"✦ భారత ప్రయాణం · పెట్టుబడి ఆలోచనలు · ఖర్చుల లెక్క · సహాయం",
-    heroCreator:"గజేందర్ రూపొందించిన వెబ్‌సైట్",
-    heroTitle:"SMART LIFE 360 — ప్రయాణ ప్రణాళిక, స్మార్ట్ పెట్టుబడి & ఖర్చుల కచ్చితమైన లెక్క",
-    heroDesc:"గజేందర్ రూపొందించిన ఈ వెబ్‌సైట్‌లో భారత ప్రయాణ ఖర్చులు, వైరల్/ప్రసిద్ధ/హారర్ ప్రదేశాలు, వైరల్ ఆహారం, సరదా కార్యక్రమాలు, ట్రిప్ పొదుపు, 50 కి.మీ పరిధిలో హోటల్ లేదా పంపు లేని ప్రాంతాల్లో పెట్టుబడి అవకాశాలు, సమస్య పరిష్కారం మరియు వచ్చే ఏడాది అనవసర ఖర్చుల తగ్గింపు లెక్క ఉన్నాయి.",
-    ctaTravel:"భారత ప్రయాణం & పొదుపు →",ctaInvest:"పెట్టుబడి ఆలోచనలు",ctaMoney:"ఆదాయం & ఖర్చుల లెక్క",ctaProblem:"సమస్య పరిష్కారం",
-    footCreator:"రూపొందించినవారు: గజేందర్ (Gajender)",footNote:"బహుళ భాషా మద్దతు · ప్రయాణం, పెట్టుబడి, ఖర్చుల లెక్క & సమస్య సహాయం."
-  },
-  mr:{
-    brandName:"SMART LIFE 360",brandBy:"निर्मिती: गजेंद्र (Gajender)",langLabel:"भाषा:",
-    navHome:"मुख्य पान",navTravel:"भारत प्रवास",navInvest:"गुंतवणूक आणि व्यवसाय",navMoney:"उत्पन्न आणि खर्च",navProblem:"समस्या निराकरण",
-    heroKicker:"✦ भारत प्रवास · गुंतवणूक कल्पना · खर्च हिशोब · मदत",
-    heroCreator:"गजेंद्र यांनी बनवलेली वेबसाइट",
-    heroTitle:"SMART LIFE 360 — प्रवास नियोजन, स्मार्ट गुंतवणूक आणि प्रत्येक रुपयाचा हिशोब",
-    heroDesc:"गजेंद्र यांनी बनवलेल्या या वेबसाइटमध्ये भारतातील प्रवास खर्च, व्हायरल/प्रसिद्ध/हॉरर ठिकाणे, व्हायरल खाद्यपदार्थ, मनोरंजक अ‍ॅक्टिव्हिटी, ट्रिप बचत, ५० किमी परिसरात हॉटेल किंवा पंप नसल्यास गुंतवणूक संधी, समस्या सोडवणे आणि पुढील वर्षी अनावश्यक खर्च कमी करण्याचा हिशोब आहे.",
-    ctaTravel:"भारत प्रवास आणि बचत →",ctaInvest:"गुंतवणूक कल्पना",ctaMoney:"उत्पन्न आणि खर्च हिशोब",ctaProblem:"समस्या सोडवा",
-    footCreator:"निर्मिती: गजेंद्र (Gajender)",footNote:"अनेक भाषांमध्ये उपलब्ध · प्रवास, गुंतवणूक, खर्च हिशोब आणि समस्या मार्गदर्शन."
-  },
-  gu:{
-    brandName:"SMART LIFE 360",brandBy:"નિર્માતા: ગજેન્દ્ર (Gajender)",langLabel:"ભાષા:",
-    navHome:"મુખ્ય પાનું",navTravel:"ભારત પ્રવાસ",navInvest:"રોકાણ અને વ્યવસાય",navMoney:"આવક અને ખર્ચ",navProblem:"સમસ્યા ઉકેલ",
-    heroKicker:"✦ ભારત પ્રવાસ · રોકાણ વિચારો · ખર્ચ હિસાબ · મદદ",
-    heroCreator:"ગજેન્દ્ર દ્વારા બનાવેલી વેબસાઇટ",
-    heroTitle:"SMART LIFE 360 — પ્રવાસ આયોજન, સ્માર્ટ રોકાણ અને દરેક રૂપિયાનો ચોક્કસ હિસાબ",
-    heroDesc:"ગજેન્દ્ર દ્વારા બનાવેલી આ વેબસાઇટમાં ભારત પ્રવાસનો ખર્ચ, વાયરલ/પ્રસિદ્ધ/હોરર સ્થળો, વાયરલ ખોરાક, મજાની પ્રવૃત્તિઓ, ટ્રિપ બચત, 50 કિમીમાં હોટેલ કે પંપ ન હોય ત્યાં રોકાણની તક, સમસ્યા ઉકેલ અને આવતા વર્ષે બિનજરૂરી ખર્ચ ઘટાડવાનો હિસાબ છે.",
-    ctaTravel:"ભારત પ્રવાસ અને બચત →",ctaInvest:"રોકાણ વિચારો",ctaMoney:"આવક અને ખર્ચ હિસાબ",ctaProblem:"સમસ્યા ઉકેલો",
-    footCreator:"નિર્માતા: ગજેન્દ્ર (Gajender)",footNote:"વિવિધ ભાષાઓમાં ઉપલબ્ધ · પ્રવાસ, રોકાણ, ખર્ચ હિસાબ અને સમસ્યા માર્ગદર્શન."
-  }
-};
-
-function setLanguage(lang){
-  const t=I18N[lang]||I18N.en;
-  const map={
-    t_brandName:t.brandName,t_brandBy:t.brandBy,t_langLabel:t.langLabel,
-    nav_home:t.navHome,nav_travel:t.navTravel,nav_invest:t.navInvest,nav_money:t.navMoney,nav_problem:t.navProblem,
-    t_heroKicker:t.heroKicker,t_heroCreator:t.heroCreator,t_heroTitle:t.heroTitle,t_heroDesc:t.heroDesc,
-    t_ctaTravel:t.ctaTravel,t_ctaInvest:t.ctaInvest,t_ctaMoney:t.ctaMoney,t_ctaProblem:t.ctaProblem,
-    t_footCreator:t.footCreator,t_footNote:t.footNote
-  };
-  for(const [id,val] of Object.entries(map)){
-    const el=document.getElementById(id);
-    if(el)el.textContent=val;
-  }
-  try{localStorage.setItem('sl360_lang',lang)}catch(e){}
-}
-
-function showPage(page){
-  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));
-  document.querySelectorAll('.nav-links button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('.nav-links button[data-page]').forEach(b=>{
-  b.addEventListener('click',()=>showPage(b.dataset.page));
-});
-
-const moneyFmt=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* India Travel Research Database */
-const indiaPlaces={
-  manali:{
-    title:'Manali, Himachal Pradesh',
-    famous:['Hadimba Devi Temple (cedar forest)','Mall Road & Old Manali cafes','Vashisht Village & hot springs','Solang Valley & Atal Tunnel viewpoint'],
-    viral:['Sissu / Jispa mountain cafe reels','Old Manali riverside bridges & bohemian lanes','Snow-point & valley overlook photo spots'],
-    horror:['Haunted house & highway folklore tales around Kullu-Manali; travel in daylight and stick to open roads.'],
-    viralFood:['Siddu with ghee & chutney','Fresh trout fish & dham style dishes','Hot momos, thukpa & apple strudel in Old Manali'],
-    activities:['Paragliding near Solang/Dobhi (weather dependent)','River rafting in Kullu valley','Cafe hopping & scenic mountain walks'],
-    hotelRange:'₹900 – ₹6,500 / night (homestay to mountain resort)'
-  },
-  jaipur:{
-    title:'Jaipur, Rajasthan',
-    famous:['Amber Fort & Jal Mahal view','Hawa Mahal & City Palace','Jantar Mantar & Nahargarh Fort sunset'],
-    viral:['Patrika Gate arches','Panna Meena Ka Kund stepwell','Pink City rooftop sunset spots'],
-    horror:['Bhangarh Fort (famous haunted fort; ASI entry is strictly between sunrise and sunset).'],
-    viralFood:['Pyaaz kachori & mirchi vada','Dal baati churma & ghewar','Kulhad lassi & masala chai'],
-    activities:['Heritage fort & bazaar walks','Block printing / craft shopping','Evening cultural folk show & rooftop dining'],
-    hotelRange:'₹800 – ₹8,000 / night (guesthouse to haveli/luxury)'
-  },
-  goa:{
-    title:'Goa',
-    famous:['Old Goa churches (Basilica of Bom Jesus)','Fort Aguada & Chapora Fort','Calangute / Baga & South Goa beaches'],
-    viral:['Fontainhas colorful Latin Quarter lanes','Cliffside cafes & beach clubs','Sunset cruise & coastal viewpoints'],
-    horror:['Dumas/coastal & old Portuguese mansion folklore; follow beach safety flags and avoid isolated dark stretches.'],
-    viralFood:['Goan fish curry rice & prawn balchao','Bebinca & pork/chicken vindaloo','Beach shack seafood platters & coconut drinks'],
-    activities:['Water sports (parasailing, jet ski, banana boat)','Scooter/coastal drive & dolphin boat trip','Beach walks & night/fleamarkets'],
-    hotelRange:'₹1,200 – ₹9,000 / night (hostel/guesthouse to beach resort)'
-  },
-  udaipur:{
-    title:'Udaipur, Rajasthan',
-    famous:['City Palace & Lake Pichola','Jagdish Temple & Bagore Ki Haveli','Fateh Sagar Lake & Sajjangarh Monsoon Palace'],
-    viral:['Ambrai Ghat lakefront view','Rooftop lake-view cafes at dusk','Vintage car & heritage courtyard frames'],
-    horror:['Local fort & lake-side folk legends exist; verify historical facts and visit open sites during daylight.'],
-    viralFood:['Dal baati, kachori & rabri malpua','Lake-view thali & local street chaat'],
-    activities:['Lake Pichola boat ride','Folk dance & puppet show at Bagore Ki Haveli','Old city market & sunset viewpoint walk'],
-    hotelRange:'₹900 – ₹8,500 / night'
-  },
-  varanasi:{
-    title:'Varanasi, Uttar Pradesh',
-    famous:['Kashi Vishwanath Corridor & Dashashwamedh Ghat','Assi Ghat & Manikarnika / river ghats','Sarnath Buddhist archaeological site'],
-    viral:['Morning subah-e-banaras boat view','Ghat steps & evening Ganga Aarti lights','Narrow lanes (galis) walking reels'],
-    horror:['Harishchandra / Manikarnika cremation ghat spiritual & ghost folklore; maintain respectful distance and avoid unauthorized areas.'],
-    viralFood:['Banarasi kachori sabzi & jalebi','Malaiyyo (seasonal winter foam dessert)','Tamatar chaat & banarasi paan'],
-    activities:['Sunrise boat ride on the Ganga','Evening Ganga Aarti','Walking tour of ghats & silk weaving hubs'],
-    hotelRange:'₹700 – ₹6,000 / night'
-  }
-};
-
-function getIndiaPlace(dest){
-  const k=dest.toLowerCase().replace(/[^a-z]/g,'');
-  for(const key of Object.keys(indiaPlaces)){
-    if(k.includes(key))return indiaPlaces[key];
-  }
-  return {
-    title:dest+', India',
-    famous:['Top historic fort, temple, palace, or main city landmark','Local heritage market & main viewpoint'],
-    viral:['Most-photographed viewpoint, promenade, or cafe street','Sunrise/sunset spot popular with travellers'],
-    horror:['Local folklore & spooky stories circulate in many Indian towns; verify facts, avoid isolated spots after dark, and follow local safety rules.'],
-    viralFood:['Famous local street snack, regional thali & traditional sweet/drink'],
-    activities:['Sightseeing & local transport exploration','Cultural/nature walk & photography'],
-    hotelRange:'₹800 – ₹5,500 / night (budget stay to mid-range hotel)'
-  };
-}
-
-function fillTripSample(city){
-  document.getElementById('destination').value=city;
-  document.getElementById('originCity').value='Bikaner';
-  document.getElementById('days').value=4;
-  document.getElementById('people').value=2;
-  document.getElementById('tripBudget').value=32000;
-  document.getElementById('tripSaved').value=6000;
-  makeTrip();
-}
-
-function makeTrip(){
-  const dest=document.getElementById('destination').value.trim();
-  const origin=document.getElementById('originCity').value.trim();
-  const style=document.getElementById('travelStyle').value;
-  const days=Math.min(60,Math.max(1,Math.floor(+document.getElementById('days').value||1)));
-  const people=Math.min(30,Math.max(1,Math.floor(+document.getElementById('people').value||1)));
-  const budget=Math.max(0,+document.getElementById('tripBudget').value||0);
-  const saved=Math.max(0,+document.getElementById('tripSaved').value||0);
-  const dateVal=document.getElementById('tripDate').value;
-
-  const res=document.getElementById('tripResult');
-  const guideBox=document.getElementById('tripGuide');
-  guideBox.classList.remove('show');
-
-  if(!dest){res.innerHTML='Please enter an Indian destination first.';res.classList.add('show');return}
-  if(!(budget>0)){res.innerHTML='Please enter a trip budget above ₹0.';res.classList.add('show');return}
-  if(saved>budget){res.innerHTML='Already saved amount cannot be more than total trip budget.';res.classList.add('show');return}
-
-  const remaining=Math.max(0,budget-saved);
-  let savingAdvice=`To collect the remaining <b>${moneyFmt(remaining)}</b> in 6 months, save <b>${moneyFmt(remaining/6)}/month</b> (or <b>${moneyFmt(remaining/180)}/day</b>).`;
-  if(dateVal){
-    const now=new Date(),uNow=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
-    const [y,m,d]=dateVal.split('-').map(Number),uTarget=Date.UTC(y,m-1,d);
-    const diff=Math.round((uTarget-uNow)/86400000);
-    if(diff<0){res.innerHTML='Please select today or a future travel date.';res.classList.add('show');return}
-    if(remaining===0)savingAdvice='<span class="good"><b>Full trip budget already saved!</b></span>';
-    else if(diff===0)savingAdvice=`Trip is today — <b>${moneyFmt(remaining)}</b> still needed.`;
-    else if(diff<30)savingAdvice=`Save <b>${moneyFmt(remaining/diff)}/day</b> for ${diff} days to reach <b>${moneyFmt(remaining)}</b>.`;
-    else {const mos=diff/30.4375;savingAdvice=`Save <b>${moneyFmt(remaining/mos)}/month</b> (~<b>${moneyFmt(remaining/diff)}/day</b>) over ~${mos.toFixed(1)} months (${diff} days).`}
-  }
-
-  const shares=style==='budget'
-    ?[['Hotels / Stays',.32,''],['Travelling (Trains/Buses/Local)',.28,'navy'],['Food & Viral Eats',.22,'amber'],['Activities & Tickets',.10,''],['Emergency Buffer',.08,'amber']]
-    :style==='comfort'
-    ?[['Hotels / Resorts',.38,''],['Travelling (Cab / Flights / Local)',.26,'navy'],['Food & Dining',.18,'amber'],['Activities & Experiences',.10,''],['Emergency Buffer',.08,'amber']]
-    :[['Hotels / Stays',.35,''],['Travelling (Train/Bus/Cab)',.27,'navy'],['Food & Viral Street/Cafe Eats',.20,'amber'],['Activities & Entry Tickets',.10,''],['Emergency Buffer',.08,'amber']];
-
-  const hotelPerNight=(budget*shares[0][1])/days;
-  const foodPerDay=(budget*shares[2][1])/days;
-  const travelPerDay=(budget*shares[1][1])/days;
-  const actTotal=budget*shares[3][1];
-
-  res.innerHTML=`
-    <div class="result-head">
-     <h3 class="result-title">${esc(dest)} Trip Budget & Saving Idea (${days} Days · ${people} Travellers)</h3>
-     <span class="chip">Total: ${moneyFmt(budget)}</span>
-    </div>
-    <p class="muted">${origin?'From <b>'+esc(origin)+'</b> · ':''}Per person: <b>${moneyFmt(budget/people)}</b> · Per day: <b>${moneyFmt(budget/days)}</b> · Still needed: <b>${moneyFmt(remaining)}</b></p>
-    <p class="muted">Est. per day/night pace: <b>Hotel ~${moneyFmt(hotelPerNight)}/night</b> · <b>Travelling ~${moneyFmt(travelPerDay)}/day</b> · <b>Food ~${moneyFmt(foodPerDay)}/day</b> · <b>Activities ${moneyFmt(actTotal)} total</b></p>
-    <p>${savingAdvice}</p>
-    <div class="cost-list">
-     ${shares.map(([label,pct,cls])=>`<div class="cost-item"><div class="cost-top"><span>${esc(label)} (${Math.round(pct*100)}%)</span><span>${moneyFmt(budget*pct)}</span></div><div class="bar-bg"><div class="bar-fill ${cls}" style="width:${pct*100}%"></div></div></div>`).join('')}
-    </div>`;
-  res.classList.add('show');
-
-  const g=getIndiaPlace(dest);
-  guideBox.innerHTML=`
-    <div class="result-head">
-     <h3 class="result-title">Full Place Guide — ${esc(g.title)}</h3>
-     <span class="chip chip-amber">Typical Stay: ${esc(g.hotelRange)}</span>
-    </div>
-    <div class="guide-grid">
-     <div class="guide-card"><h4>🏛️ Prasiddh / Famous Places</h4><ul>${g.famous.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-     <div class="guide-card"><h4>📱 Viral & Trending Spots</h4><ul>${g.viral.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-     <div class="guide-card"><h4>👻 Horror & Folklore Places</h4><ul>${g.horror.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-     <div class="guide-card"><h4>🍲 Viral Food & 🎉 Fun Activities</h4><ul>${g.viralFood.map(x=>`<li><b>Food:</b> ${esc(x)}</li>`).join('')}${g.activities.map(x=>`<li><b>Activity:</b> ${esc(x)}</li>`).join('')}</ul></div>
-    </div>`;
-  guideBox.classList.add('show');
-}
-
-/* Investment & Business Idea Engine */
-function fillInvSample(amt){
-  document.getElementById('invArea').value='Populated belt & main road stretch';
-  document.getElementById('invBudget').value=amt;
-  document.getElementById('noHotel50').value='yes';
-  document.getElementById('noPump50').value='yes';
-  document.getElementById('invNotes').value='High local population and passing travellers; no hotel or fuel pump within 50 km.';
-  makeInvestmentPlan();
-}
-
-function makeInvestmentPlan(){
-  const area=document.getElementById('invArea').value.trim()||'Your Target Area';
-  const budget=Math.max(0,+document.getElementById('invBudget').value||0);
-  const pop=document.getElementById('invPop').value;
-  const noHotel=document.getElementById('noHotel50').value==='yes';
-  const noPump=document.getElementById('noPump50').value==='yes';
-  const notes=document.getElementById('invNotes').value.trim();
-  const el=document.getElementById('invResult');
-
-  if(!(budget>=5000)){el.innerHTML='Please enter an investment budget of at least ₹5,000.';el.classList.add('show');return}
-
-  const ideas=[];
-  if(noHotel){
-    if(budget>=2500000){
-      ideas.push({
-        title:'Highway / Local Hotel, Rooms & Family Dining Stop (50 km No-Hotel Gap)',
-        fit:'High Fit for Your Budget',
-        why:'Since there is no hotel within ~50 km and people live/travel here, travellers, workers, and families need clean rooms, parking, and hot meals.',
-        split:[['Plot / Lease & Construction or Room Setup',.45,''],['Kitchen, Rooms, Beds, AC/Fans & Water',.25,'navy'],['Permits, Fire/Safety, Signage & Launch',.12,'amber'],['Working Capital & Reserve',.18,'']]
-      });
-    } else {
-      ideas.push({
-        title:'Budget Guest House / Highway Dhaba + Rest Rooms (Starter Stay)',
-        fit:'Smart Entry into 50 km Stay Gap',
-        why:'Starts smaller than a full hotel while capturing travellers and local visitors who currently have no nearby overnight stay within 50 km.',
-        split:[['Land Lease / Room Setup & Washrooms',.40,''],['Beds, Seating, Kitchen & Cooking Gear',.25,'navy'],['Local Licenses & Road Signage',.12,'amber'],['Cash Reserve for Operations',.23,'']]
-      });
+    function changeLanguage(lang) {
+      currentLang = lang;
+      const t = LANG_TEXT[lang] || LANG_TEXT.en;
+      document.getElementById("ui_brand").textContent = t.brand;
+      document.getElementById("ui_creator").textContent = t.creator;
+      document.getElementById("ui_langLabel").textContent = t.langLabel;
+      document.getElementById("nav_home").textContent = t.navHome;
+      document.getElementById("nav_travel").textContent = t.navTravel;
+      document.getElementById("nav_invest").textContent = t.navInvest;
+      document.getElementById("nav_money").textContent = t.navMoney;
+      document.getElementById("nav_problem").textContent = t.navProblem;
+      document.getElementById("ui_heroTitle").textContent = t.heroTitle;
+      document.getElementById("ui_heroDesc").textContent = t.heroDesc;
+      document.getElementById("btn_goTravel").textContent = t.goTravel;
+      document.getElementById("btn_goInvest").textContent = t.goInvest;
+      document.getElementById("btn_goMoney").textContent = t.goMoney;
+      document.getElementById("btn_voiceHero").textContent = t.voiceHero;
+      document.getElementById("ui_overviewTitle").textContent = t.overviewTitle;
+      document.getElementById("ui_overviewText").textContent = t.overviewText;
+      document.getElementById("ui_footer").textContent = t.footer;
+      document.getElementById("ui_voiceBtn").textContent = t.voiceBtn;
+      document.getElementById("ui_voiceTitle").textContent = t.voiceTitle;
     }
-  }
 
-  if(noPump){
-    if(budget>=4000000){
-      ideas.push({
-        title:'Fuel / EV Charging & Highway Utility Hub (50 km No-Pump Gap)',
-        fit:'High-Gap Infrastructure Play',
-        why:'With no pump within ~50 km, vehicles have to plan fuel/charging carefully — a compliant pump/charging station plus tyre/air/tea stop solves a major gap.',
-        split:[['Highway Frontage Land / Lease & Civil Work',.45,''],['Dispensing / EV Charger & Safety Systems',.30,'navy'],['Approvals, NOCs, Insurance & Branding',.12,'amber'],['Working Capital & Initial Stock',.13,'']]
-      });
-    } else {
-      ideas.push({
-        title:'EV Charging Point + Tyre Puncture / Battery Jump-Start & Tea/Snack Kiosk',
-        fit:'Lower-Capital Bridge in 50 km Gap',
-        why:'Serves two-wheelers, autos, cars, and local riders at a fraction of a full fuel station cost while building customer trust.',
-        split:[['Site Setup, Shade & Power Connection',.35,''],['EV Chargers, Air Compressor, Tyre & Repair Tools',.35,'navy'],['Local Permits & Signboard',.10,'amber'],['Working Cash Reserve',.20,'']]
-      });
+    const fmt = (n) => "₹" + Math.round(n || 0).toLocaleString("en-IN");
+
+    /* 1. REAL INDIA TRAVEL & SAVING CALCULATION */
+    const PLACE_DB = {
+      manali: {
+        name: "Manali, Himachal Pradesh",
+        tier: 1.15,
+        famous: "Hadimba Devi Temple, Mall Road, Solang Valley, Vashisht",
+        viral: "Atal Tunnel / Sissu viewpoints, Old Manali riverside cafes",
+        horror: "Kullu-Manali highway & old mountain house folklore (avoid isolated roads late at night)",
+        food: "Siddu, fresh trout, momos, thukpa",
+        activities: "Paragliding, river rafting, mountain cafe walks"
+      },
+      jaipur: {
+        name: "Jaipur, Rajasthan",
+        tier: 1.0,
+        famous: "Amber Fort, Hawa Mahal, City Palace, Nahargarh Fort",
+        viral: "Patrika Gate, Panna Meena Ka Kund stepwell, Nahargarh sunset",
+        horror: "Bhangarh Fort haunted folklore (follow official daylight visiting hours)",
+        food: "Pyaaz kachori, dal baati churma, ghewar, kulhad lassi",
+        activities: "Fort tours, block-print/craft shopping, folk evening"
+      },
+      goa: {
+        name: "Goa",
+        tier: 1.25,
+        famous: "Fort Aguada, Basilica of Bom Jesus, North & South Goa beaches",
+        viral: "Fontainhas colorful streets, cliff cafes, sunset points",
+        horror: "Old coastal mansion & night-beach folklore (follow lifeguard zones & avoid dark isolated spots)",
+        food: "Fish curry rice, prawn balchao, bebinca, beach shack snacks",
+        activities: "Water sports, coastal scooty/cab ride, dolphin boat trip"
+      },
+      udaipur: {
+        name: "Udaipur, Rajasthan",
+        tier: 1.05,
+        famous: "City Palace, Lake Pichola, Jagdish Temple, Fateh Sagar",
+        viral: "Ambrai Ghat lake view, sunset rooftop & lakeside cafes",
+        horror: "Local fort & lakeside folk stories (visit open spots during daytime)",
+        food: "Dal baati, kachori, rabri malpua, Rajasthani thali",
+        activities: "Lake Pichola boat ride, Bagore Ki Haveli dance show, old bazaar walk"
+      },
+      varanasi: {
+        name: "Varanasi, Uttar Pradesh",
+        tier: 0.9,
+        famous: "Kashi Vishwanath Corridor, Dashashwamedh & Assi Ghats, Sarnath",
+        viral: "Subah-e-Banaras sunrise boat view, narrow alley street food reels",
+        horror: "Manikarnika / old ghat & alley night folklore (stick to main lit ghats & verified guides)",
+        food: "Kachori sabzi, malaiyyo, blue lassi, banarasi paan",
+        activities: "Ganga aarti, morning boat ride, Sarnath heritage walk"
+      },
+      leh: {
+        name: "Leh-Ladakh",
+        tier: 1.35,
+        famous: "Pangong Lake, Nubra Valley, Thiksey Monastery, Shanti Stupa",
+        viral: "Magnetic Hill, high-pass prayer flag viewpoints, starry camping",
+        horror: "High-altitude desert pass folklore (main real risk is AMS/altitude sickness—acclimatize properly)",
+        food: "Skyu, chhang/butter tea, momos, Ladakhi thukpa",
+        activities: "Monastery trail, valley road trip, stargazing"
+      }
+    };
+
+    const STYLE_RATES = {
+      budget: {
+        label: "Budget / Backpacker",
+        roomPerNight: 1100,
+        peoplePerRoom: 2,
+        foodPerPersonDay: 450,
+        localTravelPerPersonDay: 400,
+        activityPerPersonDay: 350
+      },
+      comfort: {
+        label: "Standard / Comfort",
+        roomPerNight: 2600,
+        peoplePerRoom: 2,
+        foodPerPersonDay: 850,
+        localTravelPerPersonDay: 800,
+        activityPerPersonDay: 750
+      },
+      premium: {
+        label: "Premium / Family Comfort",
+        roomPerNight: 5200,
+        peoplePerRoom: 2,
+        foodPerPersonDay: 1500,
+        localTravelPerPersonDay: 1600,
+        activityPerPersonDay: 1400
+      }
+    };
+
+    function planIndiaTrip() {
+      const placeRaw = document.getElementById("tripPlace").value.trim() || "India Destination";
+      const days = Math.max(1, Math.round(Number(document.getElementById("tripDays").value) || 1));
+      const nights = Math.max(0, days - 1);
+      const people = Math.max(1, Math.round(Number(document.getElementById("tripPeople").value) || 1));
+      const styleKey = document.getElementById("tripStyle").value;
+      const userBudget = Math.max(500, Number(document.getElementById("tripBudget").value) || 0);
+      const saved = Math.max(0, Number(document.getElementById("tripSaved").value) || 0);
+      const months = Math.max(1, Math.round(Number(document.getElementById("tripMonths").value) || 1));
+
+      const style = STYLE_RATES[styleKey] || STYLE_RATES.comfort;
+      const key = placeRaw.toLowerCase();
+      let info = null;
+      for (const k of Object.keys(PLACE_DB)) {
+        if (key.includes(k)) { info = PLACE_DB[k]; break; }
+      }
+      if (!info) {
+        info = {
+          name: placeRaw,
+          tier: 1.0,
+          famous: "Main heritage monument, temple/fort, central bazaar & scenic viewpoint",
+          viral: "Trending photo spot, local cafe lane & sunrise/sunset point",
+          horror: "Local ghost/folklore stories exist in many places (stay safe in daylight & avoid isolated spots at night)",
+          food: "Famous local street snack, regional thali & traditional sweet",
+          activities: "Local sightseeing, cultural/nature walk & photography"
+        };
+      }
+
+      const roomsNeeded = Math.max(1, Math.ceil(people / style.peoplePerRoom));
+      const realHotel = nights * roomsNeeded * style.roomPerNight * info.tier;
+      const realFood = days * people * style.foodPerPersonDay * info.tier;
+      const realTravel = days * people * style.localTravelPerPersonDay * info.tier;
+      const realActivities = days * people * style.activityPerPersonDay * info.tier;
+      const realTotal = realHotel + realFood + realTravel + realActivities;
+
+      const diff = userBudget - realTotal;
+      const gapFromBudget = Math.max(0, userBudget - saved);
+      const gapFromReal = Math.max(0, realTotal - saved);
+
+      const perMonthForBudget = gapFromBudget / months;
+      const perDayForBudget = gapFromBudget / (months * 30);
+
+      const perMonthForReal = gapFromReal / months;
+      const perDayForReal = gapFromReal / (months * 30);
+
+      const budgetStatus = diff >= 0
+        ? `Your budget (${fmt(userBudget)}) covers the real estimated cost (${fmt(realTotal)}) with ~${fmt(diff)} buffer.`
+        : `Real estimated cost (${fmt(realTotal)}) is higher than your budget (${fmt(userBudget)}) by ~${fmt(Math.abs(diff))}.`;
+
+      const out = document.getElementById("tripOutput");
+      out.innerHTML = `
+        <strong>${info.name} — ${days} Days / ${nights} Hotel Nights · ${people} Travellers (${style.label})</strong>
+        <ul>
+          <li><strong>Real Cost Calculation (Not Fixed %):</strong>
+            Hotel (${nights} nights × ${roomsNeeded} room × ${fmt(style.roomPerNight * info.tier)}/night) = <strong>${fmt(realHotel)}</strong> ·
+            Food (${days}d × ${people}p × ${fmt(style.foodPerPersonDay * info.tier)}/p/d) = <strong>${fmt(realFood)}</strong> ·
+            Travelling (${days}d × ${people}p × ${fmt(style.localTravelPerPersonDay * info.tier)}/p/d) = <strong>${fmt(realTravel)}</strong> ·
+            Activities (${days}d × ${people}p × ${fmt(style.activityPerPersonDay * info.tier)}/p/d) = <strong>${fmt(realActivities)}</strong> ·
+            <strong>Total Real Estimate = ${fmt(realTotal)}</strong>
+          </li>
+          <li><strong>Budget Check:</strong> ${budgetStatus}</li>
+          <li><strong>Saving Plan (${months} Month(s), Already Saved ${fmt(saved)}):</strong>
+            To hit your target budget (${fmt(userBudget)}), save <strong>${fmt(perMonthForBudget)}/month</strong> (<strong>${fmt(perDayForBudget)}/day</strong>).
+            To cover full real estimate (${fmt(realTotal)}), save <strong>${fmt(perMonthForReal)}/month</strong> (<strong>${fmt(perDayForReal)}/day</strong>).
+          </li>
+          <li><strong>Famous Places:</strong> ${info.famous}</li>
+          <li><strong>Viral Spots:</strong> ${info.viral}</li>
+          <li><strong>Horror / Folklore:</strong> ${info.horror}</li>
+          <li><strong>Viral Food &amp; Activities:</strong> Food: ${info.food} | Activities: ${info.activities}</li>
+        </ul>
+      `;
+      out.classList.add("active");
     }
-  }
 
-  if(ideas.length<2){
-    if(budget<300000){
-      ideas.push({
-        title:'High-Demand Local Service / Food & Daily Essentials Cart',
-        fit:'Best for Smaller Budget',
-        why:'Low fixed rent, fast cash rotation, and direct demand from local residents and commuters.',
-        split:[['Equipment / Cart / Initial Stock',.45,''],['Location / Display / Packaging',.20,'navy'],['Licenses & Local Promotion',.10,'amber'],['Working Cash Buffer',.25,'']]
-      });
-    } else {
-      ideas.push({
-        title:'Multi-Service Local Hub (Grocery/Pharmacy/Solar/Service + Delivery)',
-        fit:'Steady Local Demand',
-        why:'Combines recurring daily needs or technical service with a cash cushion so seasonal dips do not stall operations.',
-        split:[['Inventory / Equipment',.40,''],['Shop Setup & Deposit',.25,'navy'],['Registration & Marketing',.10,'amber'],['Working Capital Reserve',.25,'']]
-      });
+    /* 2. CUSTOMER-CHOSEN BUSINESS FEASIBILITY & ITEM-WISE COST */
+    const BUSINESS_TEMPLATES = [
+      {
+        keys: ["petrol", "pump", "fuel", "diesel", "cng"],
+        title: "Petrol / Diesel / Fuel Pump",
+        baseCost: 7500000,
+        items: [
+          ["Land / Lease & Approach Road Work", 0.32],
+          ["Fuel Dispensing Units & Underground Tanks", 0.28],
+          ["Canopy, Yard Paving, Lights & Safety/Fire Gear", 0.18],
+          ["NOC, Licenses, Dealer Fee & Initial Fuel Stock", 0.14],
+          ["Working Capital & Staff Setup", 0.08]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low" && gap < 15) return { level: "low", msg: "Risky: Low daily traffic and another pump is nearby—fuel volume may stay low." };
+          if (gap >= 15 || crowd === "high") return { level: "high", msg: "Strong Workability: High highway/town traffic or wide pump gap gives steady daily fuel demand." };
+          return { level: "med", msg: "Moderate Workability: Works if placed on an active vehicle route with enough space for cars/trucks." };
+        }
+      },
+      {
+        keys: ["ev", "charging", "charge", "electric"],
+        title: "EV Charging & Roadside Stop",
+        baseCost: 1200000,
+        items: [
+          ["EV Chargers (Fast/AC) & Electrical Transformer/Load", 0.42],
+          ["Bay Marking, Shade, CCTV & Lighting", 0.18],
+          ["Power Connection, Meter & Approvals", 0.15],
+          ["Tea / Water / Tyre-Air Add-on Setup", 0.15],
+          ["Initial Operating Cash", 0.10]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low" && gap < 10) return { level: "low", msg: "Slow Start: Very few EVs pass low-crowd areas if another charger is close." };
+          if (gap >= 15 || crowd === "high") return { level: "high", msg: "Good Potential: Highway/city EV movement and wide charging gap attract waiting drivers." };
+          return { level: "med", msg: "Moderate Potential: Best near highway dhabas, markets, or residential colonies." };
+        }
+      },
+      {
+        keys: ["hotel", "lodge", "guest house", "stay", "dhaba", "room"],
+        title: "Hotel / Guest House / Stay & Dining",
+        baseCost: 3000000,
+        items: [
+          ["Building / Lease / Room Construction or Renovation", 0.45],
+          ["Beds, Mattresses, AC/Fans, Geysers & Bath Fittings", 0.20],
+          ["Kitchen / Dining Setup & Utensils", 0.12],
+          ["Licenses, Signage, Wi-Fi & Security", 0.08],
+          ["Staff Salary & Working Reserve", 0.15]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low" && gap < 15) return { level: "low", msg: "Low Occupancy Risk: Few travellers/visitors if similar rooms already exist nearby." };
+          if (gap >= 15 || crowd === "high") return { level: "high", msg: "High Need: Travellers, families, or workers need stay/food when no hotel is around or traffic is heavy." };
+          return { level: "med", msg: "Moderate Need: Focus on clean budget rooms, parking, and reliable home-style food." };
+        }
+      },
+      {
+        keys: ["kirana", "grocery", "supermarket", "general store", "ration"],
+        title: "Kirana / Grocery & Daily Needs Store",
+        baseCost: 450000,
+        items: [
+          ["Opening Stock (Ration, Pulses, Oil, FMCG)", 0.50],
+          ["Racks, Counter, Weighing Scale & Billing", 0.20],
+          ["Shop Deposit / Advance & Paint/Board", 0.15],
+          ["Working Cash for Restocking", 0.15]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low") return { level: "low", msg: "Small Market: Low population limits daily repeat buyers." };
+          if (crowd === "high" || gap >= 2) return { level: "high", msg: "Strong Daily Demand: Families buy groceries every week—works well near homes." };
+          return { level: "med", msg: "Steady Local Demand: Keep fast-moving daily items in stock to build repeat customers." };
+        }
+      },
+      {
+        keys: ["medical", "pharmacy", "chemist", "clinic", "medicine"],
+        title: "Medical / Pharmacy Store",
+        baseCost: 700000,
+        items: [
+          ["Medicines & Healthcare Stock", 0.48],
+          ["Fridge (Cold-Chain), Racks & Counter", 0.20],
+          ["Drug License, Pharmacist Setup & Shop Deposit", 0.17],
+          ["Working Cash Reserve", 0.15]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low") return { level: "low", msg: "Low Footfall: Needs enough nearby households or clinic visits to move stock before expiry." };
+          if (gap >= 3 || crowd === "high") return { level: "high", msg: "High Essential Demand: Essential healthcare need with strong repeat visits near homes/clinics." };
+          return { level: "med", msg: "Moderate Demand: Works best near clinics, hospitals, or populated localities." };
+        }
+      },
+      {
+        keys: ["dairy", "milk", "paneer", "sweet", "chilling"],
+        title: "Dairy / Milk & Fresh Dairy Products",
+        baseCost: 600000,
+        items: [
+          ["Chiller / Deep Freezer / Cans & Boiler", 0.35],
+          ["Daily Milk Procurement & Quality Testing Gear", 0.25],
+          ["Shop Setup, Containers & Packaging", 0.20],
+          ["Working Cash & Local Delivery", 0.20]
+        ],
+        workRule: (gap, crowd) => {
+          if (crowd === "low") return { level: "low", msg: "Perishable Risk: Milk/dairy spoils fast if daily buyer count is low." };
+          if (crowd === "high" || gap >= 3) return { level: "high", msg: "Strong Morning/Evening Demand: Daily household staple with fast cash turnover." };
+          return { level: "med", msg: "Moderate Demand: Pair milk with curd/paneer/chaach and match morning/evening timing." };
+        }
+      }
+    ];
+
+    function checkCustomerBusiness() {
+      const bizRaw = document.getElementById("custBusiness").value.trim() || "Custom Business";
+      const locRaw = document.getElementById("custLocation").value.trim() || "Your Location";
+      const gapKm = Math.max(0, Number(document.getElementById("custGapKm").value) || 0);
+      const crowd = document.getElementById("custCrowd").value;
+      const budget = Math.max(5000, Number(document.getElementById("custBudget").value) || 0);
+
+      const bLower = bizRaw.toLowerCase();
+      let matched = BUSINESS_TEMPLATES.find(t => t.keys.some(k => bLower.includes(k)));
+
+      if (!matched) {
+        matched = {
+          title: bizRaw,
+          baseCost: Math.max(300000, budget),
+          items: [
+            ["Space / Rent Deposit / Basic Civil Setup", 0.30],
+            ["Main Machines / Equipment / Furniture", 0.30],
+            ["Initial Raw Material / Stock / Inventory", 0.20],
+            ["Licenses, Marketing & Local Launch", 0.08],
+            ["Working Cash Buffer (First 2–3 Months)", 0.12]
+          ],
+          workRule: (gap, c) => {
+            if (c === "low" && gap < 5) return { level: "low", msg: `Caution: Low crowd and nearby competition (${gap} km) can slow sales for "${bizRaw}".` };
+            if (c === "high" || gap >= 10) return { level: "high", msg: `Favorable Gap: "${bizRaw}" has good room to grow in ${locRaw} with ${gap} km gap / ${c} crowd.` };
+            return { level: "med", msg: `Moderate Feasibility: "${bizRaw}" can work if you test local demand first and keep fixed rent low.` };
+          }
+        };
+      }
+
+      const verdict = matched.workRule(gapKm, crowd);
+      const scaleFactor = budget > 0 ? Math.min(1.5, Math.max(0.45, budget / matched.baseCost)) : 1;
+      const planTotal = budget >= matched.baseCost * 0.6 ? budget : matched.baseCost * scaleFactor;
+
+      const itemLines = matched.items.map(([name, ratio]) =>
+        `<li><strong>${name}:</strong> ~${fmt(planTotal * ratio)} (${Math.round(ratio * 100)}%)</li>`
+      ).join("");
+
+      const badgeClass = verdict.level === "high" ? "badge-high" : (verdict.level === "med" ? "badge-med" : "badge-low");
+      const badgeText = verdict.level === "high" ? "Likely to Work" : (verdict.level === "med" ? "Conditional" : "High Risk");
+
+      const budgetNote = budget < matched.baseCost * 0.5
+        ? `Your budget (${fmt(budget)}) is below typical full-scale cost (~${fmt(matched.baseCost)}). Start smaller/phased or partner up rather than taking heavy debt.`
+        : `Your budget (${fmt(budget)}) is reasonable for a ~${fmt(planTotal)} phased/standard setup.`;
+
+      const out = document.getElementById("investOutput");
+      out.innerHTML = `
+        <strong>Business Check: ${matched.title} at "${locRaw}" (Gap: ${gapKm} km, Crowd: ${crowd.toUpperCase()}) <span class="badge ${badgeClass}">${badgeText}</span></strong>
+        <ul>
+          <li><strong>Will It Work Here?</strong> ${verdict.msg}</li>
+          <li><strong>Budget Reality:</strong> ${budgetNote}</li>
+          <li><strong>Approximate Item-Wise Cost Breakdown (~${fmt(planTotal)}):</strong>
+            <ul>${itemLines}</ul>
+          </li>
+        </ul>
+      `;
+      out.classList.add("active");
     }
-  }
 
-  el.innerHTML=`
-    <div class="result-head">
-     <h3 class="result-title">Investment Blueprint for ${esc(area)} · Budget: ${moneyFmt(budget)}</h3>
-     <span class="chip">${pop==='high'?'High Population/Traffic':'Growth / Regional Area'}</span>
-    </div>
-    <p class="muted">50 km Gap Check: <b>No Hotel (~50 km): ${noHotel?'YES':'No'}</b> · <b>No Pump (~50 km): ${noPump?'YES':'No'}</b>${notes?' · Notes: '+esc(notes):''}</p>
-    ${ideas.map(it=>`
-      <div class="cost-item" style="margin-top:14px;background:#fff">
-       <div class="result-head"><h4 style="margin:0;font-size:16px;color:var(--navy)">${esc(it.title)}</h4><span class="chip">${esc(it.fit)}</span></div>
-       <p class="muted" style="margin:6px 0 10px">${esc(it.why)}</p>
-       <div class="cost-list">
-        ${it.split.map(([label,pct,cls])=>`<div class="cost-item"><div class="cost-top"><span>${esc(label)} (${Math.round(pct*100)}%)</span><span>${moneyFmt(budget*pct)}</span></div><div class="bar-bg"><div class="bar-fill ${cls}" style="width:${pct*100}%"></div></div></div>`).join('')}
-       </div>
-      </div>`).join('')}`;
-  el.classList.add('show');
-}
-
-/* Income, Expense & Next-Year Spending Control */
-let txs=[];
-try{
-  txs=JSON.parse(localStorage.getItem('sl360_gajender_tx_v1')||'[]');
-}catch(e){txs=[]}
-
-const goalInput=document.getElementById('savingsGoal');
-const nextIncInput=document.getElementById('nextYearIncome');
-const cutPctInput=document.getElementById('wasteCutPct');
-
-function saveTxs(){
-  try{localStorage.setItem('sl360_gajender_tx_v1',JSON.stringify(txs))}catch(e){}
-}
-function showMsg(txt,err){
-  const m=document.getElementById('txMsg');
-  m.textContent=txt;m.className='inline-msg show '+(err?'err':'ok');
-  clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('show'),2500);
-}
-function addTransaction(){
-  const type=document.getElementById('txType').value;
-  const category=document.getElementById('txCategory').value;
-  const amount=+document.getElementById('txAmount').value;
-  const date=document.getElementById('txDate').value;
-  const necessity=type==='income'?'essential':document.getElementById('txNecessity').value;
-  const note=document.getElementById('txNote').value.trim();
-  if(!(amount>0)){showMsg('Enter an amount above ₹0.',true);return}
-  txs.unshift({id:Date.now()+Math.random(),type,category,amount,date,necessity,note});
-  saveTxs();
-  document.getElementById('txAmount').value='';
-  document.getElementById('txNote').value='';
-  renderTxs();
-  showMsg('Entry saved.',false);
-}
-function loadSampleLedger(){
-  const d=document.getElementById('txDate').value||'2026-12-11';
-  txs=[
-    {id:1,type:'income',category:'Business / Investment',amount:35000,date:d,necessity:'essential',note:'Monthly income'},
-    {id:2,type:'expense',category:'Bills & Rent',amount:9000,date:d,necessity:'essential',note:'Electricity, water & essential bills'},
-    {id:3,type:'expense',category:'Food & Snacks',amount:6500,date:d,necessity:'essential',note:'Home groceries & meals'},
-    {id:4,type:'expense',category:'Entertainment / Impulse',amount:4800,date:d,necessity:'unnecessary',note:'Unplanned shopping & extra snacks'},
-    {id:5,type:'expense',category:'Shopping',amount:3200,date:d,necessity:'unnecessary',note:'Unused items / impulse buy'}
-  ];
-  saveTxs();
-  renderTxs();
-  showMsg('Sample income & expense entries loaded.',false);
-}
-function deleteTx(id){txs=txs.filter(x=>x.id!==id);saveTxs();renderTxs()}
-function clearTransactions(){
-  if(!txs.length)return;
-  if(confirm('Clear all income and expense entries?')){txs=[];saveTxs();renderTxs()}
-}
-
-function renderTxs(){
-  const inc=txs.filter(x=>x.type==='income').reduce((a,b)=>a+b.amount,0);
-  const exp=txs.filter(x=>x.type==='expense').reduce((a,b)=>a+b.amount,0);
-  const waste=txs.filter(x=>x.type==='expense'&&x.necessity==='unnecessary').reduce((a,b)=>a+b.amount,0);
-  const bal=inc-exp;
-
-  document.getElementById('totalIncome').textContent=moneyFmt(inc);
-  document.getElementById('totalExpense').textContent=moneyFmt(exp);
-  document.getElementById('wasteTotal').textContent=moneyFmt(waste);
-  document.getElementById('balance').textContent=moneyFmt(bal);
-  document.getElementById('topBalancePill').textContent='Saved Balance: '+moneyFmt(bal);
-
-  const nextInc=Math.max(0,+nextIncInput.value||0);
-  const cutPct=Math.min(100,Math.max(0,+cutPctInput.value||0));
-  const annualizedWaste=waste*12;
-  const nextYearSavedFromCut=annualizedWaste*(cutPct/100);
-  const projectedNextYearExp=Math.max(0,(exp*12)-nextYearSavedFromCut);
-  const projectedNextYearNet=nextInc-projectedNextYearExp;
-
-  document.getElementById('nextYearSummary').innerHTML=`
-    <div class="cost-top"><span>Next-Year Extra Savings From Cutting Unnecessary Spend (${cutPct}%)</span><span class="good">+${moneyFmt(nextYearSavedFromCut)}/yr</span></div>
-    <div class="cost-sub">Current pace unnecessary spend: <b>${moneyFmt(waste)}/mo</b> (<b>${moneyFmt(annualizedWaste)}/yr</b>) · Projected next-year net surplus: <b>${moneyFmt(projectedNextYearNet)}/yr</b></div>`;
-
-  const goal=Math.max(0,+goalInput.value||0);
-  const pct=goal?Math.max(0,Math.min(100,(bal/goal)*100)):0;
-  document.getElementById('goalBar').style.width=pct+'%';
-
-  const box=document.getElementById('catBreakdown');
-  if(exp>0){
-    const map={};
-    txs.filter(x=>x.type==='expense').forEach(x=>{map[x.category]=(map[x.category]||0)+x.amount});
-    const rows=Object.entries(map).sort((a,b)=>b[1]-a[1]);
-    box.innerHTML=rows.map(([c,v])=>{
-      const p=Math.round((v/exp)*100);
-      return `<div class="cost-item"><div class="cost-top"><span>${esc(c)} (${p}%)</span><span>${moneyFmt(v)}</span></div><div class="bar-bg"><div class="bar-fill navy" style="width:${p}%"></div></div></div>`;
-    }).join('');
-  } else {
-    box.innerHTML='<p class="muted">Add expenses to see category breakdown.</p>';
-  }
-
-  document.getElementById('txRows').innerHTML=txs.length
-    ?txs.map(x=>`
-      <tr>
-       <td>${esc(x.date||'—')}</td>
-       <td>${x.type==='income'?'<span class="good"><b>Income</b></span>':'<span class="bad">Expense</span>'}</td>
-       <td>${esc(x.category)}</td>
-       <td>${x.type==='income'?'—':(x.necessity==='unnecessary'?'<span class="bad"><b>Unnecessary</b></span>':'<span class="good">Essential</span>')}</td>
-       <td>${esc(x.note||'—')}</td>
-       <td><b>${x.type==='income'?'+':'−'}${moneyFmt(x.amount)}</b></td>
-       <td><button class="delete" onclick="deleteTx(${x.id})">Delete</button></td>
-      </tr>`).join('')
-    :'<tr><td colspan="7" class="empty">No entries yet.</td></tr>';
-}
-
-[goalInput,nextIncInput,cutPctInput].forEach(inp=>inp.addEventListener('input',renderTxs));
-
-/* Problem Solver Desk */
-function fillProblemSample(){
-  document.getElementById('problemType').value='Overspending / Unnecessary Expenses';
-  document.getElementById('problemUrgency').value='Important (Needs action in 2–3 days)';
-  document.getElementById('problemText').value='Too much money goes into unplanned/unnecessary expenses every month; I want clear control before next year.';
-  makeProblemSolution();
-}
-
-function makeProblemSolution(){
-  const type=document.getElementById('problemType').value;
-  const urgency=document.getElementById('problemUrgency').value;
-  const text=document.getElementById('problemText').value.trim();
-  const el=document.getElementById('problemResult');
-  if(!text){el.innerHTML='Please describe your problem first.';el.classList.add('show');return}
-
-  let steps;
-  if(type.includes('Overspending')){
-    steps=[
-      'List every rupee spent this month and mark each item as Essential or Unnecessary.',
-      'Apply a 24-hour pause rule before any non-essential purchase.',
-      'Set a weekly cash/UPI limit for food, snacks, and shopping.',
-      'Move savings first at the start of each month and review every Sunday.'
+    /* 3. CURRENT YEAR INCOME, MONTHLY SPEND & NEXT YEAR 6-BUCKET SAVING TABLE */
+    const MONTHS_LIST = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
     ];
-  } else if(type.includes('50 km')){
-    steps=[
-      'Verify land ownership/lease terms, road frontage, and access for cars/trucks/buses.',
-      'Check power, water, drainage, and required local/safety permissions before building.',
-      'Estimate exact setup cost plus a 15–20% working cash reserve.',
-      'Start with the highest-demand core service (rooms, food, or fuel/EV charging) and expand in phases.'
-    ];
-  } else {
-    steps=[
-      'Write down the exact problem, important dates, and the goal you want to achieve.',
-      'Separate facts and numbers (amounts, quotes, documents) from worry or guesswork.',
-      'Take one concrete action step today and set a clear deadline for the next step.',
-      'Keep records and review progress every 3–7 days until resolved.'
-    ];
-  }
 
-  el.innerHTML=`
-    <div class="result-head">
-     <h3 class="result-title">Solution Plan · ${esc(type)}</h3>
-     <span class="chip chip-amber">${esc(urgency)}</span>
-    </div>
-    <p class="muted">${esc(text)}</p>
-    <div class="cost-list">
-     ${steps.map((s,i)=>`<div class="cost-item"><div class="cost-top"><span>Step ${i+1}</span></div><div class="cost-sub" style="color:var(--ink);font-size:13.5px">${esc(s)}</div></div>`).join('')}
-    </div>`;
-  el.classList.add('show');
-}
+    let monthlyExpenses = [];
 
-const d0=new Date();
-const todayStr=new Date(d0.getTime()-d0.getTimezoneOffset()*60000).toISOString().slice(0,10);
-document.getElementById('txDate').value=todayStr;
-document.getElementById('tripDate').min=todayStr;
+    function addMonthlyExpense() {
+      const month = document.getElementById("expMonthSelect").value;
+      const category = document.getElementById("expCategory").value;
+      const amount = Number(document.getElementById("expAmount").value);
+      const note = document.getElementById("expNote").value.trim() || category;
 
-try{
-  const savedLang=localStorage.getItem('sl360_lang');
-  if(savedLang&&I18N[savedLang]){
-    document.getElementById('langSelect').value=savedLang;
-    setLanguage(savedLang);
-  }
-}catch(e){}
+      if (!(amount > 0)) return;
 
-renderTxs();
-</script>
+      monthlyExpenses.push({ month, category, amount, note });
+      document.getElementById("expAmount").value = "";
+      document.getElementById("expNote").value = "";
+      recalculateMoneyAll();
+    }
+
+    function deleteMonthlyExpense(idx) {
+      monthlyExpenses.splice(idx, 1);
+      recalculateMoneyAll();
+    }
+
+    function clearMoneyData() {
+      document.getElementById("annualIncomeInput").value = "";
+      monthlyExpenses = [];
+      recalculateMoneyAll();
+    }
+
+    function loadSampleYearData() {
+      document.getElementById("annualIncomeInput").value = 600000;
+      monthlyExpenses = [
+        { month: "January", category: "Food & Ration", amount: 9000, note: "Ghar ka ration aur sabzi" },
+        { month: "January", category: "Family Health & Medicine", amount: 2500, note: "Dawai aur checkup" },
+        { month: "January", category: "Children Education & Needs", amount: 4500, note: "Baccho ki school fees" },
+        { month: "January", category: "Rent, Bijli & Bills", amount: 6000, note: "Bijli, gas, recharge" },
+        { month: "January", category: "Clothes & Shopping", amount: 2000, note: "Kapde" },
+        { month: "January", category: "Unnecessary / Faltu Spend", amount: 3000, note: "Bahar ka faltu kharch" }
+      ];
+      recalculateMoneyAll();
+    }
+
+    function recalculateMoneyAll() {
+      const yearIncome = Math.max(0, Number(document.getElementById("annualIncomeInput").value) || 0);
+      const avgMonthIncome = yearIncome / 12;
+
+      document.getElementById("monthlyAvgIncomeView").value = fmt(avgMonthIncome) + " / mahina";
+      document.getElementById("cardYearIncome").textContent = fmt(yearIncome);
+      document.getElementById("cardMonthIncomeHint").textContent = fmt(avgMonthIncome) + " / mahina";
+
+      // Expense calculations
+      const totalLoggedExpense = monthlyExpenses.reduce((sum, e) => sum + e.amount, 0);
+      const wasteLogged = monthlyExpenses
+        .filter(e => e.category === "Unnecessary / Faltu Spend")
+        .reduce((sum, e) => sum + e.amount, 0);
+
+      // Unique months logged (at least 1 so average monthly expense is accurate)
+      const uniqueMonths = new Set(monthlyExpenses.map(e => e.month));
+      const monthsCount = Math.max(1, uniqueMonths.size);
+      const avgMonthlySpend = totalLoggedExpense / monthsCount;
+      const avgMonthlyWaste = wasteLogged / monthsCount;
+
+      document.getElementById("cardTotalExpense").textContent = fmt(totalLoggedExpense);
+      document.getElementById("cardAvgMonthExpenseHint").textContent =
+        monthlyExpenses.length > 0
+          ? `Avg ${fmt(avgMonthlySpend)} / mahina (${monthsCount} mahine ka data)`
+          : "Avg ₹0 / mahina";
+      document.getElementById("cardWasteExpense").textContent = fmt(wasteLogged);
+
+      // Render Expense Log Table
+      const expBody = document.getElementById("expenseLogBody");
+      if (monthlyExpenses.length === 0) {
+        expBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">Abhi koi kharch nahi joda gaya. Upar se mahina aur kharch jodein.</td></tr>';
+      } else {
+        expBody.innerHTML = monthlyExpenses.map((e, i) => `
+          <tr>
+            <td>${e.month}</td>
+            <td>${e.category}</td>
+            <td>${e.note.replace(/</g, "&lt;")}</td>
+            <td>${fmt(e.amount)}</td>
+            <td><button class="del-btn" onclick="deleteMonthlyExpense(${i})">Hataayein</button></td>
+          </tr>
+        `).join("");
+      }
+
+      // Next Year Monthly Saving Pool Calculation:
+      // Base monthly surplus = max(0, avgMonthIncome - avgMonthlySpend)
+      // Plus 80% of unnecessary/faltu monthly spend saved next year
+      let monthlySurplus = Math.max(0, avgMonthIncome - avgMonthlySpend);
+      let monthlySavingPool = monthlySurplus + (avgMonthlyWaste * 0.80);
+
+      // If user entered income but expenses exceed income, guide a minimum 15% target saving after cutting waste
+      if (yearIncome > 0 && monthlySavingPool <= 0) {
+        monthlySavingPool = avgMonthIncome * 0.15;
+      }
+
+      const nextYearTotalSave = monthlySavingPool * 12;
+      document.getElementById("cardNextYearTotalSave").textContent = fmt(nextYearTotalSave);
+      document.getElementById("cardNextMonthTotalSaveHint").textContent = fmt(monthlySavingPool) + " / mahina 6 hisson mein";
+
+      // 6 Separate Buckets (exact 100% split: 20 + 20 + 10 + 20 + 20 + 10 = 100%)
+      const mHealth = monthlySavingPool * 0.20;
+      const mFood = monthlySavingPool * 0.20;
+      const mClothes = monthlySavingPool * 0.10;
+      const mKids = monthlySavingPool * 0.20;
+      const mFuture = monthlySavingPool * 0.20;
+      const mPersonal = monthlySavingPool * 0.10;
+
+      document.getElementById("bHealth").textContent = fmt(mHealth) + "/mo";
+      document.getElementById("bHealthYr").textContent = "Saal ka: " + fmt(mHealth * 12);
+
+      document.getElementById("bFood").textContent = fmt(mFood) + "/mo";
+      document.getElementById("bFoodYr").textContent = "Saal ka: " + fmt(mFood * 12);
+
+      document.getElementById("bClothes").textContent = fmt(mClothes) + "/mo";
+      document.getElementById("bClothesYr").textContent = "Saal ka: " + fmt(mClothes * 12);
+
+      document.getElementById("bKids").textContent = fmt(mKids) + "/mo";
+      document.getElementById("bKidsYr").textContent = "Saal ka: " + fmt(mKids * 12);
+
+      document.getElementById("bFuture").textContent = fmt(mFuture) + "/mo";
+      document.getElementById("bFutureYr").textContent = "Saal ka: " + fmt(mFuture * 12);
+
+      document.getElementById("bPersonal").textContent = fmt(mPersonal) + "/mo";
+      document.getElementById("bPersonalYr").textContent = "Saal ka: " + fmt(mPersonal * 12);
+
+      // Build 12-Month Next Year Saving Table
+      const saveBody = document.getElementById("nextYearSavingTableBody");
+      let rowsHtml = MONTHS_LIST.map((mName, idx) => `
+        <tr>
+          <td><strong>${idx + 1}. ${mName}</strong></td>
+          <td>${fmt(mHealth)}</td>
+          <td>${fmt(mFood)}</td>
+          <td>${fmt(mClothes)}</td>
+          <td>${fmt(mKids)}</td>
+          <td>${fmt(mFuture)}</td>
+          <td>${fmt(mPersonal)}</td>
+          <td><strong>${fmt(monthlySavingPool)}</strong></td>
+        </tr>
+      `).join("");
+
+      rowsHtml += `
+        <tr class="total-row">
+          <td>Kul Saal Bhar (12 Months)</td>
+          <td>${fmt(mHealth * 12)}</td>
+          <td>${fmt(mFood * 12)}</td>
+          <td>${fmt(mClothes * 12)}</td>
+          <td>${fmt(mKids * 12)}</td>
+          <td>${fmt(mFuture * 12)}</td>
+          <td>${fmt(mPersonal * 12)}</td>
+          <td>${fmt(nextYearTotalSave)}</td>
+        </tr>
+      `;
+      saveBody.innerHTML = rowsHtml;
+
+      const summary = document.getElementById("easyMoneySummary");
+      if (yearIncome > 0) {
+        summary.innerHTML = `
+          <strong>Aasan Hisab (Next Year Ka Plan):</strong>
+          Aapki is saal ki full income <strong>${fmt(yearIncome)}</strong> (<strong>${fmt(avgMonthIncome)}/mahina</strong>) hai aur darj kharch ke hisaab se har mahine lagbhag <strong>${fmt(monthlySavingPool)}</strong> ki bachat ban rahi hai.
+          Next year har mahine is paise ko 6 alag lifafe / bank hisson mein rakhein:
+          <strong>Family Health (${fmt(mHealth)})</strong>,
+          <strong>Food (${fmt(mFood)})</strong>,
+          <strong>Clothes (${fmt(mClothes)})</strong>,
+          <strong>Baccho Ka Kharch (${fmt(mKids)})</strong>,
+          <strong>Future Saving (${fmt(mFuture)})</strong>, aur
+          <strong>Personal Saving (${fmt(mPersonal)})</strong>.
+          12 mahine mein kul <strong>${fmt(nextYearTotalSave)}</strong> jama honge.
+        `;
+      } else {
+        summary.innerHTML = `<strong>Aasan Salah:</strong> Pehle Step 1 mein is saal ki poori income daalein aur Step 2 mein har mahine ke kharch jodein—Step 3 ki poori 12-mahine ki saving table apne aap taiyaar ho jayegi.`;
+      }
+    }
+
+    // Initialize empty 12-month table on load
+    recalculateMoneyAll();
+
+    /* 4. CASE-CHECKED PROBLEM SOLVER */
+    function solveProblem() {
+      const text = document.getElementById("probInput").value.trim();
+      const out = document.getElementById("problemOutput");
+      if (!text) {
+        out.innerHTML = "Pehle apni problem likhein taaki case ki jaanch ki ja sake.";
+        out.classList.add("active");
+        return;
+      }
+
+      const t = text.toLowerCase();
+      let caseType = "General / Daily Life Case";
+      let investigation = "Aapke bayan se lagta hai ki yeh ek rozmarra ya vyavaharik case hai jisme sabse pehle asli nuksan ya rukawat ka pata lagana zaroori hai.";
+      let steps = [
+        "<strong>Jaanch Kadam 1:</strong> Sabse bada nuksan ya rukawat kya hai aur woh kab shuru hui, uski 2–3 mukhya baatein likhein.",
+        "<strong>Jaanch Kadam 2:</strong> Kya is mamle mein paisa, samay, ya kisi vyakti ka bharosa juda hai? Pehle us hisse ko surakshit karein.",
+        "<strong>Sahi Tarika:</strong> Aaj sirf ek pakka kadam uthayein—saboot/hisab ikattha karein ya sahi vyakti se seedhi baat karein.",
+        "<strong>Follow-Up:</strong> 7 din baad dobara dekhein ki halat sudhri ya wahi hai; na sudhre to naya plan badlein."
+      ];
+
+      if (t.includes("paisa") || t.includes("udhar") || t.includes("karz") || t.includes("loan") || t.includes("money") || t.includes("debt") || t.includes("loss") || t.includes("kharch")) {
+        caseType = "Money / Debt / Financial Loss Case";
+        investigation = "Case Jaanch: Yeh paise, udhar/karz ya nuksan ka case hai. Ismein do cheezein dekhi jaati hain—(1) paisa aana baki hai ya jaana baki hai, aur (2) mahine ka cash flow positive hai ya negative.";
+        steps = [
+          "<strong>Case Check:</strong> Likhein—kitna paisa aana/jaana hai, kis tarikh tak dena/lena hai, aur byaj (interest) ya penalty kitni lag rahi hai.",
+          "<strong>Rok-Tham:</strong> Naya udhar lene ya bina zaroorat ke kharch karne ko turant rokein.",
+          "<strong>Sahi Tarika:</strong> Jisse paisa lena hai usse likhit/saaf tarikh tay karein; jisko dena hai usse kam kist ya samay ki baat karein.",
+          "<strong>Suraksha:</strong> Kisi anjaan link, OTP, ya jaldi ameer banne wali scheme se door rahein."
+        ];
+      } else if (t.includes("business") || t.includes("vyapar") || t.includes("dukkan") || t.includes("shop") || t.includes("customer") || t.includes("sale") || t.includes("nuksan")) {
+        caseType = "Business / Work / Sales Case";
+        investigation = "Case Jaanch: Yeh business ya kaam-kaaj ka case hai. Ismein jaanch karni hoti hai ki dikkat customer ki kami se hai, kiraye/kharch zyada hone se hai, ya stock/quality ki wajah se.";
+        steps = [
+          "<strong>Case Check:</strong> Pehle jaanchein ki pichle 15–30 din mein aane wale paison se dukaan/kaam ka kharcha nikal raha hai ya nahi.",
+          "<strong>Leakage Check:</strong> Dekhein kaunsa maal/item bik nahi raha ya fasa hua hai, aur kaunsa kharcha bina fayde ke ja raha hai.",
+          "<strong>Sahi Tarika:</strong> Sabse zyada bikne wali zaroori cheezon par dhyan dein aur customer se seedha poochein ki unhe kya chahiye.",
+          "<strong>Sudhar:</strong> Har hafte sale aur kharch ka chhota hisab milayein."
+        ];
+      } else if (t.includes("ghar") || t.includes("parivar") || t.includes("family") || t.includes("rishta") || t.includes("brother") || t.includes("friend") || t.includes("baat")) {
+        caseType = "Family / Relationship / Communication Case";
+        investigation = "Case Jaanch: Yeh parivar ya rishte/baatcheet ka case hai. Aise cases mein galatfahmi (misunderstanding), gusse mein boli gayi baat, ya chhupi hui umeed aksar baat bigaadti hai.";
+        steps = [
+          "<strong>Case Check:</strong> Apne aap se poochein—asli vivad kis baat par shuru hua, aur kya kisi ne bina poori baat sune faisla liya?",
+          "<strong>Gussa Shant Rakhein:</strong> Turant gusse ya ilzaam lagane se bachein; thoda waqt le kar shaant mann se baat karein.",
+          "<strong>Sahi Tarika:</strong> Seedhi aur saaf baat karein—apni baat batayein aur doosre ki baat bhi bina kaate sunein.",
+          "<strong>Boundary:</strong> Agar mamla zyada tanav bhara ho to madhyastha (samajhdar bade ya neutral vyakti) ki madad lein."
+        ];
+      } else if (t.includes("fraud") || t.includes("dhokha") || t.includes("police") || t.includes("court") || t.includes("legal") || t.includes("notice") || t.includes("scam")) {
+        caseType = "Fraud / Dispute / Legal-Safety Case";
+        investigation = "Case Jaanch: Yeh dhokhadhadi, vivad ya kanooni/suraksha se juda case hai. Ismein saboot (proof) bachana aur jaldbazi mein koi galat kagaz ya bhugtan na karna sabse zaroori hai.";
+        steps = [
+          "<strong>Case Check:</strong> Sabhi saboot—chat, payment slip, call/message detail, bill ya agreement—ek jagah surakshit rakhein.",
+          "<strong>Koi Jaldbazi Nahi:</strong> Dabav ya dhamki mein aakar turant paisa na dein aur bina padhe kisi kagaz par dastakhat na karein.",
+          "<strong>Sahi Tarika:</strong> Official/kanooni madhyam (bank dispute, cyber/police helpline ya vakil/legal aid) se sahi prakriya apnayein.",
+          "<strong>Record:</strong> Har baat ki tarikh aur samay likh kar rakhein."
+        ];
+      }
+
+      out.innerHTML = `
+        <strong>Case Prakar: ${caseType}</strong>
+        <ul>
+          <li><strong>Case Ki Jaanch:</strong> ${investigation}</li>
+          ${steps.map(s => `<li>${s}</li>`).join("")}
+        </ul>
+      `;
+      out.classList.add("active");
+    }
+
+    /* 5. VOICE ASSISTANT (SPEECH INPUT + SPEECH OUTPUT + SMART ROUTING) */
+    function toggleVoicePanel(forceOpen) {
+      const panel = document.getElementById("voicePanel");
+      if (typeof forceOpen === "boolean") {
+        panel.classList.toggle("open", forceOpen);
+      } else {
+        panel.classList.toggle("open");
+      }
+    }
+
+    function appendVoiceMsg(sender, text) {
+      const log = document.getElementById("voiceLog");
+      const div = document.createElement("div");
+      div.className = "voice-msg " + (sender === "user" ? "voice-user" : "voice-bot");
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function speakText(text) {
+      const toggle = document.getElementById("voiceSpeakToggle");
+      if (!toggle || !toggle.checked) return;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const langMap = {
+          hi: "hi-IN",
+          hinglish: "hi-IN",
+          bn: "bn-IN",
+          ta: "ta-IN",
+          te: "te-IN",
+          mr: "mr-IN",
+          gu: "gu-IN",
+          en: "en-IN"
+        };
+        utter.lang = langMap[currentLang] || "en-IN";
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function startSpeechInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById("voiceStatus");
+      if (!SpeechRec) {
+        statusEl.textContent = "Is browser mein mic support nahi hai, likh kar poochein.";
+        return;
+      }
+      const rec = new SpeechRec();
+      const langMap = {
+        hi: "hi-IN",
+        hinglish: "hi-IN",
+        bn: "bn-IN",
+        ta: "ta-IN",
+        te: "te-IN",
+        mr: "mr-IN",
+        gu: "gu-IN",
+        en: "en-IN"
+      };
+      rec.lang = langMap[currentLang] || "hi-IN";
+      statusEl.textContent = "Sun raha hoon...";
+      rec.onresult = (ev) => {
+        const spoken = ev.results[0][0].transcript;
+        document.getElementById("voiceTextInput").value = spoken;
+        statusEl.textContent = "Samajh gaya";
+        sendVoiceQuery();
+      };
+      rec.onerror = () => {
+        statusEl.textContent = "Aawaz saaf nahi aayi, dobara try karein.";
+      };
+      rec.start();
+    }
+
+    function sendVoiceQuery() {
+      const input = document.getElementById("voiceTextInput");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      appendVoiceMsg("user", q);
+
+      const ql = q.toLowerCase();
+      let reply = "";
+
+      if (ql.includes("trip") || ql.includes("yatra") || ql.includes("travel") || ql.includes("manali") || ql.includes("jaipur") || ql.includes("goa")) {
+        document.getElementById("travel-tool").scrollIntoView({ behavior: "smooth" });
+        planIndiaTrip();
+        reply = "Maine India Travel section khol diya aur real cost + saving calculation chala diya hai. Aap shehar, din, log aur budget badal kar turant naya hisab dekh sakte hain.";
+      } else if (ql.includes("business") || ql.includes("pump") || ql.includes("hotel") || ql.includes("invest") || ql.includes("vyapar") || ql.includes("50 km")) {
+        document.getElementById("invest-tool").scrollIntoView({ behavior: "smooth" });
+        checkCustomerBusiness();
+        reply = "Maine Business Check section khol diya hai. Apna manpasand business, jagah, distance gap aur budget daal kar dekhein ki woh wahan chalega ya nahi aur har cheez ka kitna kharcha aayega.";
+      } else if (ql.includes("hisab") || ql.includes("money") || ql.includes("income") || ql.includes("bachat") || ql.includes("kharch") || ql.includes("saving")) {
+        document.getElementById("money-tool").scrollIntoView({ behavior: "smooth" });
+        reply = "Maine Money aur Next Year Saving section khol diya hai. Yahan pehle is saal ki full income daalein, phir har mahine ke kharch jodein—neeche Family Health, Food, Clothes, Baccho ka kharch, Future aur Personal saving ki 12-mahine ki table ban jayegi.";
+      } else if (ql.includes("problem") || ql.includes("case") || ql.includes("madad") || ql.includes("help") || ql.includes("udhar")) {
+        document.getElementById("probInput").value = q;
+        document.getElementById("problem-tool").scrollIntoView({ behavior: "smooth" });
+        solveProblem();
+        reply = "Maine aapke case ki jaanch karke neeche Problem Help section mein kadam-dar-kadam salah dikha di hai.";
+      } else {
+        reply = "Aap mujhse India trip budget, kisi bhi business ka kharcha aur gap check, is saal ki income aur next year ki 6-hisson wali saving table, ya kisi problem ke case check ke baare mein pooch sakte hain.";
+      }
+
+      appendVoiceMsg("bot", reply);
+      speakText(reply);
+    }
+  </script>
+
 </body>
 </html>
