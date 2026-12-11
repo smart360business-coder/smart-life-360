@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Well Management &amp; Viral Photo Spots — SMART LIFE 360</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --gold: #d97706;
+      --border: #e2e8f0;
+      --soft: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.25rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    input, select {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid rgba(30, 58, 138, 0.2);
+      border-color: var(--navy);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    button.btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    button.btn:hover {
+      background: var(--navy-dark);
+    }
+
+    button.btn-gold {
+      background: var(--gold);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .stat .k {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.15rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--soft);
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .pill-ok { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-bad { background: #fee2e2; color: #991b1b; }
+
+    .rm-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .filter-chip {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .photo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-info {
+      padding: 0.9rem;
+    }
+
+    .photo-info .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 0.35rem;
+    }
+
+    .photo-info h3 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .photo-info .loc {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .photo-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">SMART LIFE <span>360</span></div>
+  </header>
+
+  <main class="container">
+    <section class="box">
+      <h1>Well Management &amp; Water Tracker</h1>
+      <p class="sub">Track well depth, water column, pump flow, daily water output, maintenance dates, and well status.</p>
+
+      <div class="grid-form">
+        <div class="field">
+          <label for="wName">Well / Borewell Name</label>
+          <input type="text" id="wName" placeholder="e.g. Well A - North Plot" />
+        </div>
+        <div class="field">
+          <label for="wDepth">Total Depth (ft)</label>
+          <input type="number" id="wDepth" min="1" value="180" />
+        </div>
+        <div class="field">
+          <label for="wWater">Water Column (ft)</label>
+          <input type="number" id="wWater" min="0" value="65" />
+        </div>
+        <div class="field">
+          <label for="wFlow">Flow Rate (L/min)</label>
+          <input type="number" id="wFlow" min="0" value="120" />
+        </div>
+        <div class="field">
+          <label for="wHours">Daily Run (hours)</label>
+          <input type="number" id="wHours" min="0" step="0.5" value="4" />
+        </div>
+        <div class="field">
+          <label for="wStatus">Status</label>
+          <select id="wStatus">
+            <option value="Healthy" selected>Healthy</option>
+            <option value="Maintenance Due">Maintenance Due</option>
+            <option value="Low Water">Low Water</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wDate">Next Checkup Date</label>
+          <input type="date" id="wDate" value="2027-01-15" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="addWell()">Add Well</button>
+        <button class="btn btn-gold" onclick="seedWells()">Load Sample Data</button>
+      </div>
+
+      <div class="summary">
+        <div class="stat">
+          <div class="k">Total Wells</div>
+          <div class="v" id="sCount">0</div>
+        </div>
+        <div class="stat">
+          <div class="k">Avg Water Column</div>
+          <div class="v" id="sAvg">0 ft</div>
+        </div>
+        <div class="stat">
+          <div class="k">Daily Water Output</div>
+          <div class="v" id="sOutput">0 L</div>
+        </div>
+        <div class="stat">
+          <div class="k">Alerts</div>
+          <div class="v" id="sAlerts" style="color:#991b1b;">0</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Well</th>
+              <th>Water / Depth</th>
+              <th>Est. Daily Output</th>
+              <th>Status</th>
+              <th>Next Checkup</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="wellRows">
+            <tr><td colspan="6" style="text-align:center;color:#64748b;">No wells added yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Viral Photo Places (10+ Photo Spots)</h2>
+      <p class="sub">Filterable photo locations with photographs across heritage, water/mountains, and streets/coast.</p>
+
+      <div class="filters">
+        <button class="filter-chip active" onclick="setFilter('All', this)">All (11)</button>
+        <button class="filter-chip" onclick="setFilter('Heritage', this)">Heritage</button>
+        <button class="filter-chip" onclick="setFilter('Nature & Water', this)">Nature &amp; Water</button>
+        <button class="filter-chip" onclick="setFilter('Streets & Coast', this)">Streets &amp; Coast</button>
+      </div>
+
+      <div class="photo-grid" id="photoGrid"></div>
+    </section>
+  </main>
+
+  <footer>SMART LIFE 360 — Well Management &amp; Photo Spots</footer>
+
+  <script>
+    const wellList = [];
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function addWell() {
+      const name = document.getElementById("wName").value.trim() || `Well #${wellList.length + 1}`;
+      const depth = Math.max(1, Number(document.getElementById("wDepth").value) || 100);
+      const water = Math.max(0, Math.min(depth, Number(document.getElementById("wWater").value) || 0));
+      const flow = Math.max(0, Number(document.getElementById("wFlow").value) || 0);
+      const hours = Math.max(0, Number(document.getElementById("wHours").value) || 0);
+      const status = document.getElementById("wStatus").value;
+      const date = document.getElementById("wDate").value || "-";
+
+      wellList.push({ name, depth, water, flow, hours, status, date });
+      document.getElementById("wName").value = "";
+      renderWells();
+    }
+
+    function removeWell(index) {
+      wellList.splice(index, 1);
+      renderWells();
+    }
+
+    function seedWells() {
+      wellList.length = 0;
+      wellList.push(
+        { name: "Well #01 - North Field", depth: 190, water: 72, flow: 140, hours: 4.5, status: "Healthy", date: "2027-01-20" },
+        { name: "Borewell #02 - East Plot", depth: 240, water: 36, flow: 90, hours: 3, status: "Low Water", date: "2026-12-28" },
+        { name: "Stepwell #03 - Courtyard", depth: 115, water: 54, flow: 75, hours: 2, status: "Maintenance Due", date: "2026-12-22" },
+        { name: "Well #04 - South Sector", depth: 205, water: 86, flow: 155, hours: 5, status: "Healthy", date: "2027-02-10" }
+      );
+      renderWells();
+    }
+
+    function renderWells() {
+      const tbody = document.getElementById("wellRows");
+      document.getElementById("sCount").textContent = wellList.length;
+
+      if (!wellList.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;">No wells added yet.</td></tr>';
+        document.getElementById("sAvg").textContent = "0 ft";
+        document.getElementById("sOutput").textContent = "0 L";
+        document.getElementById("sAlerts").textContent = "0";
+        return;
+      }
+
+      const avg = wellList.reduce((sum, w) => sum + w.water, 0) / wellList.length;
+      const totalLiters = wellList.reduce((sum, w) => sum + (w.flow * 60 * w.hours), 0);
+      const alerts = wellList.filter((w) => w.status !== "Healthy").length;
+
+      document.getElementById("sAvg").textContent = `${avg.toFixed(1)} ft`;
+      document.getElementById("sOutput").textContent = `${Math.round(totalLiters).toLocaleString("en-IN")} L`;
+      document.getElementById("sAlerts").textContent = alerts;
+
+      tbody.innerHTML = wellList.map((w, idx) => {
+        const liters = Math.round(w.flow * 60 * w.hours);
+        const cls = w.status === "Healthy" ? "pill-ok" : (w.status === "Maintenance Due" ? "pill-warn" : "pill-bad");
+        return `
+          <tr>
+            <td><strong>${escapeHtml(w.name)}</strong></td>
+            <td>${w.water} ft / ${w.depth} ft</td>
+            <td>${liters.toLocaleString("en-IN")} L (${w.hours}h)</td>
+            <td><span class="pill ${cls}">${w.status}</span></td>
+            <td>${w.date}</td>
+            <td><button class="rm-btn" onclick="removeWell(${idx})">Delete</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    const PHOTO_SPOTS = [
+      { title: "Hawa Mahal Windows", loc: "Jaipur", cat: "Heritage", desc: "Morning light through lattice windows.", img: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80" },
+      { title: "Amber Palace Arches", loc: "Amer, Jaipur", cat: "Heritage", desc: "Sandstone arches and courtyard lines.", img: "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=800&q=80" },
+      { title: "Ganges Sunrise Ghats", loc: "Varanasi", cat: "Heritage", desc: "Riverfront steps and dawn boats.", img: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=800&q=80" },
+      { title: "Fort Bastion Overlook", loc: "Rajasthan", cat: "Heritage", desc: "Elevated walls and wide horizons.", img: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80" },
+      { title: "Pichola Lakeside Dusk", loc: "Udaipur", cat: "Nature & Water", desc: "Evening reflections across the lake.", img: "https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=800&q=80" },
+      { title: "Alpine Valley Ridge", loc: "Manali", cat: "Nature & Water", desc: "Pine slopes and mountain peaks.", img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" },
+      { title: "High Mountain Pass", loc: "Leh-Ladakh", cat: "Nature & Water", desc: "Crisp air and rugged mountain views.", img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" },
+      { title: "Misty Hillside Trail", loc: "Hill Stations", cat: "Nature & Water", desc: "Soft fog over green valleys.", img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" },
+      { title: "Cliffside Waterfall", loc: "Monsoon Trails", cat: "Nature & Water", desc: "Cascading water amid lush greenery.", img: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80" },
+      { title: "Palm Shoreline", loc: "Goa", cat: "Streets & Coast", desc: "Coastal palms and golden afternoon light.", img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80" },
+      { title: "Desert Sand Dunes", loc: "Thar Desert", cat: "Streets & Coast", desc: "Wind-swept dunes at sunset.", img: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    function renderPhotos(cat = "All") {
+      const grid = document.getElementById("photoGrid");
+      const items = cat === "All" ? PHOTO_SPOTS : PHOTO_SPOTS.filter((p) => p.cat === cat);
+      grid.innerHTML = items.map((p) => `
+        <article class="photo-card">
+          <img src="${p.img}" alt="${p.title} - ${p.loc}" loading="lazy" />
+          <div class="photo-info">
+            <span class="tag">${p.cat}</span>
+            <h3>${p.title}</h3>
+            <div class="loc">${p.loc}</div>
+            <p>${p.desc}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setFilter(cat, el) {
+      document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderPhotos(cat);
+    }
+
+    renderPhotos("All");
+  </script>
+</body>
+</html>
